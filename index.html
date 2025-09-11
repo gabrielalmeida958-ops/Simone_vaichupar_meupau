@@ -61,7 +61,6 @@
     .badge-green  { background:#bbf7d0; color:#065f46; }
     .perf-msg     { margin-top:8px; font-size:14px; line-height:1.3; }
   </style>
-
 </head>
 <body>
   <div class="layout">
@@ -76,7 +75,8 @@
         <div class="item open" onclick="toggleMenu(this)">Português</div>
         <div class="submenu">
           <div class="subitem" onclick="loadQuiz('portugues','fonetica')">Fonética</div>
-          <div class="subitem" onclick="loadSoon('Encontros vocálicos e consonantais')">Encontros vocálicos e consonantais</div>
+          <!-- Agora abre o quiz de Encontros vocálicos -->
+          <div class="subitem" onclick="loadQuiz('portugues','encontros_vocalicos')">Encontros vocálicos e consonantais</div>
           <div class="subitem" onclick="loadSoon('Sílaba e tonicidade')">Sílaba e tonicidade</div>
           <div class="subitem" onclick="loadSoon('Divisão silábica')">Divisão silábica</div>
           <div class="subitem" onclick="loadSoon('Morfologia e classes de palavras')">Morfologia e classes de palavras</div>
@@ -128,7 +128,7 @@
             <h3 id="questionText"></h3>
             <div class="options" id="options"></div>
 
-            <!-- EXPLICAÇÃO: aparece quando o usuário erra -->
+            <!-- Explicação aparece quando errar -->
             <div id="explain" class="meta" style="margin-top:8px"></div>
 
             <div class="footer-actions">
@@ -159,7 +159,6 @@
     function toggleMenu(el){
       el.classList.toggle('open');
     }
-
     function loadSoon(name){
       document.getElementById('title').innerText = name;
       document.getElementById('intro').classList.add('hidden');
@@ -214,6 +213,51 @@
             {"q":"O “x” em “exílio” equivale a:","options":["ss","ch","z","s","cs"],"answer":2,"explain":"“Exílio” = som de “z”. Confunde porque está no início da palavra."},
             {"q":"Em “quadro”, o encontro “qu” representa:","options":["dígrafo consonantal","dígrafo vocálico","encontro consonantal","ditongo","hiato"],"answer":0,"explain":"“qu” = dígrafo consonantal (o “u” não é pronunciado)."},
             {"q":"Assinale a alternativa em que há hiato.","options":["mágoa","chapéu","saúde","herói","reunião"],"answer":2,"explain":"“Sa-ú-de” → as vogais estão em sílabas diferentes (hiato)."}
+          ]
+        },
+        encontros_vocalicos: {
+          title: 'Português · Encontros vocálicos',
+          questions: [
+            {"q":"O encontro vocálico em “pai” classifica-se como:","options":["hiato","ditongo crescente","ditongo decrescente","tritongo","dígrafo"],"answer":2,"explain":"“ai” em “pai” forma ditongo decrescente (vogal + semivogal). Erro comum é marcar hiato."},
+            {"q":"Em “saída”, o encontro “aí” é:","options":["hiato","ditongo crescente","ditongo decrescente","tritongo","dígrafo"],"answer":0,"explain":"“sa-í-da” → vogais em sílabas diferentes = hiato."},
+            {"q":"Qual das palavras apresenta ditongo crescente?","options":["série","mágoa","glória","herói","pão"],"answer":2,"explain":"“Gló-ria” → “ia” é ditongo crescente. As demais têm outros encontros."},
+            {"q":"Em “chapéu”, o encontro “éu” classifica-se como:","options":["hiato","ditongo crescente","ditongo decrescente","ditongo nasal","tritongo"],"answer":2,"explain":"Vogal forte + semivogal → ditongo decrescente."},
+            {"q":"Assinale a palavra que contém hiato.","options":["saúde","rei","pão","mágoa","chapéu"],"answer":0,"explain":"Em “sa-ú-de” → o “a” e o “u” ficam em sílabas diferentes."},
+            {"q":"O encontro vocálico em “saguão” é:","options":["hiato","ditongo crescente","ditongo decrescente","tritongo","dígrafo"],"answer":3,"explain":"“uão” em “saguão” é tritongo nasal."},
+            {"q":"Em “baú”, temos:","options":["ditongo crescente","ditongo decrescente","hiato","tritongo","dígrafo"],"answer":2,"explain":"“ba-ú” → separação de vogais = hiato."},
+            {"q":"A palavra que apresenta ditongo nasal é:","options":["mãe","saúde","rio","herói","poeira"],"answer":0,"explain":"“ãe” em “mãe” é ditongo nasal."},
+            {"q":"Em “rio”, o encontro vocálico é:","options":["ditongo crescente","ditongo decrescente","hiato","tritongo","dígrafo"],"answer":2,"explain":"“ri-o” → vogais separadas, hiato."},
+            {"q":"O encontro “uei” em “suei” classifica-se como:","options":["ditongo","hiato","tritongo","dígrafo","nasalização"],"answer":2,"explain":"“uei” → três vogais na mesma sílaba → tritongo."},
+            {"q":"Qual palavra possui ditongo decrescente?","options":["chapéu","saída","baú","saúde","viúva"],"answer":0,"explain":"“éu” em “chapéu” = ditongo decrescente."},
+            {"q":"Em “heróico”, o encontro “oi” é:","options":["hiato","ditongo crescente","ditongo decrescente","tritongo","nasalização"],"answer":2,"explain":"Vogal forte + semivogal → ditongo decrescente."},
+            {"q":"A palavra que apresenta hiato é:","options":["juiz","país","rei","pão","céu"],"answer":1,"explain":"“pa-ís” → vogais em sílabas diferentes."},
+            {"q":"O encontro vocálico em “piauí” é:","options":["ditongo crescente","ditongo decrescente","hiato","tritongo","dígrafo"],"answer":3,"explain":"“uai” → tritongo."},
+            {"q":"Em “feiura”, o encontro “i-u” é:","options":["ditongo crescente","ditongo decrescente","hiato","tritongo","nasalização"],"answer":2,"explain":"“fe-i-u-ra” → vogais separadas → hiato."},
+            {"q":"A palavra com ditongo nasal é:","options":["mão","rei","rio","saúde","baú"],"answer":0,"explain":"“ão” = ditongo nasal."},
+            {"q":"Em “reunião”, o encontro “ião” é:","options":["ditongo crescente","ditongo decrescente","hiato","tritongo nasal","dígrafo"],"answer":3,"explain":"“ião” → tritongo nasal."},
+            {"q":"A palavra que possui hiato é:","options":["rua","pão","rei","mãe","céu"],"answer":0,"explain":"“ru-a” → vogais em sílabas diferentes."},
+            {"q":"O encontro vocálico em “juiz” classifica-se como:","options":["ditongo crescente","ditongo decrescente","hiato","tritongo","dígrafo"],"answer":0,"explain":"“ui” em “juiz” = ditongo crescente."},
+            {"q":"Em “herói”, o encontro “ói” é:","options":["hiato","ditongo crescente","ditongo decrescente","tritongo","nasalização"],"answer":2,"explain":"Vogal forte + semivogal → ditongo decrescente."},
+            {"q":"Assinale a palavra com tritongo oral.","options":["Paraguai","chapéu","país","rio","saúde"],"answer":0,"explain":"“uai” em “Paraguai” é tritongo oral."},
+            {"q":"O encontro vocálico em “moeda” é:","options":["ditongo crescente","ditongo decrescente","hiato","tritongo","nasalização"],"answer":0,"explain":"“oe” → ditongo crescente."},
+            {"q":"Em “céu”, o encontro “éu” é:","options":["ditongo crescente","ditongo decrescente","hiato","tritongo","dígrafo"],"answer":1,"explain":"Vogal + semivogal = ditongo decrescente."},
+            {"q":"A palavra com hiato é:","options":["poente","chapéu","herói","pão","mãe"],"answer":0,"explain":"“po-en-te” → “o” e “e” em sílabas diferentes."},
+            {"q":"Em “viúva”, o encontro “i-u” é:","options":["hiato","ditongo crescente","ditongo decrescente","tritongo","nasalização"],"answer":0,"explain":"“vi-ú-va” → hiato."},
+            {"q":"O encontro vocálico em “reaver” é:","options":["ditongo crescente","ditongo decrescente","hiato","tritongo","nasalização"],"answer":2,"explain":"“re-a-ver” → hiato entre “e” e “a”."},
+            {"q":"Assinale a palavra com ditongo oral.","options":["herói","pão","mãe","limões","irmão"],"answer":0,"explain":"“ói” em “herói” = ditongo oral."},
+            {"q":"O encontro vocálico em “raiz” é:","options":["ditongo crescente","ditongo decrescente","hiato","tritongo","nasalização"],"answer":2,"explain":"“ra-iz” → hiato."},
+            {"q":"Em “chapéus”, o encontro “éu” é:","options":["ditongo crescente","ditongo decrescente","hiato","tritongo","nasalização"],"answer":1,"explain":"Vogal forte + semivogal = ditongo decrescente."},
+            {"q":"A palavra que contém tritongo nasal é:","options":["saguão","rio","mágoa","saúde","país"],"answer":0,"explain":"“uão” em “saguão” = tritongo nasal."},
+            {"q":"Em “coelho”, o encontro “oe” é:","options":["ditongo crescente","ditongo decrescente","hiato","tritongo","nasalização"],"answer":0,"explain":"“oe” em “coelho” é ditongo crescente."},
+            {"q":"Assinale a palavra com hiato.","options":["joia","caixa","país","mãe","chapéu"],"answer":2,"explain":"“pa-ís” → hiato."},
+            {"q":"O encontro vocálico em “iguais” é:","options":["ditongo crescente","ditongo decrescente","hiato","tritongo","nasalização"],"answer":1,"explain":"“uai” em “iguais” é ditongo decrescente."},
+            {"q":"Em “tuiuiú”, o encontro vocálico “uiu” é:","options":["ditongo crescente","ditongo decrescente","hiato","tritongo","nasalização"],"answer":3,"explain":"Três vogais na mesma sílaba = tritongo."},
+            {"q":"A palavra que contém ditongo nasal é:","options":["pão","rei","rio","saúde","país"],"answer":0,"explain":"“ão” em “pão” = ditongo nasal."},
+            {"q":"O encontro vocálico em “heróico” é:","options":["hiato","ditongo crescente","ditongo decrescente","tritongo","nasalização"],"answer":2,"explain":"“oi” → ditongo decrescente."},
+            {"q":"Em “sair”, o encontro “ai” é:","options":["ditongo crescente","ditongo decrescente","hiato","tritongo","nasalização"],"answer":1,"explain":"“ai” = ditongo decrescente."},
+            {"q":"Assinale a palavra em que ocorre hiato.","options":["rua","rei","mãe","pão","céu"],"answer":0,"explain":"“ru-a” → hiato."},
+            {"q":"O encontro vocálico em “joia” é:","options":["ditongo crescente","ditongo decrescente","hiato","tritongo","nasalização"],"answer":1,"explain":"“oi” = ditongo decrescente."},
+            {"q":"Em “violinista”, o encontro “vio” é:","options":["ditongo crescente","ditongo decrescente","hiato","tritongo","dígrafo"],"answer":0,"explain":"“vio” → o “i” atua como semivogal, formando ditongo crescente."}
           ]
         }
       }
@@ -334,10 +378,6 @@
       renderQuestion();
     }
   </script>
-
-  <!-- INÍCIO: Banco Fonética (40) + EXPLICAÇÕES -->
-  <!-- Bloco já integrado acima no objeto bank -->
-  <!-- FIM: Banco Fonética (40) + EXPLICAÇÕES -->
 
 </body>
 </html>
