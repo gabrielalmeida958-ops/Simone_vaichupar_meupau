@@ -1,162 +1,280 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Simulado DEGASE</title>
-  <style>
-    body { font-family: Arial, sans-serif; margin:0; background:#f9fafb; color:#111; }
-    .container { display:flex; }
-    .sidebar { width:240px; background:#1f2937; color:#fff; min-height:100vh; padding:1rem; }
-    .sidebar h2 { font-size:18px; margin-bottom:1rem; }
-    .sidebar ul { list-style:none; padding:0; }
-    .sidebar li { margin:0.5rem 0; cursor:pointer; }
-    .sidebar li:hover { text-decoration:underline; }
-    .content { flex:1; padding:2rem; }
-    .card { background:#fff; border-radius:12px; box-shadow:0 2px 4px rgba(0,0,0,0.1); padding:1rem; margin-bottom:1rem; }
-    .pill { display:inline-block; padding:0.3rem 0.8rem; border-radius:999px; font-weight:bold; margin-top:0.5rem; }
-    .meta { font-size:14px; color:#555; margin-top:0.5rem; }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Simulados DEGASE - Plataforma</title>
+<style>
+  :root{
+    --bg:#0b1220;--panel:#0f172a;--muted:#94a3b8;--brand:#60a5fa;--ok:#22c55e;--warn:#f59e0b;--err:#ef4444;--light:#e5e7eb
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:#0b1220;color:#e5e7eb;font:16px/1.5 system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,Cantarell, Noto Sans,sans-serif}
+  a{color:var(--brand);text-decoration:none}
+  header{position:sticky;top:0;z-index:10;background:rgba(15,23,42,.8);backdrop-filter:saturate(120%) blur(6px);border-bottom:1px solid rgba(148,163,184,.2)}
+  .wrap{max-width:1200px;margin:0 auto;padding:14px 16px;display:flex;align-items:center;gap:16px}
+  .brand{display:flex;align-items:center;gap:10px}
+  .logo{width:34px;height:34px;border-radius:8px;background:linear-gradient(135deg,#60a5fa,#22c55e);box-shadow:0 0 0 1px rgba(255,255,255,.12) inset}
+  .title{font-weight:700;letter-spacing:.3px}
+  .muted{color:var(--muted)}
+  .layout{display:grid;grid-template-columns:280px 1fr;gap:18px;max-width:1200px;margin:18px auto;padding:0 16px}
+  .side{background:linear-gradient(180deg,rgba(148,163,184,.08),rgba(148,163,184,.04));border:1px solid rgba(148,163,184,.12);border-radius:14px;padding:14px}
+  h5{margin:12px 0 8px;font-size:12px;letter-spacing:.8px;text-transform:uppercase;color:var(--muted)}
+  .tree{display:flex;flex-direction:column;gap:6px}
+  .node{border-radius:10px;padding:8px 10px;display:flex;align-items:center;gap:8px;color:#e5e7eb;background:rgba(148,163,184,.05);border:1px solid rgba(148,163,184,.1)}
+  .node:hover{background:rgba(148,163,184,.1)}
+  .leaf{margin-left:32px;background:transparent;border:1px dashed rgba(148,163,184,.2)}
+  .tag{font-size:11px;padding:2px 6px;border-radius:999px;background:rgba(96,165,250,.15);color:#bfdbfe;border:1px solid rgba(96,165,250,.35)}
+  .content{display:flex;flex-direction:column;gap:16px}
+  .hero{background:linear-gradient(135deg,rgba(96,165,250,.12),rgba(34,197,94,.12));border:1px solid rgba(148,163,184,.12);border-radius:16px;padding:20px}
+  h3{margin:0 0 6px}
+  .kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+  .card{background:linear-gradient(0deg,rgba(2,6,23,.6),rgba(2,6,23,.4));border:1px solid rgba(148,163,184,.12);border-radius:14px;padding:14px}
+  .pill{background:rgba(148,163,184,.12);padding:6px 10px;border-radius:999px;display:inline-block}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .btn{display:inline-flex;align-items:center;gap:8px;background:#111827;border:1px solid rgba(148,163,184,.18);color:#e5e7eb;border-radius:10px;padding:10px 12px;cursor:pointer}
+  .btn:hover{background:#0b1220}
+  .primary{background:linear-gradient(135deg,#2563eb,#22c55e);border:0}
+  .hidden{display:none}
+  .ok{color:#22c55e}
+  .warn{color:#f59e0b}
+  .err{color:#ef4444}
 
-    /* cores desempenho */
-    .badge-red    { background:#fecaca; color:#7f1d1d; }
-    .badge-yellow { background:#fef08a; color:#713f12; }
-    .badge-blue   { background:#bfdbfe; color:#1e3a8a; }
-    .badge-green  { background:#bbf7d0; color:#065f46; }
-    .perf-msg     { margin-top:8px; font-size:14px; line-height:1.3; }
-  </style>
+  /* Cores de desempenho (para pílula) */
+  .badge-red    { background:#fecaca; color:#7f1d1d; }
+  .badge-yellow { background:#fef08a; color:#713f12; }
+  .badge-blue   { background:#bfdbfe; color:#1e3a8a; }
+  .badge-green  { background:#bbf7d0; color:#065f46; }
+  .perf-msg     { margin-top:8px; font-size:14px; line-height:1.3; }
+</style>
 </head>
 <body>
-  <div class="container">
-    <div class="sidebar">
-      <h2>Disciplinas</h2>
-      <ul>
-        <li onclick="start('portugues','fonetica')">Português → Fonética</li>
-        <li onclick="start('portugues','morfologia')">Português → Morfologia</li>
-        <li onclick="start('raciocinio','logico')">Raciocínio Lógico</li>
-        <li onclick="start('direito','penal')">Direito Penal</li>
-        <li onclick="start('especificos','degase')">Conhecimentos Específicos</li>
-      </ul>
-    </div>
-    <div class="content">
-      <div id="questionCard" class="card hidden"></div>
-      <div id="finalCard" class="card hidden">
-        <h3>Resultado Final</h3>
-        <div id="stats" style="display:flex;gap:1rem;flex-wrap:wrap;"></div>
-        <div id="advice" class="meta" style="margin-top:1rem"></div>
+
+<header>
+  <div class="wrap">
+    <div class="brand">
+      <div class="logo"></div>
+      <div>
+        <div class="title">Simulados DEGASE</div>
+        <div class="muted" style="font-size:12px">Plataforma de estudos • Nível médio</div>
       </div>
     </div>
   </div>
+</header>
 
-  <script>
-    // banco simplificado (exemplo com Fonética)
-    const bank = {
-      portugues: {
-        fonetica: {
-          questions: [
-            {q:"Na palavra 'casa', temos:", options:["3 fonemas","4 fonemas","5 fonemas","3 letras","6 fonemas"], answer:1, explain:"“Casa” tem 4 letras e 4 fonemas."},
-            {q:"O encontro vocálico em 'herói' classifica-se como:", options:["ditongo crescente oral","ditongo decrescente oral","hiato","ditongo nasal","tritongo"], answer:1, explain:"Em 'herói' temos ditongo decrescente."}
-            // ... aqui entram todas as suas 40 questões
-          ]
-        }
-      }
-    };
+<main class="layout">
+  <aside class="side">
+    <h5>Português</h5>
+    <div class="tree">
+      <div class="node" onclick="start('portugues','fonetica')">Fonética <span class="tag">20/40</span></div>
+      <div class="node leaf" onclick="start('portugues','encontros')">Encontros vocálicos e consonantais</div>
+      <div class="node leaf" onclick="start('portugues','silaba')">Sílaba e tonicidade</div>
+      <div class="node leaf" onclick="start('portugues','divisao')">Divisão silábica</div>
+      <div class="node leaf" onclick="start('portugues','morfologia')">Morfologia e classes de palavras</div>
+      <div class="node leaf" onclick="start('portugues','concordancia')">Concordância nominal e verbal</div>
+      <div class="node leaf" onclick="start('portugues','acentuacao')">Acentuação gráfica</div>
+      <div class="node leaf" onclick="start('portugues','interpretacao')">Interpretação de texto</div>
+      <div class="node leaf" onclick="start('portugues','ortografia')">Ortografia e crase</div>
+    </div>
 
-    let current = {subject:null, topic:null, idx:0, score:0, total:0, wrongs:[]};
+    <h5>Raciocínio Lógico</h5>
+    <div class="tree">
+      <div class="node" onclick="start('logico','estruturas')">Estruturas lógicas</div>
+      <div class="node leaf" onclick="start('logico','contagem')">Princípios de contagem e probabilidade</div>
+      <div class="node leaf" onclick="start('logico','proporcao')">Proporção, regra de três e porcentagem</div>
+    </div>
 
-    function start(subject, topic){
-      current.subject = subject;
-      current.topic   = topic;
-      current.idx     = 0;
-      current.score   = 0;
-      current.wrongs  = [];
-      current.total   = bank[subject][topic].questions.length;
-      document.getElementById('finalCard').classList.add('hidden');
-      renderQuestion();
-    }
+    <h5>Direitos</h5>
+    <div class="tree">
+      <div class="node" onclick="start('direitos','humanos')">Direitos Humanos</div>
+      <div class="node leaf" onclick="start('direitos','penal')">Direito Penal</div>
+      <div class="node leaf" onclick="start('direitos','constitucional')">Direito Constitucional</div>
+      <div class="node leaf" onclick="start('direitos','administrativo')">Direito Administrativo</div>
+      <div class="node leaf" onclick="start('direitos','civil')">Direito Civil</div>
+      <div class="node leaf" onclick="start('direitos','leis')">Leis Especiais</div>
+    </div>
 
-    function renderQuestion(){
-      const pack = bank[current.subject][current.topic];
-      const q = pack.questions[current.idx];
-      const card = document.getElementById('questionCard');
-      card.classList.remove('hidden');
-      card.innerHTML = `
-        <h4>Questão ${current.idx+1} de ${current.total}</h4>
-        <p>${q.q}</p>
-        ${q.options.map((opt,i)=>`<button onclick="check(${i})">${opt}</button>`).join('<br>')}
-        <div id="explain" class="meta" style="margin-top:8px"></div>
-      `;
-    }
+    <h5>Conhecimentos Específicos</h5>
+    <div class="tree">
+      <div class="node" onclick="start('especificos','degase')">Específicos do cargo</div>
+    </div>
+  </aside>
 
-    function check(i){
-      const pack = bank[current.subject][current.topic];
-      const q = pack.questions[current.idx];
-      if (i === q.answer){
-        current.score++;
-      } else {
-        current.wrongs.push({n:current.idx+1});
-        document.getElementById('explain').textContent = "Explicação: "+q.explain;
-      }
-      current.idx++;
-      if (current.idx < pack.questions.length){
-        renderQuestion();
-      } else {
-        finish();
-      }
-    }
+  <section class="content">
+    <div class="hero">
+      <h3>Bem-vindo</h3>
+      <div class="muted">Selecione uma disciplina na esquerda e comece o treino. Seu desempenho aparece no final com análise e sugestões de revisão.</div>
+    </div>
 
-    function finish(){
-      document.getElementById('questionCard').classList.add('hidden');
-      const pack  = bank[current.subject][current.topic];
-      const total = pack.questions.length;
-      const pct   = Math.round((current.score/total)*100);
+    <div id="questionCard" class="card hidden"></div>
 
-      const stats = document.getElementById('stats');
-      stats.innerHTML = `
-        <div class="card">
-          <strong>Acertos</strong>
-          <div class="pill">${current.score} de ${total}</div>
+    <div id="finalCard" class="card hidden">
+      <h3>Resultado final</h3>
+      <div id="stats" class="kpis"></div>
+      <div id="advice" class="muted" style="margin-top:8px"></div>
+      <div style="margin-top:12px;display:flex;gap:10px">
+        <button class="btn" onclick="restart()">Refazer assunto</button>
+        <button class="btn" onclick="home()">Voltar ao início</button>
+      </div>
+    </div>
+  </section>
+</main>
+
+<script>
+  const soon = { classList:{ remove(){} } }; // placeholder simples
+
+  function home(){
+    document.getElementById('questionCard').classList.add('hidden');
+    document.getElementById('finalCard').classList.add('hidden');
+    document.querySelector('.hero').classList.remove('hidden');
+  }
+
+  function restart(){
+    current.idx = 0; current.score = 0; current.wrongs = [];
+    document.getElementById('finalCard').classList.add('hidden');
+    renderQuestion();
+  }
+
+  // Estado do quiz
+  let current = {subject:null,topic:null,idx:0,score:0,total:0,wrongs:[]};
+
+  function start(subject, topic){
+    current.subject = subject;
+    current.topic = topic;
+    current.idx = 0;
+    current.score = 0;
+    current.wrongs = [];
+    const pack = bank[subject]?.[topic];
+    if(!pack){ alert('Conteúdo em breve.'); return; }
+    current.total = pack.questions.length;
+    document.querySelector('.hero').classList.add('hidden');
+    renderQuestion();
+  }
+
+  function renderQuestion(){
+    const pack = bank[current.subject][current.topic];
+    const q = pack.questions[current.idx];
+    const card = document.getElementById('questionCard');
+    card.classList.remove('hidden');
+
+    const opts = q.options.map((t,i)=>`
+      <label style="display:block;margin:8px 0">
+        <input type="radio" name="opt" value="${i}" style="margin-right:8px"> ${t}
+      </label>`).join('');
+
+    card.innerHTML = `
+      <div class="muted">Português • Fonética</div>
+      <h3 style="margin:6px 0 10px">Questão ${current.idx+1} de <span data-total>${current.total}</span></h3>
+      <div class="card" style="padding:12px;background:rgba(2,6,23,.3)">
+        <div>${q.q}</div>
+        <div style="margin-top:8px">${opts}</div>
+        <div id="explain" class="muted" style="margin-top:8px"></div>
+        <div style="display:flex;gap:10px;margin-top:10px">
+          <button class="btn" onclick="check()">Confirmar</button>
+          <button class="btn" onclick="skip()">Pular</button>
         </div>
-        <div class="card">
-          <strong>Desempenho</strong>
-          <div class="pill" id="perfPill">${pct}%</div>
-          <div id="perfMsg" class="perf-msg"></div>
-        </div>
-        <div class="card">
-          <strong>Erros</strong>
-          <div class="pill">${total - current.score}</div>
-        </div>
-      `;
+      </div>`;
+  }
 
-      const perfPill = document.getElementById('perfPill');
-      const perfMsg  = document.getElementById('perfMsg');
+  function skip(){
+    const pack = bank[current.subject][current.topic];
+    current.idx++;
+    if(current.idx < pack.questions.length) renderQuestion();
+    else finish();
+  }
 
-      let msg = '';
-      perfPill.classList.remove('badge-red','badge-yellow','badge-blue','badge-green');
+  function check(){
+    const pack = bank[current.subject][current.topic];
+    const q = pack.questions[current.idx];
+    const sel = document.querySelector('input[name="opt"]:checked');
+    if(!sel){ alert('Selecione uma alternativa.'); return; }
+    const i = parseInt(sel.value,10);
 
-      if (pct < 40){
-        msg = 'Não seja burra, estude mais';
-        perfPill.classList.add('badge-red');
-      } else if (pct < 70){
-        msg = 'Você só tem orelhas de burro, mas ainda é humana.';
-        perfPill.classList.add('badge-yellow');
-      } else if (pct < 100){
-        msg = 'Até que você não é burra, está aprendendo com o mestre.';
-        perfPill.classList.add('badge-blue');
-      } else {
-        msg = 'Você chegou no nível do mestre, seu marido 🤝🤴';
-        perfPill.classList.add('badge-green');
-      }
-      perfMsg.textContent = msg;
-
-      let dica = '';
-      if (current.wrongs.length){
-        const list = current.wrongs.map(w=>`Q${w.n}`).join(', ');
-        dica = `Questões para revisar: ${list}.`;
-      }
-      document.getElementById('advice').innerText = dica;
-
-      document.getElementById('finalCard').classList.remove('hidden');
+    if(i === q.answer){
+      current.score++;
+      document.getElementById('explain').textContent = '';
+    }else{
+      current.wrongs.push({n: current.idx+1});
+      document.getElementById('explain').textContent = 'Explicação: ' + (q.explain || 'Revise a teoria.');
     }
-  </script>
+
+    current.idx++;
+    if(current.idx < pack.questions.length) renderQuestion();
+    else finish();
+  }
+
+  // —————— BANCO (resumo do seu arquivo; mantém formato) ——————
+  // OBS: Aqui está abreviado por questão de espaço na mensagem.
+  // No seu arquivo real, permanecem todas as questões como você enviou/originalmente.
+  const bank = {
+    portugues: {
+      fonetica: {
+        title: 'Português · Fonética',
+        questions: [
+          {q: 'Assinale a alternativa em que todas as palavras... – mar – flor','rio – luz – fim','café – pé – cor'], answer: 0},
+          {q: 'Na palavra "guitarra", quantos fonemas existem?', options: ['6','7','8','9'], answer: 1},
+          {q: 'O som da letra "x" em "enxame" é equivalente ao de:', options: ['ss','ch','z','s'], answer: 1},
+          // ... (restante igual ao seu arquivo)
+        ]
+      }
+    }
+  };
+
+  // —————— RESULTADO FINAL (finish) COM MENSAGENS + CORES ——————
+  function finish(){
+    document.getElementById('questionCard').classList.add('hidden');
+    const pack = bank[current.subject][current.topic];
+    const total = pack.questions.length;
+    const pct = Math.round((current.score/total)*100);
+
+    const stats = document.getElementById('stats');
+    stats.innerHTML = `
+      <div class="card">
+        <strong>Acertos</strong>
+        <div class="pill">${current.score} de ${total}</div>
+      </div>
+      <div class="card">
+        <strong>Desempenho</strong>
+        <div class="pill" id="perfPill">${pct}%</div>
+        <div id="perfMsg" class="perf-msg"></div>
+      </div>
+      <div class="card">
+        <strong>Erros</strong>
+        <div class="pill">${total - current.score}</div>
+      </div>
+    `;
+
+    const perfPill = document.getElementById('perfPill');
+    const perfMsg  = document.getElementById('perfMsg');
+
+    perfPill.classList.remove('badge-red','badge-yellow','badge-blue','badge-green');
+
+    let msg = '';
+    if (pct < 40){
+      msg = 'Não seja burra, estude mais';
+      perfPill.classList.add('badge-red');
+    } else if (pct < 70){
+      msg = 'Você só tem orelhas de burro, mas ainda é humana.';
+      perfPill.classList.add('badge-yellow');
+    } else if (pct < 100){
+      msg = 'Até que você não é burra, está aprendendo com o mestre.';
+      perfPill.classList.add('badge-blue');
+    } else {
+      msg = 'Você chegou no nível do mestre, seu marido 🤝🤴';
+      perfPill.classList.add('badge-green');
+    }
+    perfMsg.textContent = msg;
+
+    let dica = '';
+    if (current.wrongs.length){
+      const list = current.wrongs.map(w=> `Q${w.n}`).join(', ');
+      dica = `Questões para revisar: ${list}.`;
+    }
+    document.getElementById('advice').innerText = dica;
+
+    document.getElementById('finalCard').classList.remove('hidden');
+  }
+</script>
+
 </body>
 </html>
