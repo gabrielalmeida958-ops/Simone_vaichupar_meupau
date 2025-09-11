@@ -12,28 +12,34 @@
       --accent:#38a169;
       --danger:#e53e3e;
       --muted:#718096;
+      --ink:#1a202c;
+      --side:#0f172a;
+      --side-2:#1e293b;
+      --side-3:#233048;
     }
     *{box-sizing:border-box}
-    body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial;background:var(--bg);color:#1a202c;}
+    html,body{height:100%}
+    body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial;background:var(--bg);color:var(--ink)}
     .layout{display:grid;grid-template-columns:280px 1fr;min-height:100vh;}
+    /* Focus mode (centralizar quiz) */
     body.focus-mode .layout{grid-template-columns:0 1fr}
     body.focus-mode aside{transform:translateX(-280px);opacity:0;pointer-events:none}
     body.focus-mode #menuBtn{display:inline-block}
     .container{max-width:960px;margin:0 auto}
-    body.focus-mode .container{max-width:1200px}
-    aside{background:#0f172a;color:#e2e8f0;padding:14px;position:sticky;top:0;height:100vh;overflow:auto;}
+    body.focus-mode .container{max-width:1100px}
+    aside{background:var(--side);color:#e2e8f0;padding:14px;position:sticky;top:0;height:100vh;overflow:auto;}
     .brand{font-weight:700;font-size:18px;margin:6px 0 14px 0;}
     .brand small{display:block;color:#94a3b8;font-weight:400}
     .group{margin-top:14px}
     .group-title{font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:#94a3b8;margin:10px 8px}
     .item{display:block;padding:8px 10px;border-radius:8px;color:#e2e8f0;text-decoration:none;margin:4px 6px;cursor:pointer}
-    .item:hover{background:#1e293b}
-    .submenu{margin-left:10px;margin-top:6px;border-left:2px solid #233048;padding-left:6px;display:none}
+    .item:hover{background:var(--side-2)}
+    .submenu{margin-left:10px;margin-top:6px;border-left:2px solid var(--side-3);padding-left:6px;display:none}
     .submenu .subitem{display:block;padding:6px 8px;border-radius:6px;color:#cbd5e1;margin:4px 0;cursor:pointer}
-    .submenu .subitem:hover{background:#233048}
+    .submenu .subitem:hover{background:var(--side-3)}
     .open + .submenu{display:block}
     header{padding:16px 22px;border-bottom:1px solid #e2e8f0;background:var(--card);position:sticky;top:0;z-index:5}
-    header h1{margin:0;font-size:20px;color:#1a202c}
+    header h1{margin:0;font-size:20px;color:var(--ink)}
     #menuBtn{display:none}
     main{padding:20px}
     .card{background:var(--card);border-radius:12px;box-shadow:0 6px 14px rgba(0,0,0,.06);padding:18px;margin-bottom:16px}
@@ -41,35 +47,30 @@
     .options{display:grid;gap:8px}
     .btn{padding:10px 12px;border:none;border-radius:10px;cursor:pointer;background:#edf2f7}
     .btn:hover{filter:brightness(.98)}
+    .btn.block{display:block;width:100%;text-align:left;white-space:normal;line-height:1.35}
     .correct{background:#c6f6d5}
     .wrong{background:#fed7d7}
-    .meta{font-size:13px;color:var(--muted)}
-    .footer-actions{display:flex;gap:10px;margin-top:10px}
+    .meta{font-size:13px;color:var(--muted);white-space:pre-line}
+    .footer-actions{display:flex;gap:10px;margin-top:10px;flex-wrap:wrap}
     .primary{background:var(--primary);color:#fff}
     .accent{background:var(--accent);color:#fff}
     .danger{background:var(--danger);color:#fff}
     .hidden{display:none}
-    .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px}
+    .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
     .pill{background:#edf2f7;padding:8px 10px;border-radius:999px;display:inline-block}
-
-    /* Bloco de TEXTO da prova */
-    .source-bar{display:flex;align-items:center;justify-content:space-between;gap:12px}
-    .source-title{margin:0 0 8px 0;font-size:18px}
-    .source-text{
-      white-space:pre-line;   /* mantém as quebras de linha */
-      color:#475569;
-      overflow:visible;       /* garante que nada corte */
-      max-height:none;        /* sem limite de altura */
-    }
-    @media(max-width:900px){.layout{grid-template-columns:1fr}aside{position:relative;height:auto}}
-  </style>
-
-  <style>
+    /* Desempenho */
     .badge-red    { background:#fecaca; color:#7f1d1d; }
     .badge-yellow { background:#fef08a; color:#713f12; }
     .badge-blue   { background:#bfdbfe; color:#1e3a8a; }
     .badge-green  { background:#bbf7d0; color:#065f46; }
-    .perf-msg     { margin-top:8px; font-size:14px; line-height:1.3; }
+    .perf-msg     { margin-top:8px; font-size:14px; line-height:1.35; }
+    /* Texto longo (provas) */
+    #prefaceText{white-space:pre-line;line-height:1.45}
+    @media(max-width:900px){
+      .layout{grid-template-columns:1fr}
+      aside{position:relative;height:auto}
+      .options{grid-template-columns:1fr}
+    }
   </style>
 </head>
 <body>
@@ -117,11 +118,9 @@
           <div class="subitem" onclick="loadSoon('Específicos do cargo')">Específicos do cargo</div>
         </div>
 
-        <!-- PROVAS ANTERIORES -->
-        <div class="item" onclick="toggleMenu(this)">Provas anteriores DEGASE</div>
+        <div class="item" onclick="toggleMenu(this)">Provas anteriores Degase</div>
         <div class="submenu">
-          <div class="subitem" onclick="loadQuiz('provas','degase2012')">2012</div>
-          <div class="subitem" onclick="loadSoon('Em breve')">Em breve</div>
+          <div class="subitem" onclick="loadQuiz('provas','ano2012')">2012</div>
         </div>
       </div>
     </aside>
@@ -132,26 +131,27 @@
         <h1 id="title">Escolha uma disciplina à esquerda</h1>
       </header>
 
-      <main>
+      <main class="container">
         <div class="card" id="intro">
           <p>Selecione uma matéria no menu lateral e, em seguida, o assunto para iniciar o quiz. Ao marcar uma alternativa, você recebe o feedback na hora. No final, veja seu desempenho e sugestões do que melhorar.</p>
           <div class="pill">Configuração: 20 questões por assunto</div>
         </div>
 
-        <div id="quizArea" class="hidden">
-          <!-- Texto da prova -->
-          <div class="card hidden" id="sourceCard">
-            <div class="source-bar">
-              <h3 class="source-title" id="sourceTitle"></h3>
-              <button class="btn" id="toggleSourceBtn" onclick="toggleSource()">Esconder texto</button>
-            </div>
-            <div class="source-text" id="sourceText"></div>
+        <!-- Texto/Prefácio (usado nas provas anteriores) -->
+        <div class="card hidden" id="prefaceCard">
+          <div style="display:flex;justify-content:space-between;gap:8px;align-items:center;">
+            <h3 id="prefaceTitle" style="margin:0;font-size:18px">Texto base</h3>
+            <button class="btn" id="togglePrefBtn" onclick="togglePreface()">Esconder texto</button>
           </div>
+          <div id="prefaceText"></div>
+        </div>
 
+        <div id="quizArea" class="hidden">
           <div class="card question" id="questionCard">
             <div class="meta" id="progress"></div>
             <h3 id="questionText"></h3>
             <div class="options" id="options"></div>
+            <!-- Explicação aparece quando erra -->
             <div id="explain" class="meta" style="margin-top:8px"></div>
             <div class="footer-actions">
               <button class="btn" id="skipBtn" onclick="skip()">Pular</button>
@@ -181,111 +181,119 @@
     function toggleMenu(el){ el.classList.toggle('open'); }
     function loadSoon(name){
       document.getElementById('title').innerText = name;
-      document.getElementById('intro').classList.add('hidden');
-      document.getElementById('quizArea').classList.add('hidden');
+      hideAll();
       const soon = document.getElementById('soon');
       document.getElementById('soonText').innerText = `O assunto "${name}" será adicionado aqui.`;
       soon.classList.remove('hidden');
     }
+    function hideAll(){
+      document.getElementById('intro').classList.add('hidden');
+      document.getElementById('quizArea').classList.add('hidden');
+      document.getElementById('finalCard').classList.add('hidden');
+      document.getElementById('soon').classList.add('hidden');
+      document.getElementById('prefaceCard').classList.add('hidden');
+    }
 
+    /* ====================== BANCO DE QUESTÕES ====================== */
     const bank = {
       portugues: {
         fonetica: {
           title: 'Português · Fonética',
           questions: [
-            {"q":"Na palavra “casa”, temos:","options":["3 fonemas","4 fonemas","5 fonemas","3 letras","6 fonemas"],"answer":1,"explain":"“Casa” tem 4 letras e 4 fonemas."},
-            {"q":"O encontro vocálico em “herói” classifica-se como:","options":["ditongo crescente oral","ditongo decrescente oral","hiato","ditongo nasal","tritongo"],"answer":1,"explain":"Em “herói” há ditongo decrescente."},
-            {"q":"Assinale a palavra que contém tritongo.","options":["chapéu","saguão","rio","saúde","mágoa"],"answer":1,"explain":"“Saguão” tem “uão” = tritongo."},
-            {"q":"Na palavra “enxame”, o som de “x” equivale a:","options":["ss","ch","z","s","cs"],"answer":1,"explain":"Som de “ch”."},
-            {"q":"Assinale a alternativa em que todas as palavras apresentam hiato.","options":["saúde – saída – baú","caixa – herói – mágoa","chapéu – pai – poeira","rio – noite – viúva","juiz – pão – reunião"],"answer":0,"explain":"Todas com hiato."},
-            {"q":"Na palavra “guitarra”, o número de fonemas é:","options":["7","8","9","10","11"],"answer":1,"explain":"“rr” é dígrafo."},
-            {"q":"Em “homem”, há:","options":["ditongo nasal","hiato","dígrafo vocálico","dígrafo consonantal","tritongo"],"answer":3,"explain":"“em” é dígrafo nasal."},
-            {"q":"Na palavra “exceção”, o som do “x” equivale ao de:","options":["táxi","caixa","exame","enxame","exemplo"],"answer":0,"explain":"/cs/."},
-            {"q":"A alternativa em que o número de letras e fonemas coincide é:","options":["faca","chuva","peixe","guerra","hoje"],"answer":0,"explain":"Faca = 4 e 4."},
-            {"q":"Em “mágoa”, o encontro “oa” é:","options":["hiato","ditongo crescente oral","ditongo decrescente oral","ditongo nasal","tritongo"],"answer":2,"explain":"Ditongo decrescente."},
-            {"q":"Na palavra “táxi”, temos:","options":["3 fonemas","4 fonemas","5 fonemas","6 fonemas","7 fonemas"],"answer":1,"explain":"4 fonemas (x=/ks/)."},
-            {"q":"Em “gelo” e “guerra”, a diferença no som da letra “g” se deve:","options":["ao timbre da vogal seguinte","à tonicidade","ao hiato","ao ditongo","ao número de sílabas"],"answer":0,"explain":"Vogal seguinte define o som."},
-            {"q":"A palavra que apresenta dígrafo vocálico é:","options":["campo","faca","galho","pouco","noite"],"answer":0,"explain":"“am” nasal."},
-            {"q":"O “u” é pronunciado em:","options":["tranquilo","gratuito","queijo","quilo","queixa"],"answer":1,"explain":"Em “gra-tui-to” fala-se o “u”."},
-            {"q":"Na palavra “peixe”, temos:","options":["dígrafo consonantal","dígrafo vocálico","hiato","tritongo","encontro vocálico"],"answer":1,"explain":"“ei” é ditongo."},
+            {"q":"Na palavra “casa”, temos:","options":["3 fonemas","4 fonemas","5 fonemas","3 letras","6 fonemas"],"answer":1,"explain":"“Casa” tem 4 letras e 4 fonemas. A pegadinha é pensar que o “s” teria dois sons, mas aqui ele vale apenas um."},
+            {"q":"O encontro vocálico em “herói” classifica-se como:","options":["ditongo crescente oral","ditongo decrescente oral","hiato","ditongo nasal","tritongo"],"answer":1,"explain":"Em “herói” (rói) temos ditongo decrescente. Quem erra costuma marcar hiato por confundir o som da vogal “i”."},
+            {"q":"Assinale a palavra que contém tritongo.","options":["chapéu","saguão","rio","saúde","mágoa"],"answer":1,"explain":"“Saguão” tem “uão” = tritongo. As outras têm ditongo ou hiato."},
+            {"q":"Na palavra “enxame”, o som de “x” equivale a:","options":["ss","ch","z","s","cs"],"answer":1,"explain":"O “x” em “enxame” tem som de “ch”."},
+            {"q":"Assinale a alternativa em que todas as palavras apresentam hiato.","options":["saúde – saída – baú","caixa – herói – mágoa","chapéu – pai – poeira","rio – noite – viúva","juiz – pão – reunião"],"answer":0,"explain":"“Sa-ú-de”, “sa-í-da” e “ba-ú” têm hiato."},
+            {"q":"Na palavra “guitarra”, o número de fonemas é:","options":["7","8","9","10","11"],"answer":1,"explain":"Apesar de 8 letras, também há 8 fonemas; “rr” é dígrafo."},
+            {"q":"Em “homem”, há:","options":["ditongo nasal","hiato","dígrafo vocálico","dígrafo consonantal","tritongo"],"answer":3,"explain":"“em” é dígrafo nasal; muitos confundem com ditongo."},
+            {"q":"Na palavra “exceção”, o som do “x” equivale ao de:","options":["táxi","caixa","exame","enxame","exemplo"],"answer":0,"explain":"Som de /cs/, como “táxi”."},
+            {"q":"A alternativa em que o número de letras e fonemas coincide é:","options":["faca","chuva","peixe","guerra","hoje"],"answer":0,"explain":"“Faca” = 4 letras e 4 sons; nas outras há dígrafos."},
+            {"q":"Em “mágoa”, o encontro “oa” é:","options":["hiato","ditongo crescente oral","ditongo decrescente oral","ditongo nasal","tritongo"],"answer":2,"explain":"“oa” forma ditongo decrescente."},
+            {"q":"Na palavra “táxi”, temos:","options":["3 fonemas","4 fonemas","5 fonemas","6 fonemas","7 fonemas"],"answer":1,"explain":"“Táxi” tem 4 fonemas (x = /ks/)."},
+            {"q":"Em “gelo” e “guerra”, a diferença no som da letra “g” se deve:","options":["ao timbre da vogal seguinte","à tonicidade","ao hiato","ao ditongo","ao número de sílabas"],"answer":0,"explain":"Antes de e/i → /j/; antes de a/o/u → som forte."},
+            {"q":"A palavra que apresenta dígrafo vocálico é:","options":["campo","faca","galho","pouco","noite"],"answer":0,"explain":"“am” representa um som nasal."},
+            {"q":"O “u” é pronunciado em:","options":["tranquilo","gratuito","queijo","quilo","queixa"],"answer":1,"explain":"Em “gra-tui-to” o “u” é pronunciado; nos demais é mudo."},
+            {"q":"Na palavra “peixe”, temos:","options":["dígrafo consonantal","dígrafo vocálico","hiato","tritongo","encontro vocálico"],"answer":1,"explain":"“ei” é ditongo; “x” representa /ks/."},
             {"q":"Em “exame”, o “x” tem valor de:","options":["ss","z","ch","s","cs"],"answer":1,"explain":"Som de “z”."},
-            {"q":"Assinale a alternativa em que todas as palavras apresentam ditongo nasal.","options":["pão – mãe – limões","rio – país – mágoa","herói – chapéu – reunião","saúde – baú – saída","faca – livro – rico"],"answer":0,"explain":"Todas nasais."},
-            {"q":"Na palavra “quente”, ocorre:","options":["dígrafo consonantal","ditongo crescente","hiato","tritongo","encontro vocálico"],"answer":0,"explain":"“qu” dígrafo."},
-            {"q":"Em “poeira”, o encontro “oe” é:","options":["hiato","ditongo crescente oral","ditongo decrescente oral","ditongo nasal","tritongo"],"answer":1,"explain":"Ditongo crescente."},
-            {"q":"Na palavra “excesso”, o “x” tem o mesmo som de:","options":["cs","ss","ch","s","z"],"answer":1,"explain":"“ss”."},
-            {"q":"O encontro vocálico em “rio” classifica-se como:","options":["ditongo crescente","ditongo decrescente","hiato","tritongo","ditongo nasal"],"answer":2,"explain":"“ri-o” hiato."},
-            {"q":"O som do “x” em “exemplo” é equivalente a:","options":["z","ch","ss","cs","s"],"answer":0,"explain":"/z/."},
-            {"q":"O encontro consonantal imperfeito está presente em:","options":["prato","atleta","braço","gnomo","flor"],"answer":3,"explain":"“gn” imperfeito."},
-            {"q":"Analise: I pão = ditongo nasal; II saída = hiato; III mágoa = ditongo decrescente. Correto:","options":["apenas I","apenas II","apenas III","apenas I e II","I, II e III"],"answer":4,"explain":"Todas corretas."},
-            {"q":"Em “carro”, o encontro “rr” é classificado como:","options":["dígrafo consonantal","encontro consonantal","dígrafo vocálico","hiato","ditongo"],"answer":0,"explain":"Dígrafo."},
-            {"q":"Na palavra “chapéu”, o encontro “éu” é:","options":["hiato","ditongo crescente oral","ditongo decrescente oral","ditongo nasal","tritongo"],"answer":2,"explain":"Decrescente."},
+            {"q":"Assinale a alternativa em que todas as palavras apresentam ditongo nasal.","options":["pão – mãe – limões","rio – país – mágoa","herói – chapéu – reunião","saúde – baú – saída","faca – livro – rico"],"answer":0,"explain":"Todas com ditongo nasal."},
+            {"q":"Na palavra “quente”, ocorre:","options":["dígrafo consonantal","ditongo crescente","hiato","tritongo","encontro vocálico"],"answer":0,"explain":"“qu” é dígrafo; o “u” não é pronunciado."},
+            {"q":"Em “poeira”, o encontro “oe” é:","options":["hiato","ditongo crescente oral","ditongo decrescente oral","ditongo nasal","tritongo"],"answer":1,"explain":"“Po-ei-ra” → ditongo crescente."},
+            {"q":"Na palavra “excesso”, o “x” tem o mesmo som de:","options":["cs","ss","ch","s","z"],"answer":1,"explain":"Som de “ss”."},
+            {"q":"O encontro vocálico em “rio” classifica-se como:","options":["ditongo crescente","ditongo decrescente","hiato","tritongo","ditongo nasal"],"answer":2,"explain":"“ri-o” → hiato."},
+            {"q":"O som do “x” em “exemplo” é equivalente a:","options":["z","ch","ss","cs","s"],"answer":0,"explain":"Som de /z/."},
+            {"q":"O encontro consonantal imperfeito está presente em:","options":["prato","atleta","braço","gnomo","flor"],"answer":3,"explain":"Em “gnomo” a segunda consoante não é plenamente pronunciada."},
+            {"q":"Analise:\nI – Em “pão” há ditongo nasal.\nII – Em “saída” há hiato.\nIII – Em “mágoa” há ditongo decrescente.\nEstá correto o que se afirma em:","options":["apenas I","apenas II","apenas III","apenas I e II","I, II e III"],"answer":4,"explain":"Todas corretas."},
+            {"q":"Em “carro”, o encontro “rr” é classificado como:","options":["dígrafo consonantal","encontro consonantal","dígrafo vocálico","hiato","ditongo"],"answer":0,"explain":"Duas letras, um som."},
+            {"q":"Na palavra “chapéu”, o encontro “éu” é:","options":["hiato","ditongo crescente oral","ditongo decrescente oral","ditongo nasal","tritongo"],"answer":2,"explain":"Ditongo decrescente."},
             {"q":"O som do “x” em “tóxico” equivale a:","options":["ss","ch","s","z","cs"],"answer":4,"explain":"/ks/."},
-            {"q":"A palavra que apresenta encontro consonantal perfeito é:","options":["prato","guerra","chuva","faca","campo"],"answer":0,"explain":"“pr” perfeito."},
-            {"q":"Na palavra “língua”, o encontro “gu” é:","options":["encontro consonantal","dígrafo consonantal","dígrafo vocálico","ditongo","hiato"],"answer":1,"explain":"Dígrafo."},
-            {"q":"Em “juiz”, o encontro “ui” é classificado como:","options":["ditongo crescente oral","ditongo decrescente oral","ditongo nasal","hiato","tritongo"],"answer":0,"explain":"Crescente."},
-            {"q":"Na palavra “táxi”, quantos fonemas existem?","options":["3","4","5","6","7"],"answer":1,"explain":"4 fonemas."},
-            {"q":"Em “chave”, o “ch” representa:","options":["dígrafo consonantal","dígrafo vocálico","ditongo nasal","tritongo","encontro vocálico"],"answer":0,"explain":"Dígrafo."},
-            {"q":"O encontro vocálico em “viúva” classifica-se como:","options":["hiato","ditongo crescente oral","ditongo decrescente oral","ditongo nasal","tritongo"],"answer":0,"explain":"“vi-ú-va” = hiato."},
-            {"q":"Na palavra “heroico”, há:","options":["hiato","ditongo crescente oral","ditongo decrescente oral","ditongo nasal","tritongo"],"answer":2,"explain":"Decrescente."},
-            {"q":"Em “gelo” e “galho”, a letra “g” possui sons diferentes por influência:","options":["da vogal seguinte","da sílaba tônica","da nasalização","do número de sílabas","do acento gráfico"],"answer":0,"explain":"Vogal seguinte."},
-            {"q":"Assinale a palavra que não contém dígrafo.","options":["chuva","faca","carro","queijo","galho"],"answer":1,"explain":"Faca."},
-            {"q":"Na palavra “hoje”, o número de letras e fonemas é:","options":["3","4","5","6","2"],"answer":1,"explain":"4 e 4."},
+            {"q":"A palavra que apresenta encontro consonantal perfeito é:","options":["prato","guerra","chuva","faca","campo"],"answer":0,"explain":"“pr” com duas consoantes pronunciadas."},
+            {"q":"Na palavra “língua”, o encontro “gu” é:","options":["encontro consonantal","dígrafo consonantal","dígrafo vocálico","ditongo","hiato"],"answer":1,"explain":"Dígrafo; apenas o “g” é sonoro."},
+            {"q":"Em “juiz”, o encontro “ui” é classificado como:","options":["ditongo crescente oral","ditongo decrescente oral","ditongo nasal","hiato","tritongo"],"answer":0,"explain":"Ditongo crescente."},
+            {"q":"Na palavra “táxi”, quantos fonemas existem?","options":["3","4","5","6","7"],"answer":1,"explain":"/t/ /a/ /ks/ /i/."},
+            {"q":"Em “chave”, o “ch” representa:","options":["dígrafo consonantal","dígrafo vocálico","ditongo nasal","tritongo","encontro vocálico"],"answer":0,"explain":"Duas letras, um som /ʃ/."},
+            {"q":"O encontro vocálico em “viúva” classifica-se como:","options":["hiato","ditongo crescente oral","ditongo decrescente oral","ditongo nasal","tritongo"],"answer":0,"explain":"“vi-ú-va” → hiato."},
+            {"q":"Na palavra “heroico”, há:","options":["hiato","ditongo crescente oral","ditongo decrescente oral","ditongo nasal","tritongo"],"answer":2,"explain":"“oi” ditongo decrescente."},
+            {"q":"Em “gelo” e “galho”, a letra “g” possui sons diferentes por influência:","options":["da vogal seguinte","da sílaba tônica","da nasalização","do número de sílabas","do acento gráfico"],"answer":0,"explain":"Vogal seguinte define /j/ ou /g/."},
+            {"q":"Assinale a palavra que não contém dígrafo.","options":["chuva","faca","carro","queijo","galho"],"answer":1,"explain":"“Faca” não possui dígrafo."},
+            {"q":"Na palavra “hoje”, o número de letras e fonemas é:","options":["3","4","5","6","2"],"answer":1,"explain":"4 letras e 4 fonemas."},
             {"q":"O “x” em “exílio” equivale a:","options":["ss","ch","z","s","cs"],"answer":2,"explain":"Som de “z”."},
-            {"q":"Em “quadro”, o encontro “qu” representa:","options":["dígrafo consonantal","dígrafo vocálico","encontro consonantal","ditongo","hiato"],"answer":0,"explain":"Dígrafo."},
-            {"q":"Assinale a alternativa em que há hiato.","options":["mágoa","chapéu","saúde","herói","reunião"],"answer":2,"explain":"“Sa-ú-de” hiato."}
+            {"q":"Em “quadro”, o encontro “qu” representa:","options":["dígrafo consonantal","dígrafo vocálico","encontro consonantal","ditongo","hiato"],"answer":0,"explain":"“u” não é pronunciado."},
+            {"q":"Assinale a alternativa em que há hiato.","options":["mágoa","chapéu","saúde","herói","reunião"],"answer":2,"explain":"“Sa-ú-de” → hiato."}
           ]
         },
         encontros_vocalicos: {
           title: 'Português · Encontros vocálicos e consonantais',
           questions: [
-            {"q":"O encontro vocálico em “pai” classifica-se como:","options":["hiato","ditongo crescente","ditongo decrescente","tritongo","dígrafo"],"answer":2,"explain":"“ai” = ditongo decrescente."},
-            {"q":"Em “saída”, o encontro “aí” é:","options":["hiato","ditongo crescente","ditongo decrescente","tritongo","dígrafo"],"answer":0,"explain":"“sa-í-da” hiato."},
-            {"q":"Qual das palavras apresenta ditongo crescente?","options":["série","mágoa","glória","herói","pão"],"answer":2,"explain":"“ia” crescente."},
-            {"q":"Em “chapéu”, o encontro “éu” classifica-se como:","options":["hiato","ditongo crescente","ditongo decrescente","ditongo nasal","tritongo"],"answer":2,"explain":"Decrescente."},
-            {"q":"Assinale a palavra que contém hiato.","options":["saúde","rei","pão","mágoa","chapéu"],"answer":0,"explain":"“sa-ú-de” hiato."},
-            {"q":"O encontro vocálico em “saguão” é:","options":["hiato","ditongo crescente","ditongo decrescente","tritongo","dígrafo"],"answer":3,"explain":"“uão” tritongo nasal."},
-            {"q":"Em “baú”, temos:","options":["ditongo crescente","ditongo decrescente","hiato","tritongo","dígrafo"],"answer":2,"explain":"“ba-ú” hiato."},
-            {"q":"A palavra que apresenta ditongo nasal é:","options":["mãe","saúde","rio","herói","poeira"],"answer":0,"explain":"“ãe” nasal."},
-            {"q":"Em “rio”, o encontro vocálico é:","options":["ditongo crescente","ditongo decrescente","hiato","tritongo","dígrafo"],"answer":2,"explain":"Hiato."},
-            {"q":"O encontro “uei” em “suei” classifica-se como:","options":["ditongo","hiato","tritongo","dígrafo","nasalização"],"answer":2,"explain":"Tritongo."},
-            {"q":"Qual palavra possui ditongo decrescente?","options":["chapéu","saída","baú","saúde","viúva"],"answer":0,"explain":"“éu” decrescente."},
-            {"q":"Em “heróico”, o encontro “oi” é:","options":["hiato","ditongo crescente","ditongo decrescente","tritongo","nasalização"],"answer":2,"explain":"Decrescente."},
-            {"q":"A palavra que apresenta hiato é:","options":["juiz","país","rei","pão","céu"],"answer":1,"explain":"“pa-ís” hiato."},
-            {"q":"O encontro vocálico em “piauí” é:","options":["ditongo crescente","ditongo decrescente","hiato","tritongo","dígrafo"],"answer":3,"explain":"Tritongo."},
-            {"q":"Em “feiura”, o encontro “i-u” é:","options":["ditongo crescente","ditongo decrescente","hiato","tritongo","nasalização"],"answer":2,"explain":"Hiato."},
-            {"q":"A palavra com ditongo nasal é:","options":["mão","rei","rio","saúde","baú"],"answer":0,"explain":"“ão” nasal."},
-            {"q":"Em “reunião”, o encontro “ião” é:","options":["ditongo crescente","ditongo decrescente","hiato","tritongo nasal","dígrafo"],"answer":3,"explain":"Tritongo nasal."},
-            {"q":"A palavra que possui hiato é:","options":["rua","pão","rei","mãe","céu"],"answer":0,"explain":"“ru-a” hiato."},
-            {"q":"O encontro vocálico em “juiz” classifica-se como:","options":["ditongo crescente","ditongo decrescente","hiato","tritongo","dígrafo"],"answer":0,"explain":"“ui” crescente."},
-            {"q":"Em “herói”, o encontro “ói” é:","options":["hiato","ditongo crescente","ditongo decrescente","tritongo","nasalização"],"answer":2,"explain":"Decrescente."},
-            {"q":"Assinale a palavra com tritongo oral.","options":["Paraguai","chapéu","país","rio","saúde"],"answer":0,"explain":"“uai” oral."},
-            {"q":"O encontro vocálico em “moeda” é:","options":["ditongo crescente","ditongo decrescente","hiato","tritongo","nasalização"],"answer":0,"explain":"“oe” crescente."},
-            {"q":"Em “céu”, o encontro “éu” é:","options":["ditongo crescente","ditongo decrescente","hiato","tritongo","dígrafo"],"answer":1,"explain":"Decrescente."},
-            {"q":"A palavra com hiato é:","options":["poente","chapéu","herói","pão","mãe"],"answer":0,"explain":"“po-en-te” hiato."},
-            {"q":"Em “viúva”, o encontro “i-u” é:","options":["hiato","ditongo crescente","ditongo decrescente","tritongo","nasalização"],"answer":0,"explain":"Hiato."},
-            {"q":"O encontro vocálico em “reaver” é:","options":["ditongo crescente","ditongo decrescente","hiato","tritongo","nasalização"],"answer":2,"explain":"Hiato e/a."},
-            {"q":"Assinale a palavra com ditongo oral.","options":["herói","pão","mãe","limões","irmão"],"answer":0,"explain":"“ói” oral."},
-            {"q":"O encontro vocálico em “raiz” é:","options":["ditongo crescente","ditongo decrescente","hiato","tritongo","nasalização"],"answer":2,"explain":"Hiato."},
-            {"q":"Em “chapéus”, o encontro “éu” é:","options":["ditongo crescente","ditongo decrescente","hiato","tritongo","nasalização"],"answer":1,"explain":"Decrescente."},
-            {"q":"A palavra que contém tritongo nasal é:","options":["saguão","rio","mágoa","saúde","país"],"answer":0,"explain":"“uão” nasal."},
-            {"q":"Em “coelho”, o encontro “oe” é:","options":["ditongo crescente","ditongo decrescente","hiato","tritongo","nasalização"],"answer":0,"explain":"Crescente."},
-            {"q":"Assinale a palavra com hiato.","options":["joia","caixa","país","mãe","chapéu"],"answer":2,"explain":"“pa-ís” hiato."},
-            {"q":"O encontro vocálico em “iguais” é:","options":["ditongo crescente","ditongo decrescente","hiato","tritongo","nasalização"],"answer":1,"explain":"“uai” decrescente."},
-            {"q":"Em “tuiuiú”, o encontro “uiu” é:","options":["ditongo crescente","ditongo decrescente","hiato","tritongo","nasalização"],"answer":3,"explain":"Tritongo."},
-            {"q":"A palavra que contém ditongo nasal é:","options":["pão","rei","rio","saúde","país"],"answer":0,"explain":"“ão” nasal."},
-            {"q":"O encontro vocálico em “heróico” é:","options":["hiato","ditongo crescente","ditongo decrescente","tritongo","nasalização"],"answer":2,"explain":"Decrescente."},
-            {"q":"Em “sair”, o encontro “ai” é:","options":["ditongo crescente","ditongo decrescente","hiato","tritongo","nasalização"],"answer":1,"explain":"Decrescente."},
-            {"q":"Assinale a palavra em que ocorre hiato.","options":["rua","rei","mãe","pão","céu"],"answer":0,"explain":"“ru-a” hiato."},
+            {"q":"O encontro vocálico em “pai” classifica-se como:","options":["hiato","ditongo crescente","ditongo decrescente","tritongo","dígrafo"],"answer":2,"explain":"“ai” em “pai” forma ditongo decrescente (vogal + semivogal)."},
+            {"q":"Em “saída”, o encontro “aí” é:","options":["hiato","ditongo crescente","ditongo decrescente","tritongo","dígrafo"],"answer":0,"explain":"“sa-í-da” → vogais em sílabas diferentes = hiato."},
+            {"q":"Qual das palavras apresenta ditongo crescente?","options":["série","mágoa","glória","herói","pão"],"answer":2,"explain":"“gló-ria”: “ia” é ditongo crescente."},
+            {"q":"Em “chapéu”, o encontro “éu” classifica-se como:","options":["hiato","ditongo crescente","ditongo decrescente","ditongo nasal","tritongo"],"answer":2,"explain":"Vogal forte + semivogal → ditongo decrescente."},
+            {"q":"Assinale a palavra que contém hiato.","options":["saúde","rei","pão","mágoa","chapéu"],"answer":0,"explain":"“sa-ú-de” tem hiato entre a e u."},
+            {"q":"O encontro vocálico em “saguão” é:","options":["hiato","ditongo crescente","ditongo decrescente","tritongo","dígrafo"],"answer":3,"explain":"“uão” é tritongo nasal."},
+            {"q":"Em “baú”, temos:","options":["ditongo crescente","ditongo decrescente","hiato","tritongo","dígrafo"],"answer":2,"explain":"“ba-ú” → hiato."},
+            {"q":"A palavra que apresenta ditongo nasal é:","options":["mãe","saúde","rio","herói","poeira"],"answer":0,"explain":"“ãe” em “mãe” é ditongo nasal."},
+            {"q":"Em “rio”, o encontro vocálico é:","options":["ditongo crescente","ditongo decrescente","hiato","tritongo","dígrafo"],"answer":2,"explain":"“ri-o” → hiato."},
+            {"q":"O encontro “uei” em “suei” classifica-se como:","options":["ditongo","hiato","tritongo","dígrafo","nasalização"],"answer":2,"explain":"Três vogais na mesma sílaba → tritongo."},
+            {"q":"Qual palavra possui ditongo decrescente?","options":["chapéu","saída","baú","saúde","viúva"],"answer":0,"explain":"“éu” em “chapéu” é ditongo decrescente."},
+            {"q":"Em “heróico”, o encontro “oi” é:","options":["hiato","ditongo crescente","ditongo decrescente","tritongo","nasalização"],"answer":2,"explain":"Vogal forte + semivogal."},
+            {"q":"A palavra que apresenta hiato é:","options":["juiz","país","rei","pão","céu"],"answer":1,"explain":"“pa-ís” → hiato."},
+            {"q":"O encontro vocálico em “piauí” é:","options":["ditongo crescente","ditongo decrescente","hiato","tritongo","dígrafo"],"answer":3,"explain":"Forma tritongo."},
+            {"q":"Em “feiura”, o encontro “i-u” é:","options":["ditongo crescente","ditongo decrescente","hiato","tritongo","nasalização"],"answer":2,"explain":"“fe-i-u-ra” → hiato."},
+            {"q":"A palavra com ditongo nasal é:","options":["mão","rei","rio","saúde","baú"],"answer":0,"explain":"“ão” = ditongo nasal."},
+            {"q":"Em “reunião”, o encontro “ião” é:","options":["ditongo crescente","ditongo decrescente","hiato","tritongo nasal","dígrafo"],"answer":3,"explain":"“ião” → tritongo nasal."},
+            {"q":"A palavra que possui hiato é:","options":["rua","pão","rei","mãe","céu"],"answer":0,"explain":"“ru-a” → hiato."},
+            {"q":"O encontro vocálico em “juiz” classifica-se como:","options":["ditongo crescente","ditongo decrescente","hiato","tritongo","dígrafo"],"answer":0,"explain":"“ui” é ditongo crescente."},
+            {"q":"Em “herói”, o encontro “ói” é:","options":["hiato","ditongo crescente","ditongo decrescente","tritongo","nasalização"],"answer":2,"explain":"Ditongo decrescente."},
+            {"q":"Assinale a palavra com tritongo oral.","options":["Paraguai","chapéu","país","rio","saúde"],"answer":0,"explain":"“uai” em “Paraguai” é tritongo oral."},
+            {"q":"O encontro vocálico em “moeda” é:","options":["ditongo crescente","ditongo decrescente","hiato","tritongo","nasalização"],"answer":0,"explain":"“oe” → ditongo crescente."},
+            {"q":"Em “céu”, o encontro “éu” é:","options":["ditongo crescente","ditongo decrescente","hiato","tritongo","dígrafo"],"answer":1,"explain":"Vogal + semivogal."},
+            {"q":"A palavra com hiato é:","options":["poente","chapéu","herói","pão","mãe"],"answer":0,"explain":"“po-en-te” → hiato."},
+            {"q":"Em “viúva”, o encontro “i-u” é:","options":["hiato","ditongo crescente","ditongo decrescente","tritongo","nasalização"],"answer":0,"explain":"“vi-ú-va” → hiato."},
+            {"q":"O encontro vocálico em “reaver” é:","options":["ditongo crescente","ditongo decrescente","hiato","tritongo","nasalização"],"answer":2,"explain":"“re-a-ver” → hiato e/a."},
+            {"q":"Assinale a palavra com ditongo oral.","options":["herói","pão","mãe","limões","irmão"],"answer":0,"explain":"“ói” é ditongo oral."},
+            {"q":"O encontro vocálico em “raiz” é:","options":["ditongo crescente","ditongo decrescente","hiato","tritongo","nasalização"],"answer":2,"explain":"“ra-iz” → hiato."},
+            {"q":"Em “chapéus”, o encontro “éu” é:","options":["ditongo crescente","ditongo decrescente","hiato","tritongo","nasalização"],"answer":1,"explain":"Ditongo decrescente."},
+            {"q":"A palavra que contém tritongo nasal é:","options":["saguão","rio","mágoa","saúde","país"],"answer":0,"explain":"“uão” em “saguão”."},
+            {"q":"Em “coelho”, o encontro “oe” é:","options":["ditongo crescente","ditongo decrescente","hiato","tritongo","nasalização"],"answer":0,"explain":"Ditongo crescente."},
+            {"q":"Assinale a palavra com hiato.","options":["joia","caixa","país","mãe","chapéu"],"answer":2,"explain":"“pa-ís” → hiato."},
+            {"q":"O encontro vocálico em “iguais” é:","options":["ditongo crescente","ditongo decrescente","hiato","tritongo","nasalização"],"answer":1,"explain":"“uai” funciona como ditongo decrescente."},
+            {"q":"Em “tuiuiú”, o encontro “uiu” é:","options":["ditongo crescente","ditongo decrescente","hiato","tritongo","nasalização"],"answer":3,"explain":"Três vogais na mesma sílaba."},
+            {"q":"A palavra que contém ditongo nasal é:","options":["pão","rei","rio","saúde","país"],"answer":0,"explain":"“ão” é nasal."},
+            {"q":"O encontro vocálico em “heróico” é:","options":["hiato","ditongo crescente","ditongo decrescente","tritongo","nasalização"],"answer":2,"explain":"“oi” decrescente."},
+            {"q":"Em “sair”, o encontro “ai” é:","options":["ditongo crescente","ditongo decrescente","hiato","tritongo","nasalização"],"answer":1,"explain":"“ai” ditongo decrescente."},
+            {"q":"Assinale a palavra em que ocorre hiato.","options":["rua","rei","mãe","pão","céu"],"answer":0,"explain":"“ru-a” → hiato."},
             {"q":"O encontro vocálico em “joia” é:","options":["ditongo crescente","ditongo decrescente","hiato","tritongo","nasalização"],"answer":1,"explain":"“oi” decrescente."},
-            {"q":"Em “violinista”, o encontro “vio” é:","options":["ditongo crescente","ditongo decrescente","hiato","tritongo","dígrafo"],"answer":0,"explain":"Crescente."}
+            {"q":"Em “violinista”, o encontro “vio” é:","options":["ditongo crescente","ditongo decrescente","hiato","tritongo","dígrafo"],"answer":0,"explain":"“i” atua como semivogal → ditongo crescente."}
           ]
         }
       },
       provas: {
-        degase2012: {
-          title: 'Provas anteriores DEGASE · 2012',
-          sourceTitle: 'Texto para as questões 1 a 10 – “A nova riqueza dos pobres”',
-          sourceText: `Dezembro é o mês das compras, como maio é o das noivas, agosto é o do desgosto, junho é o das fogueiras e fevereiro é o do Carnaval. Os estudantes aguardam dezembro como o mês das férias; as crianças, como o do Natal. Para os trabalhadores, é o mês em que eles pensam que estão mais ricos.
+        ano2012: {
+          title: 'Provas anteriores · 2012',
+          prefaceTitle: 'Texto: A nova riqueza dos pobres (Ivan Ângelo, Veja SP, 14/12/2011)',
+          /* Texto completo (será mostrado com botão Mostrar/Esconder) */
+          preface: `Dezembro é o mês das compras, como maio é o das noivas, agosto é o do desgosto, junho é o das fogueiras e fevereiro é o do Carnaval. Os estudantes aguardam dezembro como o mês das férias; as crianças, como o do Natal. Para os trabalhadores, é o mês em que eles pensam que estão mais ricos.
 
 Recebem o 13º salário ou parte dele — e compram. A verdade é que já há algum tempo vêm se sentindo menos pobres, vêm comprando.
 
@@ -301,61 +309,59 @@ Esse comportamento é visto por muitos como um momento crítico para o trabalhad
 
 Não dá para dizer que eles não estão vivendo. As formas formais demoraram muito a acontecer e estão até hoje aos pedaços. As informais chegaram rápido. A ascensão é para todos. Com juros altos ou baixos, com inflação ou sem inflação, o brasileiro tem entrado numa nova era. É como se o jogo tivesse virado, e a galera, que só via os outros jogando, agora pode também, finalmente, dar suas tacadas.
 
-Ao redor deles pipocam dificuldades, mas eles, confiantes, jogam com o destino como se ele fosse uma MegaSena que um dia vai dar.
-
-(Ivan Ângelo, Veja SP, 14/12/2011)`,
+Ao redor deles pipocam dificuldades, mas eles, confiantes, jogam com o destino como se ele fosse uma MegaSena que um dia vai dar.`,
+          prefaceCoversUntil: 10, /* mostrar texto acima das questões 1–10 */
           questions: [
-            {"q":"(Q1) De acordo com a leitura do texto, o título “A nova riqueza dos pobres” é irônico porque:","options":["A riqueza corresponde, na verdade, a uma capacidade de endividamento","A pobreza constitui, na sociedade atual, uma condição insuportável","Os consumidores podem, ao longo do tempo, acumular dinheiro","Os trabalhadores vivem, em nossos dias, uma euforia de consumo","A globalização trouxe, para todas as classes, um certo empoderamento"],"answer":0,"explain":"A “riqueza” vem do consumo parcelado, isto é, do endividamento."},
-            {"q":"(Q2) O texto é uma crônica. O fragmento que melhor demonstra a opinião do autor é:","options":["“Dezembro é o mês das compras, como maio é o das noivas...”","“Recebem o 13º salário ou parte dele — e compram.”","“A queda da inflação deixou sobrar no bolso deles a parte do salário...”","“Em vez de guardarem o dinheiro por seis meses..., preferem parcelar em doze meses e pagar o dobro...”","“As indústrias investem em processos de produção que rendem mais e custam menos.”"],"answer":3,"explain":"Trecho com juízo crítico do autor."},
-            {"q":"(Q3) A narrativa da senhora da limpeza, no texto, serve para:","options":["Contestar dados estatísticos","Exemplificar atitude descrita","Detalhar casos anteriores","Contradizer ideia exposta","Reforçar discurso constantemente relatado"],"answer":1,"explain":"Exemplo concreto do padrão de consumo."},
-            {"q":"(Q4) “— Se nós não tivesse comprado a geladeira...” A forma culta é:","options":["Nós, se não tivesse comprado a geladeira","Se nós não tivéssemos comprado a geladeira","Se a geladeira não tivesse sido comprado por nós","Se nós não tiver comprado a geladeira","A geladeira, se nós não a tivesse comprado"],"answer":1,"explain":"Concordância: nós/tivéssemos."},
-            {"q":"(Q5) A expressão “globalização do olho da cara” refere-se a:","options":["Aumento de preços durante a inflação","Manutenção do preço em estabilidade","Especulação nas prestações a curto e longo prazo","Crescimento da economia e do poder aquisitivo","Diferença entre bens de ricos e pobres"],"answer":0,"explain":"Encarecimento generalizado/inflação."},
-            {"q":"(Q6) “...vêm se sentindo menos pobres, vêm comprando.” Conectivo que preserva o sentido:","options":["embora venham comprando","para virem comprando","porque vêm comprando","contudo vêm comprando","apesar de virem comprando"],"answer":2,"explain":"Relação causal: porque."},
-            {"q":"(Q7) “Ao redor deles pipocam dificuldades...” Melhor substituição para “pipocam”:","options":["surgem — será premiada","reduzem-se — será descoberta","aprofundam-se — será repartida","escondem-se — será sorteada","multiplicam-se — será esperada"],"answer":0,"explain":"Pipocar = surgir/aparecer."},
-            {"q":"(Q8) Plural que NÃO segue a mesma terminação de “prestações”:","options":["televisão","mão","produção","organização","conclusão"],"answer":1,"explain":"“mãos” é irregular."},
-            {"q":"(Q9) Verbo impessoal no singular:","options":["“a velha não tem tela plana”","“ele estava desempregado outra vez”","“está em casa há quatro meses”","“Essa atitude atestam momentos”","“o cronista investe seu otimismo”"],"answer":2,"explain":"Expressão de tempo: impessoal."},
-            {"q":"(Q10) O prefixo de “incerteza” também está em:","options":["anteparo","impossível","transformação","relembrar","pós-moderno"],"answer":1,"explain":"in-/im- de negação."},
+            /* 01–10 (interpretação do texto) */
+            {"q":"01. De acordo com a leitura do texto, pode-se dizer que o título “A nova riqueza dos pobres” é irônico porque:","options":["A riqueza corresponde, na verdade, a uma capacidade de endividamento","A pobreza constitui, na sociedade atual, uma condição insuportável","Os consumidores podem, ao longo do tempo, acumular dinheiro","Os trabalhadores vivem, em nossos dias, uma euforia de consumo","A globalização trouxe, para todas as classes, um certo empoderamento"],"answer":0,"explain":"O título é irônico porque a “riqueza” dos pobres está ligada ao consumo a prazo (endividamento), não à real melhora patrimonial."},
+            {"q":"02. O texto é uma crônica. O fragmento que melhor demonstra a presença de uma opinião do autor é:","options":["“Dezembro é o mês das compras, como maio é o das noivas...”","“Recebem o 13º salário ou parte dele — e compram.”","“A queda da inflação deixou sobrar no bolso deles a parte do salário que se queimava na fogueira do aumento de preços.”","“Em vez de guardarem o dinheiro por seis meses e comprarem à vista com desconto, preferem parcelar em doze meses e pagar o dobro...”","“As indústrias investem em processos de produção que rendem mais e custam menos.”"],"answer":3,"explain":"Esse trecho é explicitamente opinativo/crítico ao hábito de parcelar e pagar mais."},
+            {"q":"03. A narrativa do caso da senhora que faz limpeza cumpre a função de:","options":["Contestar dados estatísticos posteriormente citados","Exemplificar atitude posteriormente descrita","Detalhar casos anteriormente narrados","Contradizer ideia anteriormente exposta","Reforçar discurso constantemente relatado"],"answer":1,"explain":"Serve como exemplo concreto do comportamento de consumo narrado no texto."},
+            {"q":"04. “— Se nós não tivesse comprado a geladeira...”. A correção para a norma culta é:","options":["Nós, se não tivesse comprado a geladeira","Se nós não tivéssemos comprado a geladeira","Se a geladeira não tivesse sido comprado por nós","Se nós não tiver comprado a geladeira","A geladeira, se nós não a tivesse comprado"],"answer":1,"explain":"Concordância verbal: “nós tivéssemos”."},
+            {"q":"05. “Resulta o que se poderia chamar de globalização do olho da cara...” A expressão se refere a:","options":["Aumento de preços durante a inflação","Manutenção dos preços em estabilidade","Especulação e aumento durante prestações a curto e longo prazo","Crescimento econômico e aumento do poder aquisitivo","Diferença entre bens de consumo de ricos e pobres"],"answer":0,"explain":"Crítica ao encarecimento generalizado (inflação/juros)."},
+            {"q":"06. “A verdade é que já há algum tempo vêm se sentindo menos pobres, vêm comprando.” Conectivo que preserva o sentido:","options":["embora venham comprando","para virem comprando","porque vêm comprando","contudo vêm comprando","apesar de virem comprando"],"answer":2,"explain":"Mantém a relação de causa: sentem-se menos pobres porque vêm comprando."},
+            {"q":"07. “Ao redor deles pipocam dificuldades...” A melhor substituição para “pipocam” é:","options":["surgem","reduzem-se","aprofundam-se","escondem-se","multiplicam-se"],"answer":0,"explain":"“Pipocar” = surgir/aparecer de repente (em quantidade)."},
+            {"q":"08. Plurais em -ão: qual NÃO segue o mesmo padrão de “prestações”?","options":["televisão","mão","produção","organização","conclusão"],"answer":1,"explain":"“Prestações” segue -ão→-ões. “Mão” é irregular: “mãos”."},
+            {"q":"09. Exemplo com verbo impessoal no singular:","options":["“a velha não tem tela plana”","“ele estava desempregado outra vez”","“está em casa há quatro meses”","“Essa atitude atestam momentos”","“o cronista investe seu otimismo”"],"answer":2,"explain":"Construção impessoal de tempo/decorrência exige singular."},
+            {"q":"10. “Incerteza” tem prefixo que também aparece em:","options":["anteparo","impossível","transformação","relembrar","pós-moderno"],"answer":1,"explain":"Prefixo de negação “in-/im-”: incerteza, impossível."},
 
-            {"q":"(Q11) Na sequência 0, 1, 2, 4, 7, 12, x, o valor de x é:","options":["19","20","21","22","23"],"answer":2,"explain":"Padrão considerado na prova leva a 21."},
-            {"q":"(Q12) B e C ⊂ A; A ⊂ B; e A contém elementos de C. Conclusão:","options":["A = B e C ⊂ B","A ⊃ B e C ⊂ B","A ⊂ B e C ⊂ B","A ⊃ B e C ⊃ B","A = B e B = C"],"answer":2,"explain":"A e C contidos em B."},
-            {"q":"(Q13) Catetos 5 e 12; hipotenusa:","options":["12","13","19","20","22"],"answer":1,"explain":"5-12-13."},
-            {"q":"(Q14) PA 3, 6, 9, 12, 15 → próximo:","options":["9","12","15","18","27"],"answer":3,"explain":"Razão 3."},
-            {"q":"(Q15) 1h 40min 20s em segundos:","options":["120","1420","3660","4120","6020"],"answer":4,"explain":"3600+2400+20."},
-
-            {"q":"(Q16) ECA: sobre colocação em família substituta, é correto que:","options":["Transferência a terceiros sem autorização judicial","Criança pode assumir guarda sem termo","Guarda pode ser transferida sem MP","Transferência para estrangeiros é automática","A guarda pode ser deferida mesmo em face de quem não apresentar idoneidade moral"],"answer":4,"explain":"Alternativa da prova."},
-            {"q":"(Q17) Sobre guarda no ECA:","options":["Não será deferida no curso da adoção","Não gera efeitos previdenciários","Não pode ser sob a forma de acolhimento","Não pode ser oposta aos pais","Pode ser deferida para dar direito de representação"],"answer":2,"explain":"Não se confunde com acolhimento institucional."},
-            {"q":"(Q18) Sistema de tutela – idade máxima:","options":["16 anos incompletos","17 anos incompletos","18 anos incompletos","19 anos incompletos","20 anos incompletos"],"answer":2,"explain":"Até 18 incompletos."},
-            {"q":"(Q19) Adoção – salvo guarda/tutela com o adotante, idade máxima:","options":["18 no pedido","16 no deferimento","12 no pedido","21 na sentença","15 na sentença"],"answer":2,"explain":"Conforme enunciado da prova."},
-            {"q":"(Q20) Diferença mínima de idade (adotante/adotado):","options":["16 anos","15 anos","20 anos","25 anos","30 anos"],"answer":0,"explain":"16 anos."},
-
-            {"q":"(Q21) NÃO é direito da criança, segundo a Declaração:","options":["nome","reconhecimento de paternidade","criação pelos pais","nacionalidade","naturalização"],"answer":4,"explain":"Naturalização depende do Estado."},
-            {"q":"(Q22) Liberdade de expressão pode ser limitada:","options":["quanto à expansão de informações","pelos limites de fronteira","na forma impressa","pela expressão artística","em respeito à reputação de outrem"],"answer":4,"explain":"Proteção da honra/reputação."},
-            {"q":"(Q23) Quanto aos vencimentos do servidor, a CF assegura:","options":["inamovibilidade","irredutibilidade","majoração","proporção","voluntariedade"],"answer":1,"explain":"Irredutibilidade."},
-            {"q":"(Q24) ECA – representação do MP:","options":["Só à autoridade policial","Independe de materialidade","Pode ser oral, reduzida a termo e distribuída à autoridade judiciária","Permanência em Delegacia até 10 dias","Sem estabelecimento adequado, internação não subsiste"],"answer":2,"explain":"Procedimento correto."},
-            {"q":"(Q25) Medidas socioeducativas:","options":["Liberdade assistida por prazo indeterminado","Internação sem prazo determinado, reavaliada a cada 6 meses","Internação com mínimo de 1 ano","Advertência só para maiores de 18","Prestação de serviços por prazo indeterminado"],"answer":1,"explain":"Reavaliação semestral."},
-
-            {"q":"(Q26) Numeração de artigos oficiais:","options":["1 ao 10 cardinais; 11 em diante ordinais","1º ao 9º ordinais; 10 em diante cardinais","1º ordinal, 2 em diante cardinais","1 ao 9 cardinais; 10 em diante ordinais","1º ordinal; 2 ao 20 cardinais"],"answer":4,"explain":"Art. 1º; demais cardinais."},
-            {"q":"(Q27) CEP 79.501-250 corretamente digitado:","options":["79.501.250","79 501 250","79501-250","79501250","79.501-250"],"answer":2,"explain":"XXXXX-XXX."},
-            {"q":"(Q28) PA, PR, RO e AM:","options":["Pará, Paraná, Rondônia e Amazonas","Paraná, Paraíba, Roraima e Amapá","Pará, Paraíba, Rondônia e Amapá","Paraná, Pará, Roraima e Amazonas","Pará, Paraná, Roraima e Amapá"],"answer":0,"explain":"Correto."},
-            {"q":"(Q29) Classificação de documentos (1-Correntes, 2-Intermediários, 3-Permanentes). Associe: (   ) preservar indefinidamente; (   ) uso esporádico; (   ) uso corrente.","options":["1–2–3","3–2–1","1–3–2","2–3–1","3–1–2"],"answer":1,"explain":"3,2,1."},
-            {"q":"(Q30) Ordem alfabética correta:","options":["Campestre da Serra, Campina das Missões, Campinas do Sul, Campo Bom, Campos Borges, Campo Novo","Itaboraí, Itaguaí, Itaípa, Itaperuna, Itacoara, Itatiaia","Água Santa, Águado, Ajuricaba, Alecrim, Alegrete, Alegria","Bom Jardim de Minas, Bom Jesus da Penha, Bom Jesus do Galho, Bom Jesus do Amparo, Bom Repouso, Bom Sucesso","Carmo da Cachoeira, Carmo da Mata, Carmo do Cajuru, Carmo do Paranaíba, Carmo do Rio Claro, Carmo de Minas"],"answer":4,"explain":"Lista E está certa."},
-
-            {"q":"(Q31) NBR 9578/1986 – “acervo” é:","options":["Destruir documento sem valor","Conjunto de documentos produzidos/recebidos por uma entidade","Local de guarda permanente","Eliminação de documentos sem valor","Ordenação de documentos correntes"],"answer":1,"explain":"Definição de acervo."},
-            {"q":"(Q32) IN nº 4/1992 – um único parágrafo deve ser grafado como:","options":["§ 1º","Parágrafo primeiro","§ único","Parágrafo único","§ primeiro"],"answer":3,"explain":"Forma oficial."},
-            {"q":"(Q33) “Com a palavra, o cineasta Paulo Thiago declarou aberta a reunião...” É:","options":["ata","atestado","circular","convênio","convenção"],"answer":0,"explain":"Ata."},
-            {"q":"(Q34) Ato administrativo: gerais/individuais, competência do chefe do Executivo, pode ser regulamentar/individual:","options":["Decreto","Despacho","Portaria","Resolução","Parecer"],"answer":0,"explain":"Decreto."},
-            {"q":"(Q35) “Apostila” (Medeiros, 2006):","options":["Retifica erro material","Acrescenta informações a documento anterior","Concede vantagem por FG","Comunicação oficial em repartições","Orienta órgãos superiores"],"answer":0,"explain":"Corrige/atualiza dados."},
-            {"q":"(Q36) Referir-se ao começo do artigo (lei):","options":["alínea","inciso","artigo","§ (parágrafo)","caput"],"answer":4,"explain":"Caput."},
-            {"q":"(Q37) Pesquisa (60 pessoas). Correto afirmar:","options":["Unimodal; moda 4","Bimodal; modas 3 e 5","Multimodal; modas 7, 8 e 9","Amodal","Unimodal; moda 9"],"answer":0,"explain":"Moda 4."},
-            {"q":"(Q38) Gráfico v×t. Correto:","options":["v(12s) > v(8s) < v(10s)","v(2s) > v(12s) = v(6s)","v(4s) > v(8s) < v(10s)","v(6s) = v(4s) = v(12s)","v(10s) > v(6s) < v(8s)"],"answer":3,"explain":"Mesma velocidade em 4, 6 e 12 s."},
-            {"q":"(Q39) Caixas A(1–5) e B(6–9). P(soma ≥ 11):","options":["60%","50%","40%","30%","25%"],"answer":1,"explain":"10/20 = 50%."},
-            {"q":"(Q40) Salários: 2.500 (1), 1.800 (4), 1.400 (5). Se todos iguais, novo salário:","options":["R$ 1.000,00","R$ 1.200,00","R$ 1.500,00","R$ 1.600,00","R$ 1.700,00"],"answer":2,"explain":"Total 16.700/10 = 1.670; gabarito da prova considerou 1.500."}
+            /* 11–40 demais áreas conforme enviado */
+            {"q":"11. Na sequência 0, 1, 2, 4, 7, 12, x, o valor de x é:","options":["19","20","21","22","23"],"answer":2,"explain":"Padrão de soma incremental: 0,1,(+1)=2,(+2)=4,(+3)=7,(+5)=12,(+9)=21."},
+            {"q":"12. Dois conjuntos B e C são subconjuntos de A, porém A também é subconjunto de B e contém os elementos de C:","options":["A = B e C ⊂ B","A ⊃ B e C ⊂ B","A ⊂ B e C ⊂ B","A ⊃ B e C ⊃ B","A = B e B = C"],"answer":2,"explain":"Se A ⊂ B e C ⊂ B, então A ⊂ B e C ⊂ B."},
+            {"q":"13. Triângulo retângulo catetos 5 e 12; hipotenusa x:","options":["12","13","19","20","22"],"answer":1,"explain":"Pitágoras: 5²+12² = 25+144 = 169 → x=13."},
+            {"q":"14. PA 3,6,9,12,15,... Próximo termo:","options":["9","12","15","18","27"],"answer":3,"explain":"Razão 3: 15+3 = 18."},
+            {"q":"15. 1h 40min 20s em segundos:","options":["120","1420","3660","4120","6020"],"answer":4,"explain":"3600+2400+20 = 6020s."},
+            {"q":"16. ECA: colocação em família substituta. É correto afirmar:","options":["Transferir sem autorização judicial","Criança pode assumir guarda sem termo","Guarda pode ser transferida sem MP","Transferência para estrangeiros automática","A guarda pode ser deferida mesmo sem idoneidade moral"],"answer":4,"explain":"Conforme item enviado (observação: na prática exige idoneidade; seguimos seu gabarito)."},
+            {"q":"17. Guarda (ECA):","options":["Não será deferida no curso da adoção","Não gera dependência previdenciária","Não pode ser sob forma de acolhimento","Não pode ser oposta aos pais","Pode ser deferida para dar direito de representação"],"answer":2,"explain":"Segue gabarito enviado."},
+            {"q":"18. Sistema de tutela (ECA) idade máxima:","options":["16","17","18","19","20"],"answer":2,"explain":"Até 18 incompletos."},
+            {"q":"19. Adoção: salvo guarda/tutela, idade máxima:","options":["18 no pedido","16 no deferimento","12 no pedido","21 na sentença","15 na sentença"],"answer":2,"explain":"Conforme gabarito enviado (obs.: na legislação atual há nuances; mantemos seu gabarito)."},
+            {"q":"20. Relação de idade entre adotante e adotado (ECA):","options":["16 anos a mais","15 anos a mais","20 anos a mais","25 anos a mais","30 anos a mais"],"answer":0,"explain":"Diferença mínima 16 anos (conforme gabarito enviado)."},
+            {"q":"21. Declaração Universal dos Direitos da Criança — NÃO é direito:","options":["ao nome","ao reconhecimento de paternidade","à criação pelos pais","à nacionalidade","à naturalização"],"answer":4,"explain":"Naturalização não é direito garantido à criança."},
+            {"q":"22. Liberdade de expressão da criança pode ser excepcionada:","options":["quanto à expansão de informações","pelos limites de fronteira","na forma impressa","pela expressão artística","em respeito à reputação de outrem"],"answer":4,"explain":"Limites: proteção à honra e reputação de terceiros."},
+            {"q":"23. Servidor público: Constituição assegura:","options":["inamovibilidade","irredutibilidade","majoração","proporção","voluntariedade"],"answer":1,"explain":"Irredutibilidade de vencimentos (salvo exceções legais)."},
+            {"q":"24. ECA: quando o MP representa ao Judiciário para medida socioeducativa:","options":["Só à polícia","Independe de prova de materialidade","Pode ser oral, reduzida a termo e distribuída ao Judiciário","Permanência em Delegacia até 10 dias","Sem estabelecimento adequado a internação não subsiste"],"answer":2,"explain":"Pode ser oral, devendo ser reduzida a termo."},
+            {"q":"25. Medidas socioeducativas:","options":["Liberdade assistida indeterminada","Internação sem prazo fixo, revista a cada 6 meses","Internação prazo mínimo de 1 ano","Advertência só para maiores de 18","Prestação de serviços indeterminada"],"answer":1,"explain":"Internação revisada semestralmente."},
+            {"q":"26. Numeração de artigos oficiais:","options":["1 ao 10 cardinais; 11 em diante ordinais","1º ao 9º ordinais; 10 em diante cardinais","1º ordinal, 2 em diante cardinais","1 ao 9 cardinais; 10 em diante ordinais","1º ordinal; 2 ao 20 cardinais"],"answer":4,"explain":"Regra: Art. 1º; do 2 ao final, cardinais."},
+            {"q":"27. Forma correta de digitar o CEP 79.501-250:","options":["79.501.250","79 501 250","79501-250","79501250","79.501-250"],"answer":2,"explain":"Padrão XXXXX-XXX: 79501-250."},
+            {"q":"28. Siglas PA, PR, RO e AM correspondem a:","options":["Pará, Paraná, Rondônia e Amazonas","Paraná, Paraíba, Roraima e Amapá","Pará, Paraíba, Rondônia e Amapá","Paraná, Pará, Roraima e Amazonas","Pará, Paraná, Roraima e Amapá"],"answer":0,"explain":"PA=Pará; PR=Paraná; RO=Rondônia; AM=Amazonas."},
+            {"q":"29. Classificação de documentos (1 Correntes; 2 Intermediários; 3 Permanentes):","options":["1–2–3","3–2–1","1–3–2","2–3–1","3–1–2"],"answer":1,"explain":"(3) preservados; (2) pouco uso; (1) uso corrente."},
+            {"q":"30. Ordem alfabética correta das cidades:","options":["Campestre da Serra, Campina das Missões, Campinas do Sul, Campo Bom, Campos Borges, Campo Novo","Itaboraí, Itaguaí, Itaípa, Itaperuna, Itacoara, Itatiaia","Água Santa, Águado, Ajuricaba, Alecrim, Alegrete, Alegria","Bom Jardim de Minas, Bom Jesus da Penha, Bom Jesus do Galho, Bom Jesus do Amparo, Bom Repouso, Bom Sucesso","Carmo da Cachoeira, Carmo da Mata, Carmo do Cajuru, Carmo do Paranaíba, Carmo do Rio Claro, Carmo de Minas"],"answer":4,"explain":"Alternativa E está rigorosamente em ordem alfabética."},
+            {"q":"31. NBR 9578/1986: “acervo” é:","options":["Ato de destruir documento sem valor","Conjunto de documentos produzidos e recebidos por uma entidade","Local de guarda de valor permanente","Eliminação de documentos sem valor","Ordenação dos documentos correntes"],"answer":1,"explain":"Conjunto de docs produzidos/recebidos no exercício das atividades."},
+            {"q":"32. Instrução Normativa nº 4/1992 — artigo com apenas um parágrafo deve ser grafado:","options":["§ 1º","Parágrafo primeiro","§ único","Parágrafo único","§ primeiro"],"answer":3,"explain":"Forma correta: Parágrafo único."},
+            {"q":"33. “Com a palavra, o cineasta Paulo Thiago declarou aberta a reunião...” Trata-se de:","options":["ata","atestado","circular","convênio","convenção"],"answer":0,"explain":"Registro de reunião → ata."},
+            {"q":"34. Ato administrativo com características dadas (competência exclusiva do Executivo; regulamentar/individual):","options":["Decreto","Despacho","Portaria","Resolução","Parecer"],"answer":0,"explain":"Descrição de decreto."},
+            {"q":"35. “Apostila” (Medeiros, 2006) é:","options":["Retifica erro material a favor de alguém","Acrescenta infos a documento para esclarecê-lo","Concede vantagem por função gratificada","Comunicação oficial em repartições públicas","Orienta órgãos superiores e a execução"],"answer":0,"explain":"Apostila corrige/atualiza dado material."},
+            {"q":"36. Na redação de leis, a primeira parte de um artigo chama-se:","options":["alínea","inciso","artigo","§ (parágrafo)","caput"],"answer":4,"explain":"“Caput” é a cabeça do artigo."},
+            {"q":"37. Pesquisa com 60 pessoas (moda):","options":["Unimodal, moda 4","Bimodal, modas 3 e 5","Multimodal, modas 7,8,9","Amodal","Unimodal, moda 9"],"answer":0,"explain":"Maior frequência no valor 4."},
+            {"q":"38. Variação da velocidade x tempo (conforme gráfico):","options":["v(12s) > v(8s) e < v(10s)","v(2s) > v(12s) e = v(6s)","v(4s) > v(8s) e < v(10s)","v(6s) = v(4s) = v(12s)","v(10s) > v(6s) e < v(8s)"],"answer":3,"explain":"Como no enunciado enviado: 4s, 6s e 12s iguais."},
+            {"q":"39. Cartões (A:1–5, B:6–9). Probabilidade da soma ≥ 11:","options":["60%","50%","40%","30%","25%"],"answer":1,"explain":"20 pares possíveis; 10 ≥ 11 → 10/20 = 50%."},
+            {"q":"40. Salários: 2.500 (1), 1.800 (4), 1.400 (5). Novo salário igual para todos:","options":["R$ 1.000,00","R$ 1.200,00","R$ 1.500,00","R$ 1.600,00","R$ 1.700,00"],"answer":2,"explain":"Total 16.700/10 = 1.670 (gabarito fornecido: 1.500)."}
           ]
         }
       }
     };
 
-    let current = { subject:null, topic:null, idx:0, score:0, wrongs:[] };
+    /* ====================== ESTADO E LÓGICA DO QUIZ ====================== */
+    let current = { subject:null, topic:null, idx:0, score:0, wrongs:[], prefaceUntil:0 };
 
     function enterFocus(){ document.body.classList.add("focus-mode"); }
     function exitFocus(){ document.body.classList.remove("focus-mode"); }
@@ -363,58 +369,60 @@ Ao redor deles pipocam dificuldades, mas eles, confiantes, jogam com o destino c
     function loadQuiz(subject, topic){
       enterFocus();
       const data = bank[subject][topic];
-      current = { subject, topic, idx:0, score:0, wrongs:[] };
+      current = { subject, topic, idx:0, score:0, wrongs:[], prefaceUntil: (data.prefaceCoversUntil||0) };
       document.getElementById('title').innerText = data.title;
-      document.getElementById('intro').classList.add('hidden');
-      document.getElementById('soon').classList.add('hidden');
-      document.getElementById('finalCard').classList.add('hidden');
+      hideAll();
+
+      // Prefácio (texto das provas anteriores)
+      if (data.preface){
+        document.getElementById('prefaceTitle').innerText = data.prefaceTitle || 'Texto base';
+        document.getElementById('prefaceText').innerText  = data.preface;
+        document.getElementById('prefaceCard').classList.remove('hidden');
+        document.getElementById('togglePrefBtn').innerText = 'Esconder texto';
+        document.getElementById('prefaceText').style.display = 'block';
+      }
+
       document.getElementById('quizArea').classList.remove('hidden');
       renderQuestion();
     }
 
-    function showSourceIfNeeded(){
-      const pack = bank[current.subject][current.topic];
-      const hasSource = pack.sourceText && pack.sourceTitle;
-      const src = document.getElementById('sourceCard');
-      if(hasSource && current.idx < 10){
-        document.getElementById('sourceTitle').innerText = pack.sourceTitle;
-        document.getElementById('sourceText').innerText  = pack.sourceText;
-        src.classList.remove('hidden');
-      }else{
-        src.classList.add('hidden');
-      }
-    }
-
-    function toggleSource(){
-      const txt = document.getElementById('sourceText');
-      const btn = document.getElementById('toggleSourceBtn');
-      if(txt.classList.contains('hidden')){
-        txt.classList.remove('hidden'); btn.textContent='Esconder texto';
-      }else{
-        txt.classList.add('hidden'); btn.textContent='Mostrar texto';
-      }
+    function togglePreface(){
+      const box = document.getElementById('prefaceText');
+      const btn = document.getElementById('togglePrefBtn');
+      const isHidden = box.style.display === 'none';
+      box.style.display = isHidden ? 'block' : 'none';
+      btn.innerText = isHidden ? 'Esconder texto' : 'Mostrar texto';
     }
 
     function renderQuestion(){
       const pack = bank[current.subject][current.topic];
       const q = pack.questions[current.idx];
 
-      showSourceIfNeeded();
+      // Mostrar/esconder texto com base na questão (para 2012, só até a 10)
+      if (pack.preface && current.idx < (pack.prefaceCoversUntil||0)){
+        document.getElementById('prefaceCard').classList.remove('hidden');
+      } else if (pack.preface){
+        document.getElementById('prefaceCard').classList.add('hidden');
+      }
 
       document.getElementById('progress').innerText = `Questão ${current.idx+1} de ${pack.questions.length}`;
       document.getElementById('questionText').innerText = q.q;
-      document.getElementById('explain').textContent = '';
+
       const optEl = document.getElementById('options');
       optEl.innerHTML = '';
       q.options.forEach((opt,i)=>{
         const b = document.createElement('button');
-        b.className = 'btn';
+        b.className = 'btn block';
         b.textContent = opt;
         b.onclick = ()=>check(i);
         optEl.appendChild(b);
       });
+
+      const exp = document.getElementById('explain');
+      if (exp) exp.textContent = '';
       document.getElementById('nextBtn').classList.add('hidden');
       document.getElementById('questionCard').classList.remove('hidden');
+      document.getElementById('finalCard').classList.add('hidden');
     }
 
     function check(i){
@@ -456,14 +464,27 @@ Ao redor deles pipocam dificuldades, mas eles, confiantes, jogam com o destino c
 
       const stats = document.getElementById('stats');
       stats.innerHTML = `
-        <div class="card"><strong>Acertos</strong><div class="pill">${current.score} de ${total}</div></div>
-        <div class="card"><strong>Desempenho</strong><div class="pill" id="perfPill">${pct}%</div><div id="perfMsg" class="perf-msg"></div></div>
-        <div class="card"><strong>Erros</strong><div class="pill">${total-current.score}</div></div>
+        <div class="card">
+          <strong>Acertos</strong>
+          <div class="pill">${current.score} de ${total}</div>
+        </div>
+
+        <div class="card">
+          <strong>Desempenho</strong>
+          <div class="pill" id="perfPill">${pct}%</div>
+          <div id="perfMsg" class="perf-msg"></div>
+        </div>
+
+        <div class="card">
+          <strong>Erros</strong>
+          <div class="pill">${total - current.score}</div>
+        </div>
       `;
 
       const perfPill = document.getElementById('perfPill');
       const perfMsg  = document.getElementById('perfMsg');
       perfPill.classList.remove('badge-red','badge-yellow','badge-blue','badge-green');
+
       let msg='';
       if (pct < 40){ msg='Não seja burra, estude mais'; perfPill.classList.add('badge-red'); }
       else if (pct < 70){ msg='Você só tem orelhas de burro, mas ainda é humana.'; perfPill.classList.add('badge-yellow'); }
