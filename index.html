@@ -55,7 +55,6 @@
     @media(max-width:900px){.layout{grid-template-columns:1fr}aside{position:relative;height:auto}}
   </style>
 
-  <!-- Cores/mensagens do desempenho -->
   <style>
     .badge-red    { background:#fecaca; color:#7f1d1d; }
     .badge-yellow { background:#fef08a; color:#713f12; }
@@ -63,6 +62,7 @@
     .badge-green  { background:#bbf7d0; color:#065f46; }
     .perf-msg     { margin-top:8px; font-size:14px; line-height:1.3; }
   </style>
+
 </head>
 <body>
   <div class="layout">
@@ -128,7 +128,6 @@
             <div class="meta" id="progress"></div>
             <h3 id="questionText"></h3>
             <div class="options" id="options"></div>
-            <div id="explain" class="meta" style="margin-top:8px"></div>
             <div class="footer-actions">
               <button class="btn" id="skipBtn" onclick="skip()">Pular</button>
               <button class="btn danger hidden" id="nextBtn" onclick="next()">Próxima</button>
@@ -154,8 +153,10 @@
   </div>
 
   <script>
-    /* ---------- navegação lateral ---------- */
-    function toggleMenu(el){ el.classList.toggle('open'); }
+    function toggleMenu(el){
+      el.classList.toggle('open');
+    }
+
     function loadSoon(name){
       document.getElementById('title').innerText = name;
       document.getElementById('intro').classList.add('hidden');
@@ -165,13 +166,31 @@
       soon.classList.remove('hidden');
     }
 
-    /* ---------- banco (placeholder inicial; será substituído pelo patch de 40) ---------- */
     const bank = {
       portugues: {
         fonetica: {
           title: 'Português · Fonética',
           questions: [
-            {q: 'Assinale a alternativa em que todas as palavras apresentam ditongo:', options: ['céu – pai – pão','sol – mar – flor','rio – luz – fim','café – pé – cor'], answer: 0}
+            {q: 'Assinale a alternativa em que todas as palavras apresentam ditongo:', options: ['céu – pai – pão','sol – mar – flor','rio – luz – fim','café – pé – cor'], answer: 0},
+            {q: 'Na palavra "guitarra", quantos fonemas existem?', options: ['6','7','8','9'], answer: 1},
+            {q: 'O som da letra "x" em "enxame" é equivalente ao de:', options: ['ss','ch','z','s'], answer: 1},
+            {q: 'O fonema /s/ está presente em todas as palavras, EXCETO em:', options: ['coração','passeio','nascer','exato'], answer: 3},
+            {q: 'A palavra "homem" apresenta quantos fonemas?', options: ['4','5','6','7'], answer: 1},
+            {q: 'O encontro das consoantes em "psicologia" é classificado como:', options: ['dígrafo','encontro consonantal','hiato','ditongo'], answer: 1},
+            {q: 'Assinale a alternativa em que ocorre hiato:', options: ['caixa','herói','poesia','peixe'], answer: 2},
+            {q: 'O dígrafo está presente em:', options: ['chuva','bola','leve','falar'], answer: 0},
+            {q: 'O número de letras e fonemas coincide em:', options: ['chapéu','igreja','pato','faca'], answer: 2},
+            {q: 'Na palavra "exame", o "x" tem som de:', options: ['z','ss','ch','s'], answer: 0},
+            {q: 'Na palavra "quente", o "u" é:', options: ['vogal','consoante','semivogal','mudo'], answer: 3},
+            {q: 'O fonema nasal está presente em:', options: ['mesa','canto','livro','dado'], answer: 1},
+            {q: 'Quantos fonemas existem em "taxi"?', options: ['3','4','5','6'], answer: 1},
+            {q: 'Na palavra "sagui", há:', options: ['ditongo crescente','ditongo decrescente','hiato','tritongo'], answer: 0},
+            {q: 'O dígrafo "rr" em "carro" indica:', options: ['alongamento da vogal anterior','som forte de /r/','encontro consonantal','redução de sílaba'], answer: 1},
+            {q: 'A palavra "quadro" apresenta quantos fonemas?', options: ['4','5','6','7'], answer: 2},
+            {q: 'O dígrafo vocálico ocorre em:', options: ['homem','passar','livro','carta'], answer: 0},
+            {q: 'Na palavra "exceção", o "x" tem som de:', options: ['z','s','ss','ch'], answer: 1},
+            {q: 'Assinale a palavra que NÃO possui encontro consonantal:', options: ['prato','blusa','carro','flor'], answer: 2},
+            {q: 'O tritongo está presente em:', options: ['Paraguai','céu','mão','rio'], answer: 0}
           ]
         }
       }
@@ -181,7 +200,6 @@
 
     function enterFocus(){ document.body.classList.add("focus-mode"); }
     function exitFocus(){ document.body.classList.remove("focus-mode"); }
-
     function loadQuiz(subject, topic){
       enterFocus();
       const data = bank[subject][topic];
@@ -197,14 +215,10 @@
     function renderQuestion(){
       const pack = bank[current.subject][current.topic];
       const q = pack.questions[current.idx];
-      document.getElementById('progress').innerText =
-        `Questão ${current.idx+1} de ${pack.questions.length}`;
+      document.getElementById('progress').innerText = `Questão ${current.idx+1} de ${pack.questions.length}`;
       document.getElementById('questionText').innerText = q.q;
-
       const optEl = document.getElementById('options');
       optEl.innerHTML = '';
-      document.getElementById('explain').textContent = '';
-
       q.options.forEach((opt,i)=>{
         const b = document.createElement('button');
         b.className = 'btn';
@@ -219,22 +233,12 @@
       const pack = bank[current.subject][current.topic];
       const q = pack.questions[current.idx];
       const btns = Array.from(document.getElementById('options').children);
-
       btns.forEach((b,idx)=>{
         b.disabled = true;
         if(idx === q.answer){ b.classList.add('correct'); }
         if(idx === i && i !== q.answer){ b.classList.add('wrong'); }
       });
-
-      if(i === q.answer){
-        current.score++;
-        document.getElementById('explain').textContent = '';
-      } else {
-        current.wrongs.push({n: current.idx+1});
-        if (q.explain) {
-          document.getElementById('explain').textContent = 'Explicação: ' + q.explain;
-        }
-      }
+      if(i === q.answer){ current.score++; } else { current.wrongs.push({n: current.idx+1}); }
       document.getElementById('nextBtn').classList.remove('hidden');
     }
 
@@ -248,63 +252,31 @@
       }
     }
 
-    function skip(){ next(); }
+    function skip(){
+      next();
+    }
 
-    /* ---------- resultado com cores e mensagens ---------- */
     function finish(){
       document.getElementById('questionCard').classList.add('hidden');
-      const pack  = bank[current.subject][current.topic];
+      const pack = bank[current.subject][current.topic];
       const total = pack.questions.length;
-      const pct   = Math.round((current.score/total)*100);
-
+      const pct = Math.round((current.score/total)*100);
       const stats = document.getElementById('stats');
       stats.innerHTML = `
-        <div class="card">
-          <strong>Acertos</strong>
-          <div class="pill">${current.score} de ${total}</div>
-        </div>
-
-        <div class="card">
-          <strong>Desempenho</strong>
-          <div class="pill" id="perfPill">${pct}%</div>
-          <div id="perfMsg" class="perf-msg"></div>
-        </div>
-
-        <div class="card">
-          <strong>Erros</strong>
-          <div class="pill">${total - current.score}</div>
-        </div>
+        <div class='card'><strong>Acertos</strong><div class='pill'>${current.score} de ${total}</div></div>
+        <div class='card'><strong>Desempenho</strong><div class='pill'>${pct}%</div></div>
+        <div class='card'><strong>Erros</strong><div class='pill'>${total-current.score}</div></div>
       `;
-
-      const perfPill = document.getElementById('perfPill');
-      const perfMsg  = document.getElementById('perfMsg');
-
-      let msg = '';
-      perfPill.classList.remove('badge-red','badge-yellow','badge-blue','badge-green');
-
-      if (pct < 40){                          // vermelho
-        msg = 'Não seja burra, estude mais';
-        perfPill.classList.add('badge-red');
-      } else if (pct < 70){                   // amarelo
-        msg = 'Você só tem orelhas de burro, mas ainda é humana.';
-        perfPill.classList.add('badge-yellow');
-      } else if (pct < 100){                  // azul
-        msg = 'Até que você não é burra, está aprendendo com o mestre.';
-        perfPill.classList.add('badge-blue');
-      } else {                                // verde
-        msg = 'Você chegou no nível do mestre, seu marido 🤝🤴';
-        perfPill.classList.add('badge-green');
-      }
-
-      perfMsg.textContent = msg;
-
-      let dica = '';
-      if (current.wrongs.length){
+      let dica = 'Bom trabalho. Continue praticando.';
+      if(pct >= 90) dica = 'Excelente. Próximo assunto.';
+      else if(pct >= 70) dica = 'Muito bom. Revise os itens errados e refaça.';
+      else if(pct >= 50) dica = 'Atenção. Reforce teoria e treine novamente.';
+      else dica = 'Comece pelos conceitos básicos e refaça o quiz.';
+      if(current.wrongs.length){
         const list = current.wrongs.map(w=> `Q${w.n}`).join(', ');
-        dica = `Questões para revisar: ${list}.`;
+        dica += ` Questões para revisar: ${list}.`;
       }
       document.getElementById('advice').innerText = dica;
-
       document.getElementById('finalCard').classList.remove('hidden');
     }
 
@@ -316,56 +288,119 @@
     }
   </script>
 
-  <!-- Patch: substitui Fonética por 40 questões + explicação -->
+  <!-- INÍCIO: Banco Fonética (40) + patch explicação e total -->
   <script>
-    (function(){
-      if(!window.bank) return;
-      bank.portugues = bank.portugues || {};
-      bank.portugues.fonetica = bank.portugues.fonetica || {};
-      bank.portugues.fonetica.title = 'Português · Fonética';
-      bank.portugues.fonetica.questions = [
-        {"q":"Na palavra “casa”, temos:","options":["3 fonemas","4 fonemas","5 fonemas","3 letras","6 fonemas"],"answer":1,"explain":"“Casa” tem 4 letras e 4 fonemas. A pegadinha é pensar que o “s” teria dois sons, mas aqui ele vale apenas um."},
-        {"q":"O encontro vocálico em “herói” classifica-se como:","options":["ditongo crescente oral","ditongo decrescente oral","hiato","ditongo nasal","tritongo"],"answer":1,"explain":"Em “herói” (rói) temos ditongo decrescente. Quem erra costuma marcar hiato porque confunde o som da vogal “i”."},
-        {"q":"Assinale a palavra que contém tritongo.","options":["chapéu","saguão","rio","saúde","mágoa"],"answer":1,"explain":"“Saguão” tem “uão” = tritongo. As outras palavras têm ditongo ou hiato."},
-        {"q":"Na palavra “enxame”, o som de “x” equivale a:","options":["ss","ch","z","s","cs"],"answer":1,"explain":"O “x” em “enxame” tem som de “ch”. É pegadinha porque muita gente pensa em “s”."},
-        {"q":"Assinale a alternativa em que todas as palavras apresentam hiato.","options":["saúde – saída – baú","caixa – herói – mágoa","chapéu – pai – poeira","rio – noite – viúva","juiz – pão – reunião"],"answer":0,"explain":"“Sa-ú-de”, “sa-í-da” e “ba-ú” têm separação de vogais (hiato). Pegadinha: “rio” e “juiz” parecem hiato, mas são ditongos."},
-        {"q":"Na palavra “guitarra”, o número de fonemas é:","options":["7","8","9","10","11"],"answer":1,"explain":"Apesar de ter 8 letras, também tem 8 fonemas. Cuidado: o “rr” é dígrafo, vale como um único som."},
-        {"q":"Em “homem”, há:","options":["ditongo nasal","hiato","dígrafo vocálico","dígrafo consonantal","tritongo"],"answer":3,"explain":"“em” é dígrafo nasal, ou seja, duas letras representando um só som. Pegadinha: alguns pensam que seja ditongo."},
-        {"q":"Na palavra “exceção”, o som do “x” equivale ao de:","options":["táxi","caixa","exame","enxame","exemplo"],"answer":0,"explain":"“Exceção” tem som de “cs”, igual a “táxi”. Muitos marcam “s” por confusão."},
-        {"q":"A alternativa em que o número de letras e fonemas coincide é:","options":["faca","chuva","peixe","guerra","hoje"],"answer":0,"explain":"“Faca” = 4 letras e 4 sons. Nas outras, há dígrafos que reduzem o número de fonemas."},
-        {"q":"Em “mágoa”, o encontro “oa” é:","options":["hiato","ditongo crescente oral","ditongo decrescente oral","ditongo nasal","tritongo"],"answer":2,"explain":"“Góa” forma ditongo decrescente. Muitos confundem achando que é hiato."},
-        {"q":"Na palavra “táxi”, temos:","options":["3 fonemas","4 fonemas","5 fonemas","6 fonemas","7 fonemas"],"answer":1,"explain":"“Táxi” tem 4 fonemas. A confusão está no “x”, que equivale a /ks/ (dois sons), mas o total ainda fecha em 4."},
-        {"q":"Em “gelo” e “guerra”, a diferença no som da letra “g” se deve:","options":["ao timbre da vogal seguinte","à tonicidade","ao hiato","ao ditongo","ao número de sílabas"],"answer":0,"explain":"Antes de “e” e “i”, o “g” soa como /j/. Antes de “a”, “o”, “u”, tem som forte."},
-        {"q":"A palavra que apresenta dígrafo vocálico é:","options":["campo","faca","galho","pouco","noite"],"answer":0,"explain":"“am” em “campo” representa um único som nasal. O erro comum é marcar “galho” por causa do “lh” (que é consonantal)."},
-        {"q":"O “u” é pronunciado em:","options":["tranquilo","gratuito","queijo","quilo","queixa"],"answer":1,"explain":"“Gra-tui-to” → o “u” é falado. Nos outros exemplos, o “u” é mudo."},
-        {"q":"Na palavra “peixe”, temos:","options":["dígrafo consonantal","dígrafo vocálico","hiato","tritongo","encontro vocálico"],"answer":1,"explain":"“ei” é ditongo, e “x” representa dois sons (ks). Pegadinha para confundir com encontro vocálico."},
-        {"q":"Em “exame”, o “x” tem valor de:","options":["ss","z","ch","s","cs"],"answer":1,"explain":"“Exame” tem som de “z”. Quem erra geralmente confunde com “s”."},
-        {"q":"Assinale a alternativa em que todas as palavras apresentam ditongo nasal.","options":["pão – mãe – limões","rio – país – mágoa","herói – chapéu – reunião","saúde – baú – saída","faca – livro – rico"],"answer":0,"explain":"Pão, mãe e limões = todos com ditongo nasal. As demais opções misturam ditongos orais e hiatos."},
-        {"q":"Na palavra “quente”, ocorre:","options":["dígrafo consonantal","ditongo crescente","hiato","tritongo","encontro vocálico"],"answer":0,"explain":"“qu” em “quente” é dígrafo consonantal. Cuidado: não é ditongo, porque o “u” não é pronunciado."},
-        {"q":"Em “poeira”, o encontro “oe” é:","options":["hiato","ditongo crescente oral","ditongo decrescente oral","ditongo nasal","tritongo"],"answer":1,"explain":"“Po-ei-ra” → ditongo crescente. A confusão é achar que o “o” e “e” se separam em hiato."},
-        {"q":"Na palavra “excesso”, o “x” tem o mesmo som de:","options":["cs","ss","ch","s","z"],"answer":1,"explain":"Em “excesso”, o “x” vale “ss”. Quem erra geralmente marca “s” por semelhança."},
-        {"q":"O encontro vocálico em “rio” classifica-se como:","options":["ditongo crescente","ditongo decrescente","hiato","tritongo","ditongo nasal"],"answer":2,"explain":"Em “ri-o”, as vogais ficam em sílabas separadas = hiato. Pegadinha: muitos marcam ditongo."},
-        {"q":"O som do “x” em “exemplo” é equivalente a:","options":["z","ch","ss","cs","s"],"answer":0,"explain":"“Exemplo” tem som de /z/. Erro comum: pensar que segue a regra do “ex” = /s/."},
-        {"q":"O encontro consonantal imperfeito está presente em:","options":["prato","atleta","braço","gnomo","flor"],"answer":3,"explain":"“Gnomo” começa com encontro imperfeito (a segunda letra não é pronunciada totalmente)."},
-        {"q":"Analise:\nI – Em “pão” há ditongo nasal.\nII – Em “saída” há hiato.\nIII – Em “mágoa” há ditongo decrescente.\nEstá correto o que se afirma em:","options":["apenas I","apenas II","apenas III","apenas I e II","I, II e III"],"answer":4,"explain":"Todas estão corretas. Pegadinha é duvidar de “mágoa”, mas “oa” forma ditongo decrescente."},
-        {"q":"Em “carro”, o encontro “rr” é classificado como:","options":["dígrafo consonantal","encontro consonantal","dígrafo vocálico","hiato","ditongo"],"answer":0,"explain":"“rr” é dígrafo consonantal, uma única pronúncia. Não é encontro porque não há dois sons."},
-        {"q":"Na palavra “chapéu”, o encontro “éu” é:","options":["hiato","ditongo crescente oral","ditongo decrescente oral","ditongo nasal","tritongo"],"answer":2,"explain":"“éu” = ditongo decrescente. Pegadinha é achar hiato porque há duas vogais."},
-        {"q":"O som do “x” em “tóxico” equivale a:","options":["ss","ch","s","z","cs"],"answer":4,"explain":"“X” = /ks/ (cs). Muitos erram marcando “s” por semelhança com “tóx”."},
-        {"q":"A palavra que apresenta encontro consonantal perfeito é:","options":["prato","guerra","chuva","faca","campo"],"answer":0,"explain":"“Prato” tem “pr”, duas consoantes pronunciadas. Guerra tem dígrafo “gu”."},
-        {"q":"Na palavra “língua”, o encontro “gu” é:","options":["encontro consonantal","dígrafo consonantal","dígrafo vocálico","ditongo","hiato"],"answer":1,"explain":"“gu” aqui = dígrafo consonantal, pois apenas o “g” é sonoro."},
-        {"q":"Em “juiz”, o encontro “ui” é classificado como:","options":["ditongo crescente oral","ditongo decrescente oral","ditongo nasal","hiato","tritongo"],"answer":0,"explain":"“ui” forma ditongo crescente. Quem erra pensa que é hiato."},
-        {"q":"Na palavra “táxi”, quantos fonemas existem?","options":["3","4","5","6","7"],"answer":1,"explain":"Apesar do “x” valer por /ks/, o total é 4 sons: /t/, /a/, /ks/, /i/."},
-        {"q":"Em “chave”, o “ch” representa:","options":["dígrafo consonantal","dígrafo vocálico","ditongo nasal","tritongo","encontro vocálico"],"answer":0,"explain":"“ch” é dígrafo consonantal → duas letras = um único som."},
-        {"q":"O encontro vocálico em “viúva” classifica-se como:","options":["hiato","ditongo crescente oral","ditongo decrescente oral","ditongo nasal","tritongo"],"answer":0,"explain":"“Vi-ú-va” separa vogais, por isso hiato. Pegadinha: achar que é ditongo."},
-        {"q":"Na palavra “heroico”, há:","options":["hiato","ditongo crescente oral","ditongo decrescente oral","ditongo nasal","tritongo"],"answer":2,"explain":"“oi” = ditongo decrescente. Quem erra costuma marcar hiato."},
-        {"q":"Em “gelo” e “galho”, a letra “g” possui sons diferentes por influência:","options":["da vogal seguinte","da sílaba tônica","da nasalização","do número de sílabas","do acento gráfico"],"answer":0,"explain":"Antes de “e/i” → som de /j/. Antes de “a/o/u” → som de /g/."},
-        {"q":"Assinale a palavra que não contém dígrafo.","options":["chuva","faca","carro","queijo","galho"],"answer":1,"explain":"“Faca” não tem dígrafo. Nas outras: ch, rr, qu, lh."},
-        {"q":"Na palavra “hoje”, o número de letras e fonemas é:","options":["3","4","5","6","2"],"answer":1,"explain":"4 letras e 4 fonemas. Pegadinha: pensar que o “j” tem mais de um som."},
-        {"q":"O “x” em “exílio” equivale a:","options":["ss","ch","z","s","cs"],"answer":2,"explain":"“Exílio” = som de “z”. Confunde porque está no início da palavra."},
-        {"q":"Em “quadro”, o encontro “qu” representa:","options":["dígrafo consonantal","dígrafo vocálico","encontro consonantal","ditongo","hiato"],"answer":0,"explain":"“qu” = dígrafo consonantal (o “u” não é pronunciado)."},
-        {"q":"Assinale a alternativa em que há hiato.","options":["mágoa","chapéu","saúde","herói","reunião"],"answer":2,"explain":"“Sa-ú-de” → as vogais estão em sílabas diferentes (hiato)."}
-      ];
-    })();
+  (function(){
+    window.bank = window.bank || {};
+    bank.portugues = bank.portugues || {};
+    bank.portugues.fonetica = bank.portugues.fonetica || {};
+    bank.portugues.fonetica.questions = [{"q":"Na palavra “casa”, temos:","options":["3 fonemas","4 fonemas","5 fonemas","3 letras","6 fonemas"],"answer":1,"explain":"“Casa” tem 4 letras e 4 fonemas. A pegadinha é pensar que o “s” teria dois sons, mas aqui ele vale apenas um."},{"q":"O encontro vocálico em “herói” classifica-se como:","options":["ditongo crescente oral","ditongo decrescente oral","hiato","ditongo nasal","tritongo"],"answer":1,"explain":"Em “herói” (rói) temos ditongo decrescente. Quem erra costuma marcar hiato porque confunde o som da vogal “i”."},{"q":"Assinale a palavra que contém tritongo.","options":["chapéu","saguão","rio","saúde","mágoa"],"answer":1,"explain":"“Saguão” tem “uão” = tritongo. As outras palavras têm ditongo ou hiato."},{"q":"Na palavra “enxame”, o som de “x” equivale a:","options":["ss","ch","z","s","cs"],"answer":1,"explain":"O “x” em “enxame” tem som de “ch”. É pegadinha porque muita gente pensa em “s”."},{"q":"Assinale a alternativa em que todas as palavras apresentam hiato.","options":["saúde – saída – baú","caixa – herói – mágoa","chapéu – pai – poeira","rio – noite – viúva","juiz – pão – reunião"],"answer":0,"explain":"“Sa-ú-de”, “sa-í-da” e “ba-ú” têm separação de vogais (hiato). Pegadinha: “rio” e “juiz” parecem hiato, mas são ditongos."},{"q":"Na palavra “guitarra”, o número de fonemas é:","options":["7","8","9","10","11"],"answer":1,"explain":"Apesar de ter 8 letras, também tem 8 fonemas. Cuidado: o “rr” é dígrafo, vale como um único som."},{"q":"Em “homem”, há:","options":["ditongo nasal","hiato","dígrafo vocálico","dígrafo consonantal","tritongo"],"answer":3,"explain":"“em” é dígrafo nasal, ou seja, duas letras representando um só som. Pegadinha: alguns pensam que seja ditongo."},{"q":"Na palavra “exceção”, o som do “x” equivale ao de:","options":["táxi","caixa","exame","enxame","exemplo"],"answer":0,"explain":"“Exceção” tem som de “cs”, igual a “táxi”. Muitos marcam “s” por confusão."},{"q":"A alternativa em que o número de letras e fonemas coincide é:","options":["faca","chuva","peixe","guerra","hoje"],"answer":0,"explain":"“Faca” = 4 letras e 4 sons. Nas outras, há dígrafos que reduzem o número de fonemas."},{"q":"Em “mágoa”, o encontro “oa” é:","options":["hiato","ditongo crescente oral","ditongo decrescente oral","ditongo nasal","tritongo"],"answer":2,"explain":"“Góa” forma ditongo decrescente. Muitos confundem achando que é hiato."},{"q":"Na palavra “táxi”, temos:","options":["3 fonemas","4 fonemas","5 fonemas","6 fonemas","7 fonemas"],"answer":1,"explain":"“Táxi” tem 4 fonemas. A confusão está no “x”, que equivale a /ks/ (dois sons), mas o total ainda fecha em 4."},{"q":"Em “gelo” e “guerra”, a diferença no som da letra “g” se deve:","options":["ao timbre da vogal seguinte","à tonicidade","ao hiato","ao ditongo","ao número de sílabas"],"answer":0,"explain":"Antes de “e” e “i”, o “g” soa como /j/. Antes de “a”, “o”, “u”, tem som forte."},{"q":"A palavra que apresenta dígrafo vocálico é:","options":["campo","faca","galho","pouco","noite"],"answer":0,"explain":"“am” em “campo” representa um único som nasal. O erro comum é marcar “galho” por causa do “lh” (que é consonantal)."},{"q":"O “u” é pronunciado em:","options":["tranquilo","gratuito","queijo","quilo","queixa"],"answer":1,"explain":"“Gra-tui-to” → o “u” é falado. Nos outros exemplos, o “u” é mudo."},{"q":"Na palavra “peixe”, temos:","options":["dígrafo consonantal","dígrafo vocálico","hiato","tritongo","encontro vocálico"],"answer":1,"explain":"“ei” é ditongo, e “x” representa dois sons (ks). Pegadinha para confundir com encontro vocálico."},{"q":"Em “exame”, o “x” tem valor de:","options":["ss","z","ch","s","cs"],"answer":1,"explain":"“Exame” tem som de “z”. Quem erra geralmente confunde com “s”."},{"q":"Assinale a alternativa em que todas as palavras apresentam ditongo nasal.","options":["pão – mãe – limões","rio – país – mágoa","herói – chapéu – reunião","saúde – baú – saída","faca – livro – rico"],"answer":0,"explain":"Pão, mãe e limões = todos com ditongo nasal. As demais opções misturam ditongos orais e hiatos."},{"q":"Na palavra “quente”, ocorre:","options":["dígrafo consonantal","ditongo crescente","hiato","tritongo","encontro vocálico"],"answer":0,"explain":"“qu” em “quente” é dígrafo consonantal. Cuidado: não é ditongo, porque o “u” não é pronunciado."},{"q":"Em “poeira”, o encontro “oe” é:","options":["hiato","ditongo crescente oral","ditongo decrescente oral","ditongo nasal","tritongo"],"answer":1,"explain":"“Po-ei-ra” → ditongo crescente. A confusão é achar que o “o” e “e” se separam em hiato."},{"q":"Na palavra “excesso”, o “x” tem o mesmo som de:","options":["cs","ss","ch","s","z"],"answer":1,"explain":"Em “excesso”, o “x” vale “ss”. Quem erra geralmente marca “s” por semelhança."},{"q":"O encontro vocálico em “rio” classifica-se como:","options":["ditongo crescente","ditongo decrescente","hiato","tritongo","ditongo nasal"],"answer":2,"explain":"Em “ri-o”, as vogais ficam em sílabas separadas = hiato. Pegadinha: muitos marcam ditongo."},{"q":"O som do “x” em “exemplo” é equivalente a:","options":["z","ch","ss","cs","s"],"answer":0,"explain":"“Exemplo” tem som de /z/. Erro comum: pensar que segue a regra do “ex” = /s/."},{"q":"O encontro consonantal imperfeito está presente em:","options":["prato","atleta","braço","gnomo","flor"],"answer":3,"explain":"“Gnomo” começa com encontro imperfeito (a segunda letra não é pronunciada totalmente)."},{"q":"Analise:\nI – Em “pão” há ditongo nasal.\nII – Em “saída” há hiato.\nIII – Em “mágoa” há ditongo decrescente.\nEstá correto o que se afirma em:","options":["apenas I","apenas II","apenas III","apenas I e II","I, II e III"],"answer":4,"explain":"Todas estão corretas. Pegadinha é duvidar de “mágoa”, mas “oa” forma ditongo decrescente."},{"q":"Em “carro”, o encontro “rr” é classificado como:","options":["dígrafo consonantal","encontro consonantal","dígrafo vocálico","hiato","ditongo"],"answer":0,"explain":"“rr” é dígrafo consonantal, uma única pronúncia. Não é encontro porque não há dois sons."},{"q":"Na palavra “chapéu”, o encontro “éu” é:","options":["hiato","ditongo crescente oral","ditongo decrescente oral","ditongo nasal","tritongo"],"answer":2,"explain":"“éu” = ditongo decrescente. Pegadinha é achar hiato porque há duas vogais."},{"q":"O som do “x” em “tóxico” equivale a:","options":["ss","ch","s","z","cs"],"answer":4,"explain":"“X” = /ks/ (cs). Muitos erram marcando “s” por semelhança com “tóx”."},{"q":"A palavra que apresenta encontro consonantal perfeito é:","options":["prato","guerra","chuva","faca","campo"],"answer":0,"explain":"“Prato” tem “pr”, duas consoantes pronunciadas. Guerra tem dígrafo “gu”."},{"q":"Na palavra “língua”, o encontro “gu” é:","options":["encontro consonantal","dígrafo consonantal","dígrafo vocálico","ditongo","hiato"],"answer":1,"explain":"“gu” aqui = dígrafo consonantal, pois apenas o “g” é sonoro."},{"q":"Em “juiz”, o encontro “ui” é classificado como:","options":["ditongo crescente oral","ditongo decrescente oral","ditongo nasal","hiato","tritongo"],"answer":0,"explain":"“ui” forma ditongo crescente. Quem erra pensa que é hiato."},{"q":"Na palavra “táxi”, quantos fonemas existem?","options":["3","4","5","6","7"],"answer":1,"explain":"Apesar do “x” valer por /ks/, o total é 4 sons: /t/, /a/, /ks/, /i/."},{"q":"Em “chave”, o “ch” representa:","options":["dígrafo consonantal","dígrafo vocálico","ditongo nasal","tritongo","encontro vocálico"],"answer":0,"explain":"“ch” é dígrafo consonantal → duas letras = um único som."},{"q":"O encontro vocálico em “viúva” classifica-se como:","options":["hiato","ditongo crescente oral","ditongo decrescente oral","ditongo nasal","tritongo"],"answer":0,"explain":"“Vi-ú-va” separa vogais, por isso hiato. Pegadinha: achar que é ditongo."},{"q":"Na palavra “heroico”, há:","options":["hiato","ditongo crescente oral","ditongo decrescente oral","ditongo nasal","tritongo"],"answer":2,"explain":"“oi” = ditongo decrescente. Quem erra costuma marcar hiato."},{"q":"Em “gelo” e “galho”, a letra “g” possui sons diferentes por influência:","options":["da vogal seguinte","da sílaba tônica","da nasalização","do número de sílabas","do acento gráfico"],"answer":0,"explain":"Antes de “e/i” → som de /j/. Antes de “a/o/u” → som de /g/."},{"q":"Assinale a palavra que não contém dígrafo.","options":["chuva","faca","carro","queijo","galho"],"answer":1,"explain":"“Faca” não tem dígrafo. Nas outras: ch, rr, qu, lh."},{"q":"Na palavra “hoje”, o número de letras e fonemas é:","options":["3","4","5","6","2"],"answer":1,"explain":"4 letras e 4 fonemas. Pegadinha: pensar que o “j” tem mais de um som."},{"q":"O “x” em “exílio” equivale a:","options":["ss","ch","z","s","cs"],"answer":2,"explain":"“Exílio” = som de “z”. Confunde porque está no início da palavra."},{"q":"Em “quadro”, o encontro “qu” representa:","options":["dígrafo consonantal","dígrafo vocálico","encontro consonantal","ditongo","hiato"],"answer":0,"explain":"“qu” = dígrafo consonantal (o “u” não é pronunciado)."},{"q":"Assinale a alternativa em que há hiato.","options":["mágoa","chapéu","saúde","herói","reunião"],"answer":2,"explain":"“Sa-ú-de” → as vogais estão em sílabas diferentes (hiato)."}];
+
+    if (!window.__explainPatched) {
+      window.__explainPatched = true;
+      const _renderQuestion = window.renderQuestion;
+      window.renderQuestion = function(){
+        if (typeof _renderQuestion === 'function') _renderQuestion();
+        try {
+          const card = document.getElementById('questionCard');
+          if (card && !document.getElementById('explain')) {
+            const exp = document.createElement('div');
+            exp.id = 'explain';
+            exp.className = 'meta';
+            exp.style.marginTop = '8px';
+            card.appendChild(exp);
+          }
+          if (window.current && current.subject==='portugues' && current.topic==='fonetica') {
+            current.total = bank.portugues.fonetica.questions.length;
+            const totalBadges = document.querySelectorAll('[data-total]');
+            totalBadges.forEach(el => el.textContent = current.total);
+            const title = card?.querySelector('.meta, .muted, .subtitle, h6');
+            if (title && /de\s+\d+/.test(title.textContent)) {
+              title.textContent = title.textContent.replace(/de\s+\d+/, 'de '+current.total);
+            }
+          }
+        } catch(e){}
+      };
+      const _check = window.check;
+      window.check = function(i){
+        if (typeof _check === 'function') _check(i);
+        try {
+          if (window.current && current.subject==='portugues' && current.topic==='fonetica') {
+            const q = bank.portugues.fonetica.questions[current.idx];
+            const exp = document.getElementById('explain');
+            if (i !== q.answer && q.explain) {
+              if (exp) exp.textContent = 'Explicação: ' + q.explain;
+            } else if (exp) {
+              exp.textContent = '';
+            }
+          }
+        } catch(e){}
+      };
+    }
+  })();
   </script>
+  <!-- FIM: Banco Fonética (40) + patch -->
+
+  <!-- Resultado final com mensagens e cores -->
+  <script>
+  function finish(){
+    document.getElementById('questionCard').classList.add('hidden');
+
+    const pack  = bank[current.subject][current.topic];
+    const total = pack.questions.length;
+    const pct   = Math.round((current.score/total)*100);
+
+    const stats = document.getElementById('stats');
+    stats.innerHTML = `
+      <div class="card">
+        <strong>Acertos</strong>
+        <div class="pill">${current.score} de ${total}</div>
+      </div>
+
+      <div class="card">
+        <strong>Desempenho</strong>
+        <div class="pill" id="perfPill">${pct}%</div>
+        <div id="perfMsg" class="perf-msg"></div>
+      </div>
+
+      <div class="card">
+        <strong>Erros</strong>
+        <div class="pill">${total - current.score}</div>
+      </div>
+    `;
+
+    const perfPill = document.getElementById('perfPill');
+    const perfMsg  = document.getElementById('perfMsg');
+
+    let msg = '';
+    perfPill.classList.remove('badge-red','badge-yellow','badge-blue','badge-green');
+
+    if (pct < 40){
+      msg = 'Não seja burra, estude mais';
+      perfPill.classList.add('badge-red');
+    } else if (pct < 70){
+      msg = 'Você só tem orelhas de burro, mas ainda é humana.';
+      perfPill.classList.add('badge-yellow');
+    } else if (pct < 100){
+      msg = 'Até que você não é burra, está aprendendo com o mestre.';
+      perfPill.classList.add('badge-blue');
+    } else {
+      msg = 'Você chegou no nível do mestre, seu marido 🤝🤴';
+      perfPill.classList.add('badge-green');
+    }
+
+    perfMsg.textContent = msg;
+
+    let dica = '';
+    if (current.wrongs.length){
+      const list = current.wrongs.map(w=> `Q${w.n}`).join(', ');
+      dica = `Questões para revisar: ${list}.`;
+    }
+    document.getElementById('advice').innerText = dica;
+
+    document.getElementById('finalCard').classList.remove('hidden');
+  }
+  </script>
+
 </body>
 </html>
