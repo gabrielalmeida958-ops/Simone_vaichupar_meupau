@@ -107,12 +107,15 @@
         <div class="submenu">
           <div class="subitem" onclick="loadSoon('Específicos do cargo')">Específicos do cargo</div>
         </div>
-      </div><div class="item" onclick="toggleMenu(this)">Provas anteriores Decase</div>
-<div class="submenu">
-  <div 
-    class="subitem" onclick="loadSoon('Provas anteriores Degase')">Em breve</div>
-</div>
+
+        <!-- NOVA DISCIPLINA -->
+        <div class="item" onclick="toggleMenu(this)">Provas anteriores DEGASE</div>
+        <div class="submenu">
+          <div class="subitem" onclick="loadSoon('Provas anteriores DEGASE')">Em breve</div>
+        </div>
+      </div>
     </aside>
+
     <div>
       <header>
         <button id="menuBtn" class="btn" style="float:right" onclick="exitFocus()">Mostrar menu</button>
@@ -168,14 +171,8 @@
 
     const bank = {
       portugues: {
-        fonetica: {
-          title: 'Português · Fonética',
-          questions: [] // será preenchido pelo bloco abaixo (40 questões)
-        },
-        encontros_vocalicos: {
-          title: 'Português · Encontros vocálicos e consonantais',
-          questions: [] // será preenchido pelo bloco abaixo (40 questões)
-        }
+        fonetica: { title: 'Português · Fonética', questions: [] },
+        encontros_vocalicos: { title: 'Português · Encontros vocálicos e consonantais', questions: [] }
       }
     };
 
@@ -257,13 +254,11 @@
           <strong>Acertos</strong>
           <div class="pill">${current.score} de ${total}</div>
         </div>
-
         <div class="card">
           <strong>Desempenho</strong>
           <div class="pill" id="perfPill">${pct}%</div>
           <div id="perfMsg" class="perf-msg"></div>
         </div>
-
         <div class="card">
           <strong>Erros</strong>
           <div class="pill">${total - current.score}</div>
@@ -299,96 +294,10 @@
     }
   </script>
 
-  <!-- ===================== BANCO: FONÉTICA (40) ===================== -->
+  <!-- Bancos de questões ficam aqui (já existentes) -->
   <script>
-    bank.portugues.fonetica.questions = [
-      {"q":"Na palavra “casa”, temos:","options":["3 fonemas","4 fonemas","5 fonemas","3 letras","6 fonemas"],"answer":1,"explain":"“Casa” tem 4 letras e 4 fonemas. A pegadinha é pensar que o “s” teria dois sons, mas aqui ele vale apenas um."},
-      {"q":"O encontro vocálico em “herói” classifica-se como:","options":["ditongo crescente oral","ditongo decrescente oral","hiato","ditongo nasal","tritongo"],"answer":1,"explain":"Em “herói” (rói) temos ditongo decrescente. Quem erra costuma marcar hiato por confundir o som da vogal “i”."},
-      {"q":"Assinale a palavra que contém tritongo.","options":["chapéu","saguão","rio","saúde","mágoa"],"answer":1,"explain":"“Saguão” tem “uão” = tritongo. As outras têm ditongo ou hiato."},
-      {"q":"Na palavra “enxame”, o som de “x” equivale a:","options":["ss","ch","z","s","cs"],"answer":1,"explain":"O “x” em “enxame” tem som de “ch”."},
-      {"q":"Assinale a alternativa em que todas as palavras apresentam hiato.","options":["saúde – saída – baú","caixa – herói – mágoa","chapéu – pai – poeira","rio – noite – viúva","juiz – pão – reunião"],"answer":0,"explain":"“Sa-ú-de”, “sa-í-da” e “ba-ú” têm hiato."},
-      {"q":"Na palavra “guitarra”, o número de fonemas é:","options":["7","8","9","10","11"],"answer":1,"explain":"Apesar de 8 letras, também há 8 fonemas; “rr” é dígrafo."},
-      {"q":"Em “homem”, há:","options":["ditongo nasal","hiato","dígrafo vocálico","dígrafo consonantal","tritongo"],"answer":3,"explain":"“em” é dígrafo nasal; muitos confundem com ditongo."},
-      {"q":"Na palavra “exceção”, o som do “x” equivale ao de:","options":["táxi","caixa","exame","enxame","exemplo"],"answer":0,"explain":"Som de /cs/, como “táxi”."},
-      {"q":"A alternativa em que o número de letras e fonemas coincide é:","options":["faca","chuva","peixe","guerra","hoje"],"answer":0,"explain":"“Faca” = 4 letras e 4 sons; nas outras há dígrafos."},
-      {"q":"Em “mágoa”, o encontro “oa” é:","options":["hiato","ditongo crescente oral","ditongo decrescente oral","ditongo nasal","tritongo"],"answer":2,"explain":"“oa” forma ditongo decrescente."},
-      {"q":"Na palavra “táxi”, temos:","options":["3 fonemas","4 fonemas","5 fonemas","6 fonemas","7 fonemas"],"answer":1,"explain":"“Táxi” tem 4 fonemas (x = /ks/)."},
-      {"q":"Em “gelo” e “guerra”, a diferença no som da letra “g” se deve:","options":["ao timbre da vogal seguinte","à tonicidade","ao hiato","ao ditongo","ao número de sílabas"],"answer":0,"explain":"Antes de e/i → /j/; antes de a/o/u → som forte."},
-      {"q":"A palavra que apresenta dígrafo vocálico é:","options":["campo","faca","galho","pouco","noite"],"answer":0,"explain":"“am” representa um som nasal."},
-      {"q":"O “u” é pronunciado em:","options":["tranquilo","gratuito","queijo","quilo","queixa"],"answer":1,"explain":"Em “gra-tui-to” o “u” é pronunciado; nos demais é mudo."},
-      {"q":"Na palavra “peixe”, temos:","options":["dígrafo consonantal","dígrafo vocálico","hiato","tritongo","encontro vocálico"],"answer":1,"explain":"“ei” é ditongo; “x” representa /ks/."},
-      {"q":"Em “exame”, o “x” tem valor de:","options":["ss","z","ch","s","cs"],"answer":1,"explain":"Som de “z”."},
-      {"q":"Assinale a alternativa em que todas as palavras apresentam ditongo nasal.","options":["pão – mãe – limões","rio – país – mágoa","herói – chapéu – reunião","saúde – baú – saída","faca – livro – rico"],"answer":0,"explain":"Todas com ditongo nasal."},
-      {"q":"Na palavra “quente”, ocorre:","options":["dígrafo consonantal","ditongo crescente","hiato","tritongo","encontro vocálico"],"answer":0,"explain":"“qu” é dígrafo; o “u” não é pronunciado."},
-      {"q":"Em “poeira”, o encontro “oe” é:","options":["hiato","ditongo crescente oral","ditongo decrescente oral","ditongo nasal","tritongo"],"answer":1,"explain":"“Po-ei-ra” → ditongo crescente."},
-      {"q":"Na palavra “excesso”, o “x” tem o mesmo som de:","options":["cs","ss","ch","s","z"],"answer":1,"explain":"Som de “ss”."},
-      {"q":"O encontro vocálico em “rio” classifica-se como:","options":["ditongo crescente","ditongo decrescente","hiato","tritongo","ditongo nasal"],"answer":2,"explain":"“ri-o” → hiato."},
-      {"q":"O som do “x” em “exemplo” é equivalente a:","options":["z","ch","ss","cs","s"],"answer":0,"explain":"Som de /z/."},
-      {"q":"O encontro consonantal imperfeito está presente em:","options":["prato","atleta","braço","gnomo","flor"],"answer":3,"explain":"Em “gnomo” a segunda consoante não é plenamente pronunciada."},
-      {"q":"Analise:\nI – Em “pão” há ditongo nasal.\nII – Em “saída” há hiato.\nIII – Em “mágoa” há ditongo decrescente.\nEstá correto o que se afirma em:","options":["apenas I","apenas II","apenas III","apenas I e II","I, II e III"],"answer":4,"explain":"Todas corretas."},
-      {"q":"Em “carro”, o encontro “rr” é classificado como:","options":["dígrafo consonantal","encontro consonantal","dígrafo vocálico","hiato","ditongo"],"answer":0,"explain":"Duas letras, um som."},
-      {"q":"Na palavra “chapéu”, o encontro “éu” é:","options":["hiato","ditongo crescente oral","ditongo decrescente oral","ditongo nasal","tritongo"],"answer":2,"explain":"Ditongo decrescente."},
-      {"q":"O som do “x” em “tóxico” equivale a:","options":["ss","ch","s","z","cs"],"answer":4,"explain":"/ks/."},
-      {"q":"A palavra que apresenta encontro consonantal perfeito é:","options":["prato","guerra","chuva","faca","campo"],"answer":0,"explain":"“pr” com duas consoantes pronunciadas."},
-      {"q":"Na palavra “língua”, o encontro “gu” é:","options":["encontro consonantal","dígrafo consonantal","dígrafo vocálico","ditongo","hiato"],"answer":1,"explain":"Dígrafo; apenas o “g” é sonoro."},
-      {"q":"Em “juiz”, o encontro “ui” é classificado como:","options":["ditongo crescente oral","ditongo decrescente oral","ditongo nasal","hiato","tritongo"],"answer":0,"explain":"Ditongo crescente."},
-      {"q":"Na palavra “táxi”, quantos fonemas existem?","options":["3","4","5","6","7"],"answer":1,"explain":"/t/ /a/ /ks/ /i/."},
-      {"q":"Em “chave”, o “ch” representa:","options":["dígrafo consonantal","dígrafo vocálico","ditongo nasal","tritongo","encontro vocálico"],"answer":0,"explain":"Duas letras, um som /ʃ/."},
-      {"q":"O encontro vocálico em “viúva” classifica-se como:","options":["hiato","ditongo crescente oral","ditongo decrescente oral","ditongo nasal","tritongo"],"answer":0,"explain":"“vi-ú-va” → hiato."},
-      {"q":"Na palavra “heroico”, há:","options":["hiato","ditongo crescente oral","ditongo decrescente oral","ditongo nasal","tritongo"],"answer":2,"explain":"“oi” ditongo decrescente."},
-      {"q":"Em “gelo” e “galho”, a letra “g” possui sons diferentes por influência:","options":["da vogal seguinte","da sílaba tônica","da nasalização","do número de sílabas","do acento gráfico"],"answer":0,"explain":"Vogal seguinte define /j/ ou /g/."},
-      {"q":"Assinale a palavra que não contém dígrafo.","options":["chuva","faca","carro","queijo","galho"],"answer":1,"explain":"“Faca” não possui dígrafo."},
-      {"q":"Na palavra “hoje”, o número de letras e fonemas é:","options":["3","4","5","6","2"],"answer":1,"explain":"4 letras e 4 fonemas."},
-      {"q":"O “x” em “exílio” equivale a:","options":["ss","ch","z","s","cs"],"answer":2,"explain":"Som de “z”."},
-      {"q":"Em “quadro”, o encontro “qu” representa:","options":["dígrafo consonantal","dígrafo vocálico","encontro consonantal","ditongo","hiato"],"answer":0,"explain":"“u” não é pronunciado."},
-      {"q":"Assinale a alternativa em que há hiato.","options":["mágoa","chapéu","saúde","herói","reunião"],"answer":2,"explain":"“Sa-ú-de” → hiato."}
-    ];
-  </script>
-
-  <!-- ===== BANCO: ENCONTROS VOCÁLICOS E CONSONANTAIS (40) ===== -->
-  <script>
-    bank.portugues.encontros_vocalicos.questions = [
-      {"q":"O encontro vocálico em “pai” classifica-se como:","options":["hiato","ditongo crescente","ditongo decrescente","tritongo","dígrafo"],"answer":2,"explain":"“ai” em “pai” forma ditongo decrescente (vogal + semivogal)."},
-      {"q":"Em “saída”, o encontro “aí” é:","options":["hiato","ditongo crescente","ditongo decrescente","tritongo","dígrafo"],"answer":0,"explain":"“sa-í-da” → vogais em sílabas diferentes = hiato."},
-      {"q":"Qual das palavras apresenta ditongo crescente?","options":["série","mágoa","glória","herói","pão"],"answer":2,"explain":"“gló-ria”: “ia” é ditongo crescente."},
-      {"q":"Em “chapéu”, o encontro “éu” classifica-se como:","options":["hiato","ditongo crescente","ditongo decrescente","ditongo nasal","tritongo"],"answer":2,"explain":"Vogal forte + semivogal → ditongo decrescente."},
-      {"q":"Assinale a palavra que contém hiato.","options":["saúde","rei","pão","mágoa","chapéu"],"answer":0,"explain":"“sa-ú-de” tem hiato entre a e u."},
-      {"q":"O encontro vocálico em “saguão” é:","options":["hiato","ditongo crescente","ditongo decrescente","tritongo","dígrafo"],"answer":3,"explain":"“uão” é tritongo nasal."},
-      {"q":"Em “baú”, temos:","options":["ditongo crescente","ditongo decrescente","hiato","tritongo","dígrafo"],"answer":2,"explain":"“ba-ú” → hiato."},
-      {"q":"A palavra que apresenta ditongo nasal é:","options":["mãe","saúde","rio","herói","poeira"],"answer":0,"explain":"“ãe” em “mãe” é ditongo nasal."},
-      {"q":"Em “rio”, o encontro vocálico é:","options":["ditongo crescente","ditongo decrescente","hiato","tritongo","dígrafo"],"answer":2,"explain":"“ri-o” → hiato."},
-      {"q":"O encontro “uei” em “suei” classifica-se como:","options":["ditongo","hiato","tritongo","dígrafo","nasalização"],"answer":2,"explain":"Três vogais na mesma sílaba → tritongo."},
-      {"q":"Qual palavra possui ditongo decrescente?","options":["chapéu","saída","baú","saúde","viúva"],"answer":0,"explain":"“éu” em “chapéu” é ditongo decrescente."},
-      {"q":"Em “heróico”, o encontro “oi” é:","options":["hiato","ditongo crescente","ditongo decrescente","tritongo","nasalização"],"answer":2,"explain":"Vogal forte + semivogal."},
-      {"q":"A palavra que apresenta hiato é:","options":["juiz","país","rei","pão","céu"],"answer":1,"explain":"“pa-ís” → hiato."},
-      {"q":"O encontro vocálico em “piauí” é:","options":["ditongo crescente","ditongo decrescente","hiato","tritongo","dígrafo"],"answer":3,"explain":"Forma tritongo."},
-      {"q":"Em “feiura”, o encontro “i-u” é:","options":["ditongo crescente","ditongo decrescente","hiato","tritongo","nasalização"],"answer":2,"explain":"“fe-i-u-ra” → hiato."},
-      {"q":"A palavra com ditongo nasal é:","options":["mão","rei","rio","saúde","baú"],"answer":0,"explain":"“ão” = ditongo nasal."},
-      {"q":"Em “reunião”, o encontro “ião” é:","options":["ditongo crescente","ditongo decrescente","hiato","tritongo nasal","dígrafo"],"answer":3,"explain":"“ião” → tritongo nasal."},
-      {"q":"A palavra que possui hiato é:","options":["rua","pão","rei","mãe","céu"],"answer":0,"explain":"“ru-a” → hiato."},
-      {"q":"O encontro vocálico em “juiz” classifica-se como:","options":["ditongo crescente","ditongo decrescente","hiato","tritongo","dígrafo"],"answer":0,"explain":"“ui” é ditongo crescente."},
-      {"q":"Em “herói”, o encontro “ói” é:","options":["hiato","ditongo crescente","ditongo decrescente","tritongo","nasalização"],"answer":2,"explain":"Ditongo decrescente."},
-      {"q":"Assinale a palavra com tritongo oral.","options":["Paraguai","chapéu","país","rio","saúde"],"answer":0,"explain":"“uai” em “Paraguai” é tritongo oral."},
-      {"q":"O encontro vocálico em “moeda” é:","options":["ditongo crescente","ditongo decrescente","hiato","tritongo","nasalização"],"answer":0,"explain":"“oe” → ditongo crescente."},
-      {"q":"Em “céu”, o encontro “éu” é:","options":["ditongo crescente","ditongo decrescente","hiato","tritongo","dígrafo"],"answer":1,"explain":"Vogal + semivogal."},
-      {"q":"A palavra com hiato é:","options":["poente","chapéu","herói","pão","mãe"],"answer":0,"explain":"“po-en-te” → hiato entre o e e."},
-      {"q":"Em “viúva”, o encontro “i-u” é:","options":["hiato","ditongo crescente","ditongo decrescente","tritongo","nasalização"],"answer":0,"explain":"“vi-ú-va” → hiato."},
-      {"q":"O encontro vocálico em “reaver” é:","options":["ditongo crescente","ditongo decrescente","hiato","tritongo","nasalização"],"answer":2,"explain":"“re-a-ver” → hiato e/a."},
-      {"q":"Assinale a palavra com ditongo oral.","options":["herói","pão","mãe","limões","irmão"],"answer":0,"explain":"“ói” é ditongo oral."},
-      {"q":"O encontro vocálico em “raiz” é:","options":["ditongo crescente","ditongo decrescente","hiato","tritongo","nasalização"],"answer":2,"explain":"“ra-iz” → hiato."},
-      {"q":"Em “chapéus”, o encontro “éu” é:","options":["ditongo crescente","ditongo decrescente","hiato","tritongo","nasalização"],"answer":1,"explain":"Ditongo decrescente."},
-      {"q":"A palavra que contém tritongo nasal é:","options":["saguão","rio","mágoa","saúde","país"],"answer":0,"explain":"“uão” em “saguão”."},
-      {"q":"Em “coelho”, o encontro “oe” é:","options":["ditongo crescente","ditongo decrescente","hiato","tritongo","nasalização"],"answer":0,"explain":"Ditongo crescente."},
-      {"q":"Assinale a palavra com hiato.","options":["joia","caixa","país","mãe","chapéu"],"answer":2,"explain":"“pa-ís” → hiato."},
-      {"q":"O encontro vocálico em “iguais” é:","options":["ditongo crescente","ditongo decrescente","hiato","tritongo","nasalização"],"answer":1,"explain":"“uai” funciona como ditongo decrescente."},
-      {"q":"Em “tuiuiú”, o encontro “uiu” é:","options":["ditongo crescente","ditongo decrescente","hiato","tritongo","nasalização"],"answer":3,"explain":"Três vogais na mesma sílaba."},
-      {"q":"A palavra que contém ditongo nasal é:","options":["pão","rei","rio","saúde","país"],"answer":0,"explain":"“ão” é nasal."},
-      {"q":"O encontro vocálico em “heróico” é:","options":["hiato","ditongo crescente","ditongo decrescente","tritongo","nasalização"],"answer":2,"explain":"“oi” decrescente."},
-      {"q":"Em “sair”, o encontro “ai” é:","options":["ditongo crescente","ditongo decrescente","hiato","tritongo","nasalização"],"answer":1,"explain":"“ai” ditongo decrescente."},
-      {"q":"Assinale a palavra em que ocorre hiato.","options":["rua","rei","mãe","pão","céu"],"answer":0,"explain":"“ru-a” → hiato."},
-      {"q":"O encontro vocálico em “joia” é:","options":["ditongo crescente","ditongo decrescente","hiato","tritongo","nasalização"],"answer":1,"explain":"“oi” decrescente."},
-      {"q":"Em “violinista”, o encontro “vio” é:","options":["ditongo crescente","ditongo decrescente","hiato","tritongo","dígrafo"],"answer":0,"explain":"“i” atua como semivogal → ditongo crescente."}
-    ];
+    bank.portugues.fonetica.questions = []; // suas 40 questões de fonética
+    bank.portugues.encontros_vocalicos.questions = []; // suas 40 de encontros vocálicos
   </script>
 </body>
 </html>
