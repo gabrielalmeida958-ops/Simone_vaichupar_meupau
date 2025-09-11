@@ -1,280 +1,213 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Simulados DEGASE - Plataforma</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Simulados DEGASE</title>
 <style>
   :root{
-    --bg:#0b1220;--panel:#0f172a;--muted:#94a3b8;--brand:#60a5fa;--ok:#22c55e;--warn:#f59e0b;--err:#ef4444;--light:#e5e7eb
+    --bg:#0b1220;--panel:#0f172a;--line:rgba(148,163,184,.2);
+    --muted:#94a3b8;--text:#e5e7eb;--brand:#3b82f6;
+    --ok:#22c55e;--warn:#f59e0b;--err:#ef4444;--info:#3b82f6;
   }
   *{box-sizing:border-box}
-  body{margin:0;background:#0b1220;color:#e5e7eb;font:16px/1.5 system-ui,-apple-system,Segoe UI,Roboto,Ubuntu,Cantarell, Noto Sans,sans-serif}
-  a{color:var(--brand);text-decoration:none}
-  header{position:sticky;top:0;z-index:10;background:rgba(15,23,42,.8);backdrop-filter:saturate(120%) blur(6px);border-bottom:1px solid rgba(148,163,184,.2)}
-  .wrap{max-width:1200px;margin:0 auto;padding:14px 16px;display:flex;align-items:center;gap:16px}
-  .brand{display:flex;align-items:center;gap:10px}
-  .logo{width:34px;height:34px;border-radius:8px;background:linear-gradient(135deg,#60a5fa,#22c55e);box-shadow:0 0 0 1px rgba(255,255,255,.12) inset}
-  .title{font-weight:700;letter-spacing:.3px}
+  body{margin:0;background:var(--bg);color:var(--text);font:16px/1.5 system-ui,Segoe UI,Roboto,Arial,sans-serif}
+  .wrap{max-width:1200px;margin:0 auto;padding:16px}
+  .grid{display:grid;grid-template-columns:280px 1fr;gap:18px}
+  aside{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px}
+  main{min-height:70vh}
+  h1{margin:0 0 8px;font-size:22px}
+  h2{margin:0 0 8px;font-size:20px}
+  h3{margin:0 0 8px;font-size:20px}
   .muted{color:var(--muted)}
-  .layout{display:grid;grid-template-columns:280px 1fr;gap:18px;max-width:1200px;margin:18px auto;padding:0 16px}
-  .side{background:linear-gradient(180deg,rgba(148,163,184,.08),rgba(148,163,184,.04));border:1px solid rgba(148,163,184,.12);border-radius:14px;padding:14px}
-  h5{margin:12px 0 8px;font-size:12px;letter-spacing:.8px;text-transform:uppercase;color:var(--muted)}
-  .tree{display:flex;flex-direction:column;gap:6px}
-  .node{border-radius:10px;padding:8px 10px;display:flex;align-items:center;gap:8px;color:#e5e7eb;background:rgba(148,163,184,.05);border:1px solid rgba(148,163,184,.1)}
-  .node:hover{background:rgba(148,163,184,.1)}
-  .leaf{margin-left:32px;background:transparent;border:1px dashed rgba(148,163,184,.2)}
-  .tag{font-size:11px;padding:2px 6px;border-radius:999px;background:rgba(96,165,250,.15);color:#bfdbfe;border:1px solid rgba(96,165,250,.35)}
-  .content{display:flex;flex-direction:column;gap:16px}
-  .hero{background:linear-gradient(135deg,rgba(96,165,250,.12),rgba(34,197,94,.12));border:1px solid rgba(148,163,184,.12);border-radius:16px;padding:20px}
-  h3{margin:0 0 6px}
-  .kpis{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
-  .card{background:linear-gradient(0deg,rgba(2,6,23,.6),rgba(2,6,23,.4));border:1px solid rgba(148,163,184,.12);border-radius:14px;padding:14px}
-  .pill{background:rgba(148,163,184,.12);padding:6px 10px;border-radius:999px;display:inline-block}
-  .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-  .btn{display:inline-flex;align-items:center;gap:8px;background:#111827;border:1px solid rgba(148,163,184,.18);color:#e5e7eb;border-radius:10px;padding:10px 12px;cursor:pointer}
-  .btn:hover{background:#0b1220}
-  .primary{background:linear-gradient(135deg,#2563eb,#22c55e);border:0}
+  .list{margin-top:8px}
+  .item{display:block;padding:10px 12px;margin:6px 0;border:1px solid var(--line);border-radius:10px;background:rgba(148,163,184,.06);text-decoration:none;color:var(--text)}
+  .item:hover{background:rgba(148,163,184,.1)}
+  .card{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px}
+  .btn{background:#1f2937;border:1px solid var(--line);color:var(--text);padding:10px 14px;border-radius:10px}
+  .btn:hover{background:#111827;cursor:pointer}
+  .row{display:flex;gap:10px;flex-wrap:wrap}
   .hidden{display:none}
-  .ok{color:#22c55e}
-  .warn{color:#f59e0b}
-  .err{color:#ef4444}
-
-  /* Cores de desempenho (para pílula) */
-  .badge-red    { background:#fecaca; color:#7f1d1d; }
-  .badge-yellow { background:#fef08a; color:#713f12; }
-  .badge-blue   { background:#bfdbfe; color:#1e3a8a; }
-  .badge-green  { background:#bbf7d0; color:#065f46; }
-  .perf-msg     { margin-top:8px; font-size:14px; line-height:1.3; }
+  .opt{display:block;margin:8px 0;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:#0b1220}
+  .opt input{margin-right:8px}
+  .badge{display:inline-block;padding:6px 10px;border-radius:999px;font-weight:700}
+  .red{background:#fecaca;color:#7f1d1d}
+  .yellow{background:#fef08a;color:#713f12}
+  .blue{background:#bfdbfe;color:#1e3a8a}
+  .green{background:#bbf7d0;color:#065f46}
+  @media (max-width:900px){.grid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
-
-<header>
-  <div class="wrap">
-    <div class="brand">
-      <div class="logo"></div>
-      <div>
-        <div class="title">Simulados DEGASE</div>
-        <div class="muted" style="font-size:12px">Plataforma de estudos • Nível médio</div>
+<div class="wrap">
+  <div class="grid">
+    <aside>
+      <h1>Disciplinas</h1>
+      <div class="list">
+        <div class="item" onclick="startQuiz()">Português → Fonética</div>
+        <div class="item">Português → Morfologia</div>
+        <div class="item">Raciocínio Lógico</div>
+        <div class="item">Direito Penal</div>
+        <div class="item">Conhecimentos Específicos</div>
       </div>
-    </div>
+    </aside>
+
+    <main>
+      <div id="home" class="card">
+        <h2>Português · Fonética</h2>
+        <p class="muted">Clique em “Português → Fonética” à esquerda ou no botão abaixo para começar. São 40 questões com correção imediata e explicação quando errar.</p>
+        <button class="btn" onclick="startQuiz()">Começar</button>
+      </div>
+
+      <div id="quiz" class="card hidden"></div>
+
+      <div id="result" class="card hidden">
+        <h2>Resultado final</h2>
+        <div class="row" style="margin-top:10px">
+          <div class="card" style="flex:1 1 220px">
+            <strong>Acertos</strong><br>
+            <span id="hits" class="badge">0</span>
+          </div>
+          <div class="card" style="flex:1 1 220px">
+            <strong>Desempenho</strong><br>
+            <span id="perf" class="badge">0%</span>
+            <div id="perfMsg" class="muted" style="margin-top:6px"></div>
+          </div>
+          <div class="card" style="flex:1 1 220px">
+            <strong>Erros</strong><br>
+            <span id="miss" class="badge">0</span>
+          </div>
+        </div>
+        <div id="review" class="muted" style="margin-top:10px"></div>
+        <div class="row" style="margin-top:12px">
+          <button class="btn" onclick="startQuiz()">Refazer assunto</button>
+        </div>
+      </div>
+    </main>
   </div>
-</header>
-
-<main class="layout">
-  <aside class="side">
-    <h5>Português</h5>
-    <div class="tree">
-      <div class="node" onclick="start('portugues','fonetica')">Fonética <span class="tag">20/40</span></div>
-      <div class="node leaf" onclick="start('portugues','encontros')">Encontros vocálicos e consonantais</div>
-      <div class="node leaf" onclick="start('portugues','silaba')">Sílaba e tonicidade</div>
-      <div class="node leaf" onclick="start('portugues','divisao')">Divisão silábica</div>
-      <div class="node leaf" onclick="start('portugues','morfologia')">Morfologia e classes de palavras</div>
-      <div class="node leaf" onclick="start('portugues','concordancia')">Concordância nominal e verbal</div>
-      <div class="node leaf" onclick="start('portugues','acentuacao')">Acentuação gráfica</div>
-      <div class="node leaf" onclick="start('portugues','interpretacao')">Interpretação de texto</div>
-      <div class="node leaf" onclick="start('portugues','ortografia')">Ortografia e crase</div>
-    </div>
-
-    <h5>Raciocínio Lógico</h5>
-    <div class="tree">
-      <div class="node" onclick="start('logico','estruturas')">Estruturas lógicas</div>
-      <div class="node leaf" onclick="start('logico','contagem')">Princípios de contagem e probabilidade</div>
-      <div class="node leaf" onclick="start('logico','proporcao')">Proporção, regra de três e porcentagem</div>
-    </div>
-
-    <h5>Direitos</h5>
-    <div class="tree">
-      <div class="node" onclick="start('direitos','humanos')">Direitos Humanos</div>
-      <div class="node leaf" onclick="start('direitos','penal')">Direito Penal</div>
-      <div class="node leaf" onclick="start('direitos','constitucional')">Direito Constitucional</div>
-      <div class="node leaf" onclick="start('direitos','administrativo')">Direito Administrativo</div>
-      <div class="node leaf" onclick="start('direitos','civil')">Direito Civil</div>
-      <div class="node leaf" onclick="start('direitos','leis')">Leis Especiais</div>
-    </div>
-
-    <h5>Conhecimentos Específicos</h5>
-    <div class="tree">
-      <div class="node" onclick="start('especificos','degase')">Específicos do cargo</div>
-    </div>
-  </aside>
-
-  <section class="content">
-    <div class="hero">
-      <h3>Bem-vindo</h3>
-      <div class="muted">Selecione uma disciplina na esquerda e comece o treino. Seu desempenho aparece no final com análise e sugestões de revisão.</div>
-    </div>
-
-    <div id="questionCard" class="card hidden"></div>
-
-    <div id="finalCard" class="card hidden">
-      <h3>Resultado final</h3>
-      <div id="stats" class="kpis"></div>
-      <div id="advice" class="muted" style="margin-top:8px"></div>
-      <div style="margin-top:12px;display:flex;gap:10px">
-        <button class="btn" onclick="restart()">Refazer assunto</button>
-        <button class="btn" onclick="home()">Voltar ao início</button>
-      </div>
-    </div>
-  </section>
-</main>
+</div>
 
 <script>
-  const soon = { classList:{ remove(){} } }; // placeholder simples
+  // Banco – Fonética (40 questões)
+  const bank = [
+    {q:'Na palavra "casa", temos:', a:['3 fonemas','4 fonemas','5 fonemas','3 letras','6 fonemas'], r:1, e:'“Casa” tem 4 letras e 4 fonemas. O “s” aqui tem um único som.'},
+    {q:'O encontro vocálico em “herói” classifica-se como:', a:['ditongo crescente oral','ditongo decrescente oral','hiato','ditongo nasal','tritongo'], r:1, e:'Em “herói” temos ditongo decrescente.'},
+    {q:'Assinale a palavra que contém tritongo.', a:['chapéu','saguão','rio','saúde','mágoa'], r:1, e:'“Saguão” tem “uão”, que é tritongo.'},
+    {q:'Na palavra “enxame”, o som de “x” equivale a:', a:['ss','ch','z','s','cs'], r:1, e:'Em “enxame”, “x” tem som de “ch”.'},
+    {q:'Assinale a alternativa em que todas as palavras apresentam hiato.', a:['saúde – saída – baú','caixa – herói – mágoa','chapéu – pai – poeira','rio – noite – viúva','juiz – pão – reunião'], r:0, e:'“Sa-ú-de”, “sa-í-da” e “ba-ú” têm hiato.'},
+    {q:'Na palavra “guitarra”, o número de fonemas é:', a:['7','8','9','10','11'], r:1, e:'Tem 8 letras e 8 fonemas. “rr” é dígrafo (um som).'},
+    {q:'Em “homem”, há:', a:['ditongo nasal','hiato','dígrafo vocálico','dígrafo consonantal','tritongo'], r:3, e:'“em” é dígrafo nasal (duas letras, um som).'},
+    {q:'Na palavra “exceção”, o som do “x” equivale ao de:', a:['táxi','caixa','exame','enxame','exemplo'], r:0, e:'“Exceção” tem som de /cs/, como “táxi”.'},
+    {q:'A alternativa em que o número de letras e fonemas coincide é:', a:['faca','chuva','peixe','guerra','hoje'], r:0, e:'“Faca” = 4 letras e 4 fonemas.'},
+    {q:'Em “mágoa”, o encontro “oa” é:', a:['hiato','ditongo crescente oral','ditongo decrescente oral','ditongo nasal','tritongo'], r:2, e:'“oa” forma ditongo decrescente.'},
+    {q:'Na palavra “táxi”, temos:', a:['3 fonemas','4 fonemas','5 fonemas','6 fonemas','7 fonemas'], r:1, e:'“Táxi” tem 4 fonemas: /t/ /a/ /ks/ /i/.'},
+    {q:'Em “gelo” e “guerra”, a diferença no som da letra “g” se deve:', a:['ao timbre da vogal seguinte','à tonicidade','ao hiato','ao ditongo','ao número de sílabas'], r:0, e:'Antes de “e/i” → /j/; antes de “a/o/u” → /g/.'},
+    {q:'A palavra que apresenta dígrafo vocálico é:', a:['campo','faca','galho','pouco','noite'], r:0, e:'“am” em “campo” é dígrafo vocálico nasal.'},
+    {q:'O “u” é pronunciado em:', a:['tranquilo','gratuito','queijo','quilo','queixa'], r:1, e:'“Gra-tui-to”: “u” é pronunciado.'},
+    {q:'Na palavra “peixe”, temos:', a:['dígrafo consonantal','dígrafo vocálico','hiato','tritongo','encontro vocálico'], r:1, e:'“ei” é ditongo; “x” realiza /ks/.'},
+    {q:'Em “exame”, o “x” tem valor de:', a:['ss','z','ch','s','cs'], r:1, e:'“Exame”: “x” soa /z/.'},
+    {q:'Assinale a alternativa em que todas as palavras apresentam ditongo nasal.', a:['pão – mãe – limões','rio – país – mágoa','herói – chapéu – reunião','saúde – baú – saída','faca – livro – rico'], r:0, e:'As três têm ditongo nasal.'},
+    {q:'Na palavra “quente”, ocorre:', a:['dígrafo consonantal','ditongo crescente','hiato','tritongo','encontro vocálico'], r:0, e:'“qu” é dígrafo (u não é pronunciado).'},
+    {q:'Em “poeira”, o encontro “oe” é:', a:['hiato','ditongo crescente oral','ditongo decrescente oral','ditongo nasal','tritongo'], r:1, e:'“Po-ei-ra”: ditongo crescente.'},
+    {q:'Na palavra “excesso”, o “x” tem o mesmo som de:', a:['cs','ss','ch','s','z'], r:1, e:'“excesso”: “x” = “ss”.'},
+    {q:'O encontro vocálico em “rio” classifica-se como:', a:['ditongo crescente','ditongo decrescente','hiato','tritongo','ditongo nasal'], r:2, e:'“ri-o” é hiato.'},
+    {q:'O som do “x” em “exemplo” é equivalente a:', a:['z','ch','ss','cs','s'], r:0, e:'“exemplo”: “x” com som de /z/.'},
+    {q:'O encontro consonantal imperfeito está presente em:', a:['prato','atleta','braço','gnomo','flor'], r:3, e:'“gnomo” começa com encontro imperfeito.'},
+    {q:'Analise: I pão (ditongo nasal) II saída (hiato) III mágoa (ditongo decrescente). Está correto o que se afirma em:', a:['apenas I','apenas II','apenas III','apenas I e II','I, II e III'], r:4, e:'As três afirmações estão corretas.'},
+    {q:'Em “carro”, o encontro “rr” é classificado como:', a:['dígrafo consonantal','encontro consonantal','dígrafo vocálico','hiato','ditongo'], r:0, e:'“rr” é dígrafo (um som).'},
+    {q:'Na palavra “chapéu”, o encontro “éu” é:', a:['hiato','ditongo crescente oral','ditongo decrescente oral','ditongo nasal','tritongo'], r:2, e:'“éu” é ditongo decrescente.'},
+    {q:'O som do “x” em “tóxico” equivale a:', a:['ss','ch','s','z','cs'], r:4, e:'“x” = /ks/.'},
+    {q:'A palavra que apresenta encontro consonantal perfeito é:', a:['prato','guerra','chuva','faca','campo'], r:0, e:'“pr” com duas consoantes pronunciadas.'},
+    {q:'Na palavra “língua”, o encontro “gu” é:', a:['encontro consonantal','dígrafo consonantal','dígrafo vocálico','ditongo','hiato'], r:1, e:'“gu” com u não pronunciado → dígrafo.'},
+    {q:'Em “juiz”, o encontro “ui” é classificado como:', a:['ditongo crescente oral','ditongo decrescente oral','ditongo nasal','hiato','tritongo'], r:0, e:'“ui” é ditongo crescente.'},
+    {q:'Na palavra “táxi”, quantos fonemas existem?', a:['3','4','5','6','7'], r:1, e:'/t/ /a/ /ks/ /i/ → 4 fonemas.'},
+    {q:'Em “chave”, o “ch” representa:', a:['dígrafo consonantal','dígrafo vocálico','ditongo nasal','tritongo','encontro vocálico'], r:0, e:'“ch” é dígrafo consonantal.'},
+    {q:'O encontro vocálico em “viúva” classifica-se como:', a:['hiato','ditongo crescente oral','ditongo decrescente oral','ditongo nasal','tritongo'], r:0, e:'“vi-ú-va” → hiato.'},
+    {q:'Na palavra “heroico”, há:', a:['hiato','ditongo crescente oral','ditongo decrescente oral','ditongo nasal','tritongo'], r:2, e:'“oi” é ditongo decrescente.'},
+    {q:'Em “gelo” e “galho”, a letra “g” possui sons diferentes por influência:', a:['da vogal seguinte','da sílaba tônica','da nasalização','do número de sílabas','do acento gráfico'], r:0, e:'Antes de e/i → som de /j/; antes de a/o/u → /g/.'},
+    {q:'Assinale a palavra que não contém dígrafo.', a:['chuva','faca','carro','queijo','galho'], r:1, e:'“faca” não tem dígrafo.'},
+    {q:'Na palavra “hoje”, o número de letras e fonemas é:', a:['3','4','5','6','2'], r:1, e:'4 letras e 4 fonemas.'},
+    {q:'O “x” em “exílio” equivale a:', a:['ss','ch','z','s','cs'], r:2, e:'Em “exílio”, “x” soa /z/.'},
+    {q:'Em “quadro”, o encontro “qu” representa:', a:['dígrafo consonantal','dígrafo vocálico','encontro consonantal','ditongo','hiato'], r:0, e:'“qu” com u mudo → dígrafo.'},
+    {q:'Assinale a alternativa em que há hiato.', a:['mágoa','chapéu','saúde','herói','reunião'], r:2, e:'“Sa-ú-de” → hiato.'}
+  ];
 
-  function home(){
-    document.getElementById('questionCard').classList.add('hidden');
-    document.getElementById('finalCard').classList.add('hidden');
-    document.querySelector('.hero').classList.remove('hidden');
+  let i = 0, acertos = 0, erros = [];
+
+  function startQuiz(){
+    document.getElementById('home').classList.add('hidden');
+    document.getElementById('result').classList.add('hidden');
+    document.getElementById('quiz').classList.remove('hidden');
+    i = 0; acertos = 0; erros = [];
+    render();
   }
 
-  function restart(){
-    current.idx = 0; current.score = 0; current.wrongs = [];
-    document.getElementById('finalCard').classList.add('hidden');
-    renderQuestion();
-  }
-
-  // Estado do quiz
-  let current = {subject:null,topic:null,idx:0,score:0,total:0,wrongs:[]};
-
-  function start(subject, topic){
-    current.subject = subject;
-    current.topic = topic;
-    current.idx = 0;
-    current.score = 0;
-    current.wrongs = [];
-    const pack = bank[subject]?.[topic];
-    if(!pack){ alert('Conteúdo em breve.'); return; }
-    current.total = pack.questions.length;
-    document.querySelector('.hero').classList.add('hidden');
-    renderQuestion();
-  }
-
-  function renderQuestion(){
-    const pack = bank[current.subject][current.topic];
-    const q = pack.questions[current.idx];
-    const card = document.getElementById('questionCard');
-    card.classList.remove('hidden');
-
-    const opts = q.options.map((t,i)=>`
-      <label style="display:block;margin:8px 0">
-        <input type="radio" name="opt" value="${i}" style="margin-right:8px"> ${t}
-      </label>`).join('');
-
-    card.innerHTML = `
-      <div class="muted">Português • Fonética</div>
-      <h3 style="margin:6px 0 10px">Questão ${current.idx+1} de <span data-total>${current.total}</span></h3>
-      <div class="card" style="padding:12px;background:rgba(2,6,23,.3)">
-        <div>${q.q}</div>
-        <div style="margin-top:8px">${opts}</div>
-        <div id="explain" class="muted" style="margin-top:8px"></div>
-        <div style="display:flex;gap:10px;margin-top:10px">
-          <button class="btn" onclick="check()">Confirmar</button>
-          <button class="btn" onclick="skip()">Pular</button>
-        </div>
-      </div>`;
-  }
-
-  function skip(){
-    const pack = bank[current.subject][current.topic];
-    current.idx++;
-    if(current.idx < pack.questions.length) renderQuestion();
-    else finish();
-  }
-
-  function check(){
-    const pack = bank[current.subject][current.topic];
-    const q = pack.questions[current.idx];
-    const sel = document.querySelector('input[name="opt"]:checked');
-    if(!sel){ alert('Selecione uma alternativa.'); return; }
-    const i = parseInt(sel.value,10);
-
-    if(i === q.answer){
-      current.score++;
-      document.getElementById('explain').textContent = '';
-    }else{
-      current.wrongs.push({n: current.idx+1});
-      document.getElementById('explain').textContent = 'Explicação: ' + (q.explain || 'Revise a teoria.');
-    }
-
-    current.idx++;
-    if(current.idx < pack.questions.length) renderQuestion();
-    else finish();
-  }
-
-  // —————— BANCO (resumo do seu arquivo; mantém formato) ——————
-  // OBS: Aqui está abreviado por questão de espaço na mensagem.
-  // No seu arquivo real, permanecem todas as questões como você enviou/originalmente.
-  const bank = {
-    portugues: {
-      fonetica: {
-        title: 'Português · Fonética',
-        questions: [
-          {q: 'Assinale a alternativa em que todas as palavras... – mar – flor','rio – luz – fim','café – pé – cor'], answer: 0},
-          {q: 'Na palavra "guitarra", quantos fonemas existem?', options: ['6','7','8','9'], answer: 1},
-          {q: 'O som da letra "x" em "enxame" é equivalente ao de:', options: ['ss','ch','z','s'], answer: 1},
-          // ... (restante igual ao seu arquivo)
-        ]
-      }
-    }
-  };
-
-  // —————— RESULTADO FINAL (finish) COM MENSAGENS + CORES ——————
-  function finish(){
-    document.getElementById('questionCard').classList.add('hidden');
-    const pack = bank[current.subject][current.topic];
-    const total = pack.questions.length;
-    const pct = Math.round((current.score/total)*100);
-
-    const stats = document.getElementById('stats');
-    stats.innerHTML = `
-      <div class="card">
-        <strong>Acertos</strong>
-        <div class="pill">${current.score} de ${total}</div>
-      </div>
-      <div class="card">
-        <strong>Desempenho</strong>
-        <div class="pill" id="perfPill">${pct}%</div>
-        <div id="perfMsg" class="perf-msg"></div>
-      </div>
-      <div class="card">
-        <strong>Erros</strong>
-        <div class="pill">${total - current.score}</div>
+  function render(){
+    const q = bank[i];
+    const total = bank.length;
+    const opts = q.a.map((t,idx)=>`
+      <label class="opt">
+        <input type="radio" name="op" value="${idx}">${t}
+      </label>
+    `).join('');
+    document.getElementById('quiz').innerHTML = `
+      <div class="muted">Questão ${i+1} de ${total}</div>
+      <h3>${q.q}</h3>
+      <div>${opts}</div>
+      <div id="exp" class="muted" style="margin-top:8px"></div>
+      <div class="row" style="margin-top:10px">
+        <button class="btn" onclick="confirmar()">Confirmar</button>
+        <button class="btn" onclick="pular()">Pular</button>
       </div>
     `;
+  }
 
-    const perfPill = document.getElementById('perfPill');
-    const perfMsg  = document.getElementById('perfMsg');
-
-    perfPill.classList.remove('badge-red','badge-yellow','badge-blue','badge-green');
-
-    let msg = '';
-    if (pct < 40){
-      msg = 'Não seja burra, estude mais';
-      perfPill.classList.add('badge-red');
-    } else if (pct < 70){
-      msg = 'Você só tem orelhas de burro, mas ainda é humana.';
-      perfPill.classList.add('badge-yellow');
-    } else if (pct < 100){
-      msg = 'Até que você não é burra, está aprendendo com o mestre.';
-      perfPill.classList.add('badge-blue');
-    } else {
-      msg = 'Você chegou no nível do mestre, seu marido 🤝🤴';
-      perfPill.classList.add('badge-green');
+  function confirmar(){
+    const sel = document.querySelector('input[name="op"]:checked');
+    if(!sel){ alert('Escolha uma alternativa.'); return; }
+    const esc = parseInt(sel.value,10);
+    const q = bank[i];
+    if(esc === q.r){
+      document.getElementById('exp').textContent = '';
+    }else{
+      document.getElementById('exp').textContent = 'Explicação: ' + q.e;
+      erros.push(i+1);
     }
-    perfMsg.textContent = msg;
+    if(esc === q.r) acertos++;
+    i++;
+    if(i < bank.length) render(); else finish();
+  }
 
-    let dica = '';
-    if (current.wrongs.length){
-      const list = current.wrongs.map(w=> `Q${w.n}`).join(', ');
-      dica = `Questões para revisar: ${list}.`;
-    }
-    document.getElementById('advice').innerText = dica;
+  function pular(){
+    i++;
+    if(i < bank.length) render(); else finish();
+  }
 
-    document.getElementById('finalCard').classList.remove('hidden');
+  function finish(){
+    document.getElementById('quiz').classList.add('hidden');
+    document.getElementById('result').classList.remove('hidden');
+
+    const total = bank.length;
+    const pct = Math.round((acertos/total)*100);
+    const hits = document.getElementById('hits');
+    const miss = document.getElementById('miss');
+    const perf = document.getElementById('perf');
+    const perfMsg = document.getElementById('perfMsg');
+
+    hits.textContent = `${acertos} de ${total}`;
+    miss.textContent = `${total - acertos}`;
+    perf.textContent = `${pct}%`;
+
+    perf.className = 'badge'; // reset
+    if(pct < 40){ perf.classList.add('red'); perfMsg.textContent = 'Não seja burra, estude mais'; }
+    else if(pct < 70){ perf.classList.add('yellow'); perfMsg.textContent = 'Você só tem orelhas de burro, mas ainda é humana.'; }
+    else if(pct < 100){ perf.classList.add('blue'); perfMsg.textContent = 'Até que você não é burra, está aprendendo com o mestre.'; }
+    else { perf.classList.add('green'); perfMsg.textContent = 'Você chegou no nível do mestre, seu marido 🤝🤴'; }
+
+    document.getElementById('review').textContent =
+      erros.length ? ('Questões para revisar: ' + erros.map(n=>'Q'+n).join(', ') + '.') :
+      'Excelente! Nenhuma questão para revisar.';
   }
 </script>
-
 </body>
 </html>
