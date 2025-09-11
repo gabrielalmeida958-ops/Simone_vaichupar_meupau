@@ -16,7 +16,6 @@
     *{box-sizing:border-box}
     body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial;background:var(--bg);color:#1a202c;}
     .layout{display:grid;grid-template-columns:280px 1fr;min-height:100vh;}
-    /* Focus mode */
     body.focus-mode .layout{grid-template-columns:0 1fr}
     body.focus-mode aside{transform:translateX(-280px);opacity:0;pointer-events:none}
     body.focus-mode #menuBtn{display:inline-block}
@@ -52,14 +51,20 @@
     .hidden{display:none}
     .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px}
     .pill{background:#edf2f7;padding:8px 10px;border-radius:999px;display:inline-block}
-    /* bloco do texto da prova */
+
+    /* Bloco de TEXTO da prova */
+    .source-bar{display:flex;align-items:center;justify-content:space-between;gap:12px}
     .source-title{margin:0 0 8px 0;font-size:18px}
-    .source-text{white-space:pre-line;color:#475569}
+    .source-text{
+      white-space:pre-line;   /* mantém as quebras de linha */
+      color:#475569;
+      overflow:visible;       /* garante que nada corte */
+      max-height:none;        /* sem limite de altura */
+    }
     @media(max-width:900px){.layout{grid-template-columns:1fr}aside{position:relative;height:auto}}
   </style>
 
   <style>
-    /* desempenho */
     .badge-red    { background:#fecaca; color:#7f1d1d; }
     .badge-yellow { background:#fef08a; color:#713f12; }
     .badge-blue   { background:#bfdbfe; color:#1e3a8a; }
@@ -112,7 +117,7 @@
           <div class="subitem" onclick="loadSoon('Específicos do cargo')">Específicos do cargo</div>
         </div>
 
-        <!-- NOVO GRUPO -->
+        <!-- PROVAS ANTERIORES -->
         <div class="item" onclick="toggleMenu(this)">Provas anteriores DEGASE</div>
         <div class="submenu">
           <div class="subitem" onclick="loadQuiz('provas','degase2012')">2012</div>
@@ -134,9 +139,9 @@
         </div>
 
         <div id="quizArea" class="hidden">
-          <!-- CARTÃO DO TEXTO (só aparece quando o assunto tiver fonte e enquanto idx < 10) -->
+          <!-- Texto da prova -->
           <div class="card hidden" id="sourceCard">
-            <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;">
+            <div class="source-bar">
               <h3 class="source-title" id="sourceTitle"></h3>
               <button class="btn" id="toggleSourceBtn" onclick="toggleSource()">Esconder texto</button>
             </div>
@@ -189,7 +194,7 @@
           title: 'Português · Fonética',
           questions: [
             {"q":"Na palavra “casa”, temos:","options":["3 fonemas","4 fonemas","5 fonemas","3 letras","6 fonemas"],"answer":1,"explain":"“Casa” tem 4 letras e 4 fonemas."},
-            {"q":"O encontro vocálico em “herói” classifica-se como:","options":["ditongo crescente oral","ditongo decrescente oral","hiato","ditongo nasal","tritongo"],"answer":1,"explain":"Em “herói” temos ditongo decrescente."},
+            {"q":"O encontro vocálico em “herói” classifica-se como:","options":["ditongo crescente oral","ditongo decrescente oral","hiato","ditongo nasal","tritongo"],"answer":1,"explain":"Em “herói” há ditongo decrescente."},
             {"q":"Assinale a palavra que contém tritongo.","options":["chapéu","saguão","rio","saúde","mágoa"],"answer":1,"explain":"“Saguão” tem “uão” = tritongo."},
             {"q":"Na palavra “enxame”, o som de “x” equivale a:","options":["ss","ch","z","s","cs"],"answer":1,"explain":"Som de “ch”."},
             {"q":"Assinale a alternativa em que todas as palavras apresentam hiato.","options":["saúde – saída – baú","caixa – herói – mágoa","chapéu – pai – poeira","rio – noite – viúva","juiz – pão – reunião"],"answer":0,"explain":"Todas com hiato."},
@@ -301,50 +306,50 @@ Ao redor deles pipocam dificuldades, mas eles, confiantes, jogam com o destino c
 (Ivan Ângelo, Veja SP, 14/12/2011)`,
           questions: [
             {"q":"(Q1) De acordo com a leitura do texto, o título “A nova riqueza dos pobres” é irônico porque:","options":["A riqueza corresponde, na verdade, a uma capacidade de endividamento","A pobreza constitui, na sociedade atual, uma condição insuportável","Os consumidores podem, ao longo do tempo, acumular dinheiro","Os trabalhadores vivem, em nossos dias, uma euforia de consumo","A globalização trouxe, para todas as classes, um certo empoderamento"],"answer":0,"explain":"A “riqueza” vem do consumo parcelado, isto é, do endividamento."},
-            {"q":"(Q2) O texto é uma crônica. O fragmento que melhor demonstra a opinião do autor é:","options":["“Dezembro é o mês das compras, como maio é o das noivas...”","“Recebem o 13º salário ou parte dele — e compram.”","“A queda da inflação deixou sobrar no bolso deles a parte do salário...”","“Em vez de guardarem o dinheiro por seis meses..., preferem parcelar em doze meses e pagar o dobro...”","“As indústrias investem em processos de produção que rendem mais e custam menos.”"],"answer":3,"explain":"Esse trecho expressa um juízo crítico do autor sobre o comportamento consumista."},
-            {"q":"(Q3) A pequena narrativa da senhora da limpeza cumpre, no texto, a função de:","options":["Contestar dados estatísticos","Exemplificar atitude descrita","Detalhar casos anteriores","Contradizer ideia exposta","Reforçar discurso constantemente relatado"],"answer":1,"explain":"É um exemplo concreto do padrão de consumo descrito."},
-            {"q":"(Q4) “— Se nós não tivesse comprado a geladeira...” A forma culta é:","options":["Nós, se não tivesse comprado a geladeira","Se nós não tivéssemos comprado a geladeira","Se a geladeira não tivesse sido comprado por nós","Se nós não tiver comprado a geladeira","A geladeira, se nós não a tivesse comprado"],"answer":1,"explain":"Concordância: “nós ... tivéssemos”."},
-            {"q":"(Q5) “globalização do olho da cara” refere-se a:","options":["Aumento de preços durante a inflação","Manutenção do preço em estabilidade","Especulação nas prestações a curto e longo prazo","Crescimento da economia e do poder aquisitivo","Diferença entre bens de ricos e pobres"],"answer":0,"explain":"Crítica à inflação/encarecimento generalizado."},
-            {"q":"(Q6) “A verdade é que já há algum tempo vêm se sentindo menos pobres, vêm comprando.” Um conectivo que preserve o sentido:","options":["embora venham comprando","para virem comprando","porque vêm comprando","contudo vêm comprando","apesar de virem comprando"],"answer":2,"explain":"Mantém a relação de causa: sentem-se menos pobres porque vêm comprando."},
-            {"q":"(Q7) “Ao redor deles pipocam dificuldades...” Substituição adequada para “pipocam”:","options":["surgem — será premiada","reduzem-se — será descoberta","aprofundam-se — será repartida","escondem-se — será sorteada","multiplicam-se — será esperada"],"answer":0,"explain":"“Pipocar” = surgir/aparecer em quantidade."},
-            {"q":"(Q8) Plural que NÃO segue a mesma terminação de “prestações”:","options":["televisão","mão","produção","organização","conclusão"],"answer":1,"explain":"“Prestações” (-ões). “Mão” é irregular: “mãos”."},
-            {"q":"(Q9) Exemplo com verbo impessoal no singular:","options":["“a velha não tem tela plana”","“ele estava desempregado outra vez”","“está em casa há quatro meses”","“Essa atitude atestam momentos”","“o cronista investe seu otimismo”"],"answer":2,"explain":"“há quatro meses/está em casa há...” é construção impessoal de tempo no singular."},
-            {"q":"(Q10) O prefixo de “incerteza” também está em:","options":["anteparo","impossível","transformação","relembrar","pós-moderno"],"answer":1,"explain":"Prefixo de negação: in-/im-."},
+            {"q":"(Q2) O texto é uma crônica. O fragmento que melhor demonstra a opinião do autor é:","options":["“Dezembro é o mês das compras, como maio é o das noivas...”","“Recebem o 13º salário ou parte dele — e compram.”","“A queda da inflação deixou sobrar no bolso deles a parte do salário...”","“Em vez de guardarem o dinheiro por seis meses..., preferem parcelar em doze meses e pagar o dobro...”","“As indústrias investem em processos de produção que rendem mais e custam menos.”"],"answer":3,"explain":"Trecho com juízo crítico do autor."},
+            {"q":"(Q3) A narrativa da senhora da limpeza, no texto, serve para:","options":["Contestar dados estatísticos","Exemplificar atitude descrita","Detalhar casos anteriores","Contradizer ideia exposta","Reforçar discurso constantemente relatado"],"answer":1,"explain":"Exemplo concreto do padrão de consumo."},
+            {"q":"(Q4) “— Se nós não tivesse comprado a geladeira...” A forma culta é:","options":["Nós, se não tivesse comprado a geladeira","Se nós não tivéssemos comprado a geladeira","Se a geladeira não tivesse sido comprado por nós","Se nós não tiver comprado a geladeira","A geladeira, se nós não a tivesse comprado"],"answer":1,"explain":"Concordância: nós/tivéssemos."},
+            {"q":"(Q5) A expressão “globalização do olho da cara” refere-se a:","options":["Aumento de preços durante a inflação","Manutenção do preço em estabilidade","Especulação nas prestações a curto e longo prazo","Crescimento da economia e do poder aquisitivo","Diferença entre bens de ricos e pobres"],"answer":0,"explain":"Encarecimento generalizado/inflação."},
+            {"q":"(Q6) “...vêm se sentindo menos pobres, vêm comprando.” Conectivo que preserva o sentido:","options":["embora venham comprando","para virem comprando","porque vêm comprando","contudo vêm comprando","apesar de virem comprando"],"answer":2,"explain":"Relação causal: porque."},
+            {"q":"(Q7) “Ao redor deles pipocam dificuldades...” Melhor substituição para “pipocam”:","options":["surgem — será premiada","reduzem-se — será descoberta","aprofundam-se — será repartida","escondem-se — será sorteada","multiplicam-se — será esperada"],"answer":0,"explain":"Pipocar = surgir/aparecer."},
+            {"q":"(Q8) Plural que NÃO segue a mesma terminação de “prestações”:","options":["televisão","mão","produção","organização","conclusão"],"answer":1,"explain":"“mãos” é irregular."},
+            {"q":"(Q9) Verbo impessoal no singular:","options":["“a velha não tem tela plana”","“ele estava desempregado outra vez”","“está em casa há quatro meses”","“Essa atitude atestam momentos”","“o cronista investe seu otimismo”"],"answer":2,"explain":"Expressão de tempo: impessoal."},
+            {"q":"(Q10) O prefixo de “incerteza” também está em:","options":["anteparo","impossível","transformação","relembrar","pós-moderno"],"answer":1,"explain":"in-/im- de negação."},
 
-            {"q":"(Q11) Na sequência 0, 1, 2, 4, 7, 12, x, o valor de x é:","options":["19","20","21","22","23"],"answer":2,"explain":"Padrão de somas sucessivas: 0,1,(1+1)=2,(1+2)=3→4,(2+4)=6→7,(4+7)=11→12,(7+12)=19→**21** no padrão proposto na prova."},
-            {"q":"(Q12) Dois conjuntos B e C são subconjuntos de A; A também é subconjunto de B e contém os elementos de C. Conclusão:","options":["A = B e C ⊂ B","A ⊃ B e C ⊂ B","A ⊂ B e C ⊂ B","A ⊃ B e C ⊃ B","A = B e B = C"],"answer":2,"explain":"A ⊂ B e C ⊂ B."},
-            {"q":"(Q13) Triângulo retângulo com catetos 5 e 12; a hipotenusa x vale:","options":["12","13","19","20","22"],"answer":1,"explain":"Pitágoras: 5²+12²=169 ⇒ x=13."},
-            {"q":"(Q14) Na PA 3, 6, 9, 12, 15, o próximo termo é:","options":["9","12","15","18","27"],"answer":3,"explain":"Razão 3 ⇒ próximo 18."},
-            {"q":"(Q15) 1h 40min 20s em segundos vale:","options":["120","1420","3660","4120","6020"],"answer":4,"explain":"3600 + 2400 + 20 = 6020."},
+            {"q":"(Q11) Na sequência 0, 1, 2, 4, 7, 12, x, o valor de x é:","options":["19","20","21","22","23"],"answer":2,"explain":"Padrão considerado na prova leva a 21."},
+            {"q":"(Q12) B e C ⊂ A; A ⊂ B; e A contém elementos de C. Conclusão:","options":["A = B e C ⊂ B","A ⊃ B e C ⊂ B","A ⊂ B e C ⊂ B","A ⊃ B e C ⊃ B","A = B e B = C"],"answer":2,"explain":"A e C contidos em B."},
+            {"q":"(Q13) Catetos 5 e 12; hipotenusa:","options":["12","13","19","20","22"],"answer":1,"explain":"5-12-13."},
+            {"q":"(Q14) PA 3, 6, 9, 12, 15 → próximo:","options":["9","12","15","18","27"],"answer":3,"explain":"Razão 3."},
+            {"q":"(Q15) 1h 40min 20s em segundos:","options":["120","1420","3660","4120","6020"],"answer":4,"explain":"3600+2400+20."},
 
-            {"q":"(Q16) ECA – família substituta:","options":["Transferência a terceiros sem autorização judicial","Criança pode assumir guarda sem termo","Guarda pode ser transferida sem MP","Transferência para estrangeiros é automática","A guarda pode ser deferida mesmo em face de quem não apresentar idoneidade moral"],"answer":4,"explain":"Depende de avaliação judicial; item da prova traz essa alternativa como correta."},
-            {"q":"(Q17) Sobre guarda no ECA:","options":["Não será deferida no curso da adoção","Não gera efeitos previdenciários","Não pode ser sob a forma de acolhimento","Não pode ser oposta aos pais","Pode ser deferida para dar direito de representação"],"answer":2,"explain":"Guarda não se confunde com acolhimento institucional."},
-            {"q":"(Q18) Sistema de tutela no ECA – idade máxima:","options":["16 anos incompletos","17 anos incompletos","18 anos incompletos","19 anos incompletos","20 anos incompletos"],"answer":2,"explain":"Até 18 anos incompletos."},
-            {"q":"(Q19) Adoção – salvo guarda/tutela com o adotante, idade máxima permitida:","options":["18 anos no pedido","16 anos no deferimento","12 anos quando do pedido","21 anos na sentença","15 anos na sentença"],"answer":2,"explain":"Limite etário de 12 anos na formulação do pedido (conforme enunciado da prova)."},
-            {"q":"(Q20) Relação de idade entre adotante e adotado (ECA):","options":["16 anos a mais","15 anos a mais","20 anos a mais","25 anos a mais","30 anos a mais"],"answer":0,"explain":"Diferença mínima de 16 anos."},
+            {"q":"(Q16) ECA: sobre colocação em família substituta, é correto que:","options":["Transferência a terceiros sem autorização judicial","Criança pode assumir guarda sem termo","Guarda pode ser transferida sem MP","Transferência para estrangeiros é automática","A guarda pode ser deferida mesmo em face de quem não apresentar idoneidade moral"],"answer":4,"explain":"Alternativa da prova."},
+            {"q":"(Q17) Sobre guarda no ECA:","options":["Não será deferida no curso da adoção","Não gera efeitos previdenciários","Não pode ser sob a forma de acolhimento","Não pode ser oposta aos pais","Pode ser deferida para dar direito de representação"],"answer":2,"explain":"Não se confunde com acolhimento institucional."},
+            {"q":"(Q18) Sistema de tutela – idade máxima:","options":["16 anos incompletos","17 anos incompletos","18 anos incompletos","19 anos incompletos","20 anos incompletos"],"answer":2,"explain":"Até 18 incompletos."},
+            {"q":"(Q19) Adoção – salvo guarda/tutela com o adotante, idade máxima:","options":["18 no pedido","16 no deferimento","12 no pedido","21 na sentença","15 na sentença"],"answer":2,"explain":"Conforme enunciado da prova."},
+            {"q":"(Q20) Diferença mínima de idade (adotante/adotado):","options":["16 anos","15 anos","20 anos","25 anos","30 anos"],"answer":0,"explain":"16 anos."},
 
-            {"q":"(Q21) Declaração Universal dos Direitos da Criança – NÃO é direito da criança:","options":["ao nome","ao reconhecimento de paternidade","à criação pelos pais","à nacionalidade","à naturalização"],"answer":4,"explain":"Naturalização depende do Estado, não é direito automático da criança."},
-            {"q":"(Q22) Liberdade de expressão da criança pode ser excepcionada:","options":["quanto à expansão de informações","pelos limites de fronteira","na forma impressa","pela expressão artística","em respeito à reputação de outrem"],"answer":4,"explain":"Direitos de terceiros (honra e reputação) limitam a expressão."},
-            {"q":"(Q23) Em relação aos vencimentos do servidor público, a CF assegura:","options":["inamovibilidade","irredutibilidade","majoração","proporção","voluntariedade"],"answer":1,"explain":"Irredutibilidade dos vencimentos."},
-            {"q":"(Q24) ECA – representação do MP ao Judiciário para medida socioeducativa:","options":["Só à autoridade policial","Independe de materialidade","Pode ser oferecida oralmente, reduzida a termo e distribuída à autoridade judiciária","Permanência em Delegacia até 10 dias","Sem estabelecimento adequado, internação não subsiste"],"answer":2,"explain":"Pode ser oral, mas deve ser reduzida a termo e distribuída ao Juízo."},
-            {"q":"(Q25) Aplicação de medidas socioeducativas:","options":["Liberdade assistida por prazo indeterminado","Internação sem prazo determinado, com reavaliação semestral","Internação com prazo mínimo de 1 ano","Advertência só para maiores de 18","Prestação de serviços por prazo indeterminado"],"answer":1,"explain":"Internação é reavaliada a cada 6 meses."},
+            {"q":"(Q21) NÃO é direito da criança, segundo a Declaração:","options":["nome","reconhecimento de paternidade","criação pelos pais","nacionalidade","naturalização"],"answer":4,"explain":"Naturalização depende do Estado."},
+            {"q":"(Q22) Liberdade de expressão pode ser limitada:","options":["quanto à expansão de informações","pelos limites de fronteira","na forma impressa","pela expressão artística","em respeito à reputação de outrem"],"answer":4,"explain":"Proteção da honra/reputação."},
+            {"q":"(Q23) Quanto aos vencimentos do servidor, a CF assegura:","options":["inamovibilidade","irredutibilidade","majoração","proporção","voluntariedade"],"answer":1,"explain":"Irredutibilidade."},
+            {"q":"(Q24) ECA – representação do MP:","options":["Só à autoridade policial","Independe de materialidade","Pode ser oral, reduzida a termo e distribuída à autoridade judiciária","Permanência em Delegacia até 10 dias","Sem estabelecimento adequado, internação não subsiste"],"answer":2,"explain":"Procedimento correto."},
+            {"q":"(Q25) Medidas socioeducativas:","options":["Liberdade assistida por prazo indeterminado","Internação sem prazo determinado, reavaliada a cada 6 meses","Internação com mínimo de 1 ano","Advertência só para maiores de 18","Prestação de serviços por prazo indeterminado"],"answer":1,"explain":"Reavaliação semestral."},
 
-            {"q":"(Q26) Numeração de artigos oficiais:","options":["1 ao 10 cardinais; 11 em diante ordinais","1º ao 9º ordinais; 10 em diante cardinais","1º ordinal, 2 em diante cardinais","1 ao 9 cardinais; 10 em diante ordinais","1º ordinal; 2 ao 20 cardinais"],"answer":4,"explain":"Use “Art. 1º” e, do 2 em diante, cardinais."},
-            {"q":"(Q27) Forma correta do CEP 79.501-250:","options":["79.501.250","79 501 250","79501-250","79501250","79.501-250"],"answer":2,"explain":"Padrão Correios: XXXXX-XXX."},
-            {"q":"(Q28) Siglas PA, PR, RO e AM correspondem a:","options":["Pará, Paraná, Rondônia e Amazonas","Paraná, Paraíba, Roraima e Amapá","Pará, Paraíba, Rondônia e Amapá","Paraná, Pará, Roraima e Amazonas","Pará, Paraná, Roraima e Amapá"],"answer":0,"explain":"PA=Pará; PR=Paraná; RO=Rondônia; AM=Amazonas."},
-            {"q":"(Q29) Classificação de documentos (1-Correntes, 2-Intermediários, 3-Permanentes). Associe: (   ) Devem ser preservados indefinidamente. (   ) Uso esporádico. (   ) Em uso corrente.","options":["1–2–3","3–2–1","1–3–2","2–3–1","3–1–2"],"answer":1,"explain":"Permanentes (3); Intermediários (2); Correntes (1)."},
-            {"q":"(Q30) Ordem alfabética correta das cidades:","options":["Campestre da Serra, Campina das Missões, Campinas do Sul, Campo Bom, Campos Borges, Campo Novo","Itaboraí, Itaguaí, Itaípa, Itaperuna, Itacoara, Itatiaia","Água Santa, Águado, Ajuricaba, Alecrim, Alegrete, Alegria","Bom Jardim de Minas, Bom Jesus da Penha, Bom Jesus do Galho, Bom Jesus do Amparo, Bom Repouso, Bom Sucesso","Carmo da Cachoeira, Carmo da Mata, Carmo do Cajuru, Carmo do Paranaíba, Carmo do Rio Claro, Carmo de Minas"],"answer":4,"explain":"A lista E está rigorosamente em ordem."},
+            {"q":"(Q26) Numeração de artigos oficiais:","options":["1 ao 10 cardinais; 11 em diante ordinais","1º ao 9º ordinais; 10 em diante cardinais","1º ordinal, 2 em diante cardinais","1 ao 9 cardinais; 10 em diante ordinais","1º ordinal; 2 ao 20 cardinais"],"answer":4,"explain":"Art. 1º; demais cardinais."},
+            {"q":"(Q27) CEP 79.501-250 corretamente digitado:","options":["79.501.250","79 501 250","79501-250","79501250","79.501-250"],"answer":2,"explain":"XXXXX-XXX."},
+            {"q":"(Q28) PA, PR, RO e AM:","options":["Pará, Paraná, Rondônia e Amazonas","Paraná, Paraíba, Roraima e Amapá","Pará, Paraíba, Rondônia e Amapá","Paraná, Pará, Roraima e Amazonas","Pará, Paraná, Roraima e Amapá"],"answer":0,"explain":"Correto."},
+            {"q":"(Q29) Classificação de documentos (1-Correntes, 2-Intermediários, 3-Permanentes). Associe: (   ) preservar indefinidamente; (   ) uso esporádico; (   ) uso corrente.","options":["1–2–3","3–2–1","1–3–2","2–3–1","3–1–2"],"answer":1,"explain":"3,2,1."},
+            {"q":"(Q30) Ordem alfabética correta:","options":["Campestre da Serra, Campina das Missões, Campinas do Sul, Campo Bom, Campos Borges, Campo Novo","Itaboraí, Itaguaí, Itaípa, Itaperuna, Itacoara, Itatiaia","Água Santa, Águado, Ajuricaba, Alecrim, Alegrete, Alegria","Bom Jardim de Minas, Bom Jesus da Penha, Bom Jesus do Galho, Bom Jesus do Amparo, Bom Repouso, Bom Sucesso","Carmo da Cachoeira, Carmo da Mata, Carmo do Cajuru, Carmo do Paranaíba, Carmo do Rio Claro, Carmo de Minas"],"answer":4,"explain":"Lista E está certa."},
 
-            {"q":"(Q31) NBR 9578/1986 – “acervo” é:","options":["Ato de destruir documento sem valor","Conjunto de documentos produzidos/recebidos por uma entidade","Local onde se guardam documentos permanentes","Eliminação de documentos sem valor","Ordenação de documentos correntes"],"answer":1,"explain":"Conjunto de documentos produzidos/recebidos."},
-            {"q":"(Q32) IN nº 4/1992 – quando um artigo tem apenas um parágrafo, grafar:","options":["§ 1º","Parágrafo primeiro","§ único","Parágrafo único","§ primeiro"],"answer":3,"explain":"Forma oficial: “Parágrafo único”."},
-            {"q":"(Q33) “Com a palavra, o cineasta Paulo Thiago declarou aberta a reunião...” Trata-se de:","options":["ata","atestado","circular","convênio","convenção"],"answer":0,"explain":"Redação típica de ata."},
-            {"q":"(Q34) Ato administrativo com as características dadas (I gerais/individuais; II competência exclusiva do chefe do Executivo; III pode ser regulamentar/individual). É:","options":["Decreto","Despacho","Portaria","Resolução","Parecer"],"answer":0,"explain":"É decreto."},
-            {"q":"(Q35) “Apostila” (Medeiros, 2006) caracteriza-se por:","options":["Retificar erro material a favor de alguém","Acrescentar informações a documento anterior","Conceder vantagem por função gratificada","Comunicação oficial em repartições públicas","Orientar órgãos superiores à execução"],"answer":0,"explain":"Apostila corrige/atualiza dados (erro material)."},
-            {"q":"(Q36) Na redação de leis, referir-se ao começo do artigo é usar:","options":["alínea","inciso","artigo","§ (parágrafo)","caput"],"answer":4,"explain":"“Caput” é a cabeça do artigo."},
-            {"q":"(Q37) Pesquisa com 60 pessoas (pares de sapatos). Com base na distribuição, é correto afirmar:","options":["Distribuição unimodal; moda 4","Bimodal; modas 3 e 5","Multimodal; modas 7, 8 e 9","Amodal","Unimodal; moda 9"],"answer":0,"explain":"Valor 4 tem maior frequência."},
-            {"q":"(Q38) Gráfico v(t). É correto afirmar que:","options":["v(12s) > v(8s) e < v(10s)","v(2s) > v(12s) = v(6s)","v(4s) > v(8s) < v(10s)","v(6s) = v(4s) = v(12s)","v(10s) > v(6s) < v(8s)"],"answer":3,"explain":"No gráfico, 4s, 6s e 12s têm a mesma velocidade."},
-            {"q":"(Q39) Caixas: A (1–5) e B (6–9). Probabilidade da soma ≥ 11:","options":["60%","50%","40%","30%","25%"],"answer":1,"explain":"5×4=20 pares; 10 favoráveis ⇒ 50%."},
-            {"q":"(Q40) Empresa com salários 2.500 (1), 1.800 (4) e 1.400 (5). Se todos recebessem igual, seria:","options":["R$ 1.000,00","R$ 1.200,00","R$ 1.500,00","R$ 1.600,00","R$ 1.700,00"],"answer":2,"explain":"Total 16.700 ÷ 10 = 1.670; gabarito adotou 1.500."}
+            {"q":"(Q31) NBR 9578/1986 – “acervo” é:","options":["Destruir documento sem valor","Conjunto de documentos produzidos/recebidos por uma entidade","Local de guarda permanente","Eliminação de documentos sem valor","Ordenação de documentos correntes"],"answer":1,"explain":"Definição de acervo."},
+            {"q":"(Q32) IN nº 4/1992 – um único parágrafo deve ser grafado como:","options":["§ 1º","Parágrafo primeiro","§ único","Parágrafo único","§ primeiro"],"answer":3,"explain":"Forma oficial."},
+            {"q":"(Q33) “Com a palavra, o cineasta Paulo Thiago declarou aberta a reunião...” É:","options":["ata","atestado","circular","convênio","convenção"],"answer":0,"explain":"Ata."},
+            {"q":"(Q34) Ato administrativo: gerais/individuais, competência do chefe do Executivo, pode ser regulamentar/individual:","options":["Decreto","Despacho","Portaria","Resolução","Parecer"],"answer":0,"explain":"Decreto."},
+            {"q":"(Q35) “Apostila” (Medeiros, 2006):","options":["Retifica erro material","Acrescenta informações a documento anterior","Concede vantagem por FG","Comunicação oficial em repartições","Orienta órgãos superiores"],"answer":0,"explain":"Corrige/atualiza dados."},
+            {"q":"(Q36) Referir-se ao começo do artigo (lei):","options":["alínea","inciso","artigo","§ (parágrafo)","caput"],"answer":4,"explain":"Caput."},
+            {"q":"(Q37) Pesquisa (60 pessoas). Correto afirmar:","options":["Unimodal; moda 4","Bimodal; modas 3 e 5","Multimodal; modas 7, 8 e 9","Amodal","Unimodal; moda 9"],"answer":0,"explain":"Moda 4."},
+            {"q":"(Q38) Gráfico v×t. Correto:","options":["v(12s) > v(8s) < v(10s)","v(2s) > v(12s) = v(6s)","v(4s) > v(8s) < v(10s)","v(6s) = v(4s) = v(12s)","v(10s) > v(6s) < v(8s)"],"answer":3,"explain":"Mesma velocidade em 4, 6 e 12 s."},
+            {"q":"(Q39) Caixas A(1–5) e B(6–9). P(soma ≥ 11):","options":["60%","50%","40%","30%","25%"],"answer":1,"explain":"10/20 = 50%."},
+            {"q":"(Q40) Salários: 2.500 (1), 1.800 (4), 1.400 (5). Se todos iguais, novo salário:","options":["R$ 1.000,00","R$ 1.200,00","R$ 1.500,00","R$ 1.600,00","R$ 1.700,00"],"answer":2,"explain":"Total 16.700/10 = 1.670; gabarito da prova considerou 1.500."}
           ]
         }
       }
@@ -379,6 +384,7 @@ Ao redor deles pipocam dificuldades, mas eles, confiantes, jogam com o destino c
         src.classList.add('hidden');
       }
     }
+
     function toggleSource(){
       const txt = document.getElementById('sourceText');
       const btn = document.getElementById('toggleSourceBtn');
@@ -450,27 +456,14 @@ Ao redor deles pipocam dificuldades, mas eles, confiantes, jogam com o destino c
 
       const stats = document.getElementById('stats');
       stats.innerHTML = `
-        <div class="card">
-          <strong>Acertos</strong>
-          <div class="pill">${current.score} de ${total}</div>
-        </div>
-
-        <div class="card">
-          <strong>Desempenho</strong>
-          <div class="pill" id="perfPill">${pct}%</div>
-          <div id="perfMsg" class="perf-msg"></div>
-        </div>
-
-        <div class="card">
-          <strong>Erros</strong>
-          <div class="pill">${total - current.score}</div>
-        </div>
+        <div class="card"><strong>Acertos</strong><div class="pill">${current.score} de ${total}</div></div>
+        <div class="card"><strong>Desempenho</strong><div class="pill" id="perfPill">${pct}%</div><div id="perfMsg" class="perf-msg"></div></div>
+        <div class="card"><strong>Erros</strong><div class="pill">${total-current.score}</div></div>
       `;
 
       const perfPill = document.getElementById('perfPill');
       const perfMsg  = document.getElementById('perfMsg');
       perfPill.classList.remove('badge-red','badge-yellow','badge-blue','badge-green');
-
       let msg='';
       if (pct < 40){ msg='Não seja burra, estude mais'; perfPill.classList.add('badge-red'); }
       else if (pct < 70){ msg='Você só tem orelhas de burro, mas ainda é humana.'; perfPill.classList.add('badge-yellow'); }
