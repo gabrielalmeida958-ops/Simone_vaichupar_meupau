@@ -1,234 +1,196 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Simulados DEGASE - Plataforma</title>
-  <style>
-    :root{
-      --bg:#f4f6fb;
-      --card:#ffffff;
-      --primary:#2b6cb0;
-      --accent:#38a169;
-      --danger:#e53e3e;
-      --muted:#718096;
-    }
-    *{box-sizing:border-box}
-    body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial;background:var(--bg);color:#1a202c;}
-    .layout{display:grid;grid-template-columns:280px 1fr;min-height:100vh;}
-    body.focus-mode .layout{grid-template-columns:0 1fr}
-    body.focus-mode aside{transform:translateX(-280px);opacity:0;pointer-events:none}
-    body.focus-mode #menuBtn{display:inline-block}
-    .container{max-width:960px;margin:0 auto}
-    body.focus-mode .container{max-width:1200px}
-    aside{background:#0f172a;color:#e2e8f0;padding:14px;position:sticky;top:0;height:100vh;overflow:auto;}
-    .brand{font-weight:700;font-size:18px;margin:6px 0 14px 0;}
-    .brand small{display:block;color:#94a3b8;font-weight:400}
-    .group{margin-top:14px}
-    .group-title{font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:#94a3b8;margin:10px 8px}
-    .item{display:block;padding:8px 10px;border-radius:8px;color:#e2e8f0;text-decoration:none;margin:4px 6px;cursor:pointer}
-    .item:hover{background:#1e293b}
-    .submenu{margin-left:10px;margin-top:6px;border-left:2px solid #233048;padding-left:6px;display:none}
-    .submenu .subitem{display:block;padding:6px 8px;border-radius:6px;color:#cbd5e1;margin:4px 0;cursor:pointer}
-    .submenu .subitem:hover{background:#233048}
-    .open + .submenu{display:block}
-    header{padding:16px 22px;border-bottom:1px solid #e2e8f0;background:var(--card);position:sticky;top:0;z-index:5}
-    header h1{margin:0;font-size:20px;color:#1a202c}
-    #menuBtn{display:none}
-    main{padding:20px}
-    .card{background:var(--card);border-radius:12px;box-shadow:0 6px 14px rgba(0,0,0,.06);padding:18px;margin-bottom:16px}
-    .question h3{margin-top:0;font-size:18px}
-    .options{display:grid;gap:8px}
-    .btn{padding:10px 12px;border:none;border-radius:10px;cursor:pointer;background:#edf2f7}
-    .btn:hover{filter:brightness(.98)}
-    .correct{background:#c6f6d5}
-    .wrong{background:#fed7d7}
-    .meta{font-size:13px;color:var(--muted)}
-    .footer-actions{display:flex;gap:10px;margin-top:10px}
-    .primary{background:var(--primary);color:#fff}
-    .accent{background:var(--accent);color:#fff}
-    .danger{background:var(--danger);color:#fff}
-    .hidden{display:none}
-    .stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px}
-    .pill{background:#edf2f7;padding:8px 10px;border-radius:999px;display:inline-block}
-    @media(max-width:900px){.layout{grid-template-columns:1fr}aside{position:relative;height:auto}}
-  </style>
-  <style>
-    /* desempenho */
-    .badge-red    { background:#fecaca; color:#7f1d1d; }
-    .badge-yellow { background:#fef08a; color:#713f12; }
-    .badge-blue   { background:#bfdbfe; color:#1e3a8a; }
-    .badge-green  { background:#bbf7d0; color:#065f46; }
-    .perf-msg     { margin-top:8px; font-size:14px; line-height:1.3; }
-  </style>
-  <style>
-    /* NÃO abreviar texto de perguntas/opções/explicação/texto-base */
-    .question h3, #explain, .reading, .meta { white-space: pre-wrap; }
-    .options .btn{ white-space: normal; text-align: left; overflow: visible; display:block; line-height:1.35; }
-  </style>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Simulados DEGASE - Plataforma</title>
+<style>
+:root{
+  --bg:#f4f6fb; --card:#ffffff; --primary:#2b6cb0; --accent:#38a169; --danger:#e53e3e; --muted:#718096;
+}
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial;background:var(--bg);color:#1a202c;}
+.layout{display:grid;grid-template-columns:280px 1fr;min-height:100vh;}
+body.focus-mode .layout{grid-template-columns:0 1fr}
+body.focus-mode aside{transform:translateX(-280px);opacity:0;pointer-events:none}
+.container{max-width:960px;margin:0 auto}
+aside{background:#0f172a;color:#e2e8f0;padding:14px;position:sticky;top:0;height:100vh;overflow:auto;}
+.brand{font-weight:700;font-size:18px;margin:6px 0 14px 0;}
+.brand small{display:block;color:#94a3b8;font-weight:400}
+.group{margin-top:14px}
+.group-title{font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:#94a3b8;margin:10px 8px}
+.item{display:block;padding:8px 10px;border-radius:8px;color:#e2e8f0;text-decoration:none;margin:4px 6px;cursor:pointer}
+.item:hover{background:#1e293b}
+.submenu{margin-left:10px;margin-top:6px;border-left:2px solid #233048;padding-left:6px;display:none}
+.submenu .subitem{display:block;padding:6px 8px;border-radius:6px;color:#cbd5e1;margin:4px 0;cursor:pointer}
+.submenu .subitem:hover{background:#233048}
+.open + .submenu{display:block}
+header{padding:16px 22px;border-bottom:1px solid #e2e8f0;background:var(--card);position:sticky;top:0;z-index:5}
+header h1{margin:0;font-size:20px;color:#1a202c}
+#menuBtn{display:none}
+main{padding:20px}
+.card{background:var(--card);border-radius:12px;box-shadow:0 6px 14px rgba(0,0,0,.06);padding:18px;margin-bottom:16px}
+.question h3{margin-top:0;font-size:18px;white-space:pre-wrap}
+.options{display:grid;gap:8px}
+.btn{padding:10px 12px;border:none;border-radius:10px;cursor:pointer;background:#edf2f7;white-space:normal;text-align:left;line-height:1.35}
+.btn:hover{filter:brightness(.98)}
+.correct{background:#c6f6d5}
+.wrong{background:#fed7d7}
+.meta{font-size:13px;color:var(--muted);white-space:pre-wrap}
+.footer-actions{display:flex;gap:10px;margin-top:10px}
+.primary{background:var(--primary);color:#fff}
+.accent{background:var(--accent);color:#fff}
+.danger{background:var(--danger);color:#fff}
+.hidden{display:none}
+.pill{background:#edf2f7;padding:8px 10px;border-radius:999px;display:inline-block}
+.reading{white-space:pre-wrap}
+.badge-red{background:#fecaca;color:#7f1d1d}.badge-yellow{background:#fef08a;color:#713f12}.badge-blue{background:#bfdbfe;color:#1e3a8a}.badge-green{background:#bbf7d0;color:#065f46}
+.perf-msg{margin-top:8px;font-size:14px;line-height:1.3}
+@media(max-width:900px){.layout{grid-template-columns:1fr}aside{position:relative;height:auto}}
+</style>
 </head>
 <body>
-  <div class="layout">
-    <aside>
-      <div class="brand">Simulados DEGASE
-        <small>Treino por matéria e assunto</small>
+<div class="layout">
+  <aside>
+    <div class="brand">Simulados DEGASE<small>Treino por matéria e assunto</small></div>
+
+    <div class="group">
+      <div class="group-title">Disciplinas</div>
+
+      <div class="item open" onclick="toggleMenu(this)">Português</div>
+      <div class="submenu">
+        <div class="subitem" onclick="loadQuiz('portugues','fonetica')">Fonética</div>
+        <div class="subitem" onclick="loadQuiz('portugues','encontros')">Encontros vocálicos e consonantais</div>
       </div>
 
-      <div class="group">
-        <div class="group-title">Disciplinas</div>
-
-        <div class="item open" onclick="toggleMenu(this)">Português</div>
-        <div class="submenu">
-          <div class="subitem" onclick="loadQuiz('portugues','fonetica')">Fonética</div>
-          <div class="subitem" onclick="loadQuiz('portugues','encontros_vocalicos')">Encontros vocálicos e consonantais</div>
-          <div class="subitem" onclick="loadSoon('S\u00edlaba e tonicidade')">Sílaba e tonicidade</div>
-          <div class="subitem" onclick="loadSoon('Divis\u00e3o sil\u00e1bica')">Divisão silábica</div>
-          <div class="subitem" onclick="loadSoon('Morfologia e classes de palavras')">Morfologia e classes de palavras</div>
-          <div class="subitem" onclick="loadSoon('Concord\u00e2ncia nominal e verbal')">Concordância nominal e verbal</div>
-          <div class="subitem" onclick="loadSoon('Acentua\u00e7\u00e3o gr\u00e1fica')">Acentuação gráfica</div>
-          <div class="subitem" onclick="loadSoon('Interpreta\u00e7\u00e3o de texto')">Interpretação de texto</div>
-          <div class="subitem" onclick="loadSoon('Ortografia e crase')">Ortografia e crase</div>
-        </div>
-
-        <div class="item" onclick="toggleMenu(this)">Raciocínio Lógico</div>
-        <div class="submenu">
-          <div class="subitem" onclick="loadSoon('Estruturas l\u00f3gicas')">Estruturas lógicas</div>
-          <div class="subitem" onclick="loadSoon('Princ\u00edpios de contagem e probabilidade')">Princípios de contagem e probabilidade</div>
-          <div class="subitem" onclick="loadSoon('Propor\u00e7\u00e3o, regra de tr\u00eas e porcentagem')">Proporção, regra de três e porcentagem</div>
-        </div>
-
-        <div class="item" onclick="toggleMenu(this)">Direitos</div>
-        <div class="submenu">
-          <div class="subitem" onclick="loadSoon('Direitos Humanos')">Direitos Humanos</div>
-          <div class="subitem" onclick="loadSoon('Direito Penal')">Direito Penal</div>
-          <div class="subitem" onclick="loadSoon('Direito Constitucional')">Direito Constitucional</div>
-          <div class="subitem" onclick="loadSoon('Direito Administrativo')">Direito Administrativo</div>
-          <div class="subitem" onclick="loadSoon('Direito Civil')">Direito Civil</div>
-          <div class="subitem" onclick="loadSoon('Leis Especiais')">Leis Especiais</div>
-        </div>
-
-        <div class="item" onclick="toggleMenu(this)">Conhecimentos Específicos</div>
-        <div class="submenu">
-          <div class="subitem" onclick="loadSoon('Espec\u00edficos do cargo')">Específicos do cargo</div>
-        </div>
-
-        <!-- NOVO GRUPO: Provas anteriores -->
-        <div class="item" onclick="toggleMenu(this)">Provas anteriores DEGASE</div>
-        <div class="submenu">
-          <div class="subitem" onclick="loadQuiz('provas','a2012')">2012</div>
-        </div>
+      <div class="item" onclick="toggleMenu(this)">Raciocínio Lógico</div>
+      <div class="submenu">
+        <div class="subitem" onclick="loadSoon('Estruturas lógicas')">Estruturas lógicas</div>
       </div>
-    </aside>
 
-    <div>
-      <header>
-        <div style="display:flex; gap:8px; align-items:center; justify-content:space-between">
-          <h1 id="title">Escolha uma disciplina à esquerda</h1>
-          <div>
-            <button id="menuBtn" class="btn" onclick="exitFocus()">Mostrar menu</button>
-            <button class="btn" onclick="forceRefresh()">Atualizar</button>
-          </div>
-        </div>
-      </header>
+      <div class="item" onclick="toggleMenu(this)">Direitos</div>
+      <div class="submenu">
+        <div class="subitem" onclick="loadSoon('Direitos Humanos')">Direitos Humanos</div>
+      </div>
 
-      <main>
-        <div class="card" id="intro">
-          <p>Selecione uma matéria no menu lateral e, em seguida, o assunto para iniciar o quiz. Ao marcar uma alternativa, você recebe o feedback na hora. No final, veja seu desempenho e sugestões do que melhorar.</p>
-          <div class="pill">Configuração: 20 questões por assunto</div>
-        </div>
+      <div class="item" onclick="toggleMenu(this)">Conhecimentos Específicos</div>
+      <div class="submenu">
+        <div class="subitem" onclick="loadSoon('Específicos do cargo')">Específicos do cargo</div>
+      </div>
 
-        <div id="quizArea" class="hidden">
-          <div class="card question" id="questionCard">
-            <div class="meta" id="progress"></div>
-            <h3 id="questionText"></h3>
+      <div class="item" onclick="toggleMenu(this)">Provas anteriores DEGASE</div>
+      <div class="submenu">
+        <div class="subitem" onclick="loadQuiz('provas','a2012')">2012</div>
+      </div>
 
-            <!-- TEXTO-BASE (só aparece nas Q1–Q10 da prova 2012) -->
-            <details id="textoBase" class="card hidden" style="margin:10px 0; background:#f8fafc;">
-              <summary style="cursor:pointer; font-weight:600">📖 Mostrar/ocultar texto-base</summary>
-              <div class="reading" id="textoBaseBody" style="margin-top:8px;"></div>
-            </details>
-
-            <div class="options" id="options"></div>
-
-            <!-- EXPLICAÇÃO ao errar -->
-            <div id="explain" class="meta" style="margin-top:8px"></div>
-
-            <div class="footer-actions">
-              <button class="btn" id="skipBtn" onclick="skip()">Pular</button>
-              <button class="btn danger hidden" id="nextBtn" onclick="next()">Próxima</button>
-            </div>
-          </div>
-
-          <div class="card hidden" id="finalCard">
-            <h2>Resultado final</h2>
-            <div class="stats" id="stats"></div>
-            <div id="advice" style="margin-top:10px"></div>
-            <div class="footer-actions">
-              <button class="btn primary" onclick="restart()">Reiniciar assunto</button>
-            </div>
-          </div>
-        </div>
-
-        <div class="card hidden" id="soon">
-          <h3>Em breve</h3>
-          <p id="soonText">Conteúdo em preparação.</p>
-        </div>
-      </main>
+      <div class="item" onclick="loadSoon('Em breve')">Em breve</div>
     </div>
+  </aside>
+
+  <div>
+    <header>
+      <div style="display:flex;gap:8px;align-items:center;justify-content:space-between">
+        <h1 id="title">Escolha uma disciplina à esquerda</h1>
+        <div>
+          <button id="menuBtn" class="btn" onclick="exitFocus()">Mostrar menu</button>
+          <button class="btn" onclick="forceRefresh()">Atualizar</button>
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <div class="card" id="intro">
+        <p>Selecione um assunto para iniciar. Ao marcar uma alternativa você recebe feedback na hora. No final, veja seu desempenho.</p>
+        <div class="pill">20 questões por assunto</div>
+      </div>
+
+      <div id="quizArea" class="hidden">
+        <div class="card question" id="questionCard">
+          <div class="meta" id="progress"></div>
+          <h3 id="questionText"></h3>
+
+          <details id="textoBase" class="card hidden" style="margin:10px 0;background:#f8fafc;">
+            <summary style="cursor:pointer;font-weight:600">📖 Mostrar/ocultar texto-base</summary>
+            <div class="reading" id="textoBaseBody" style="margin-top:8px;"></div>
+          </details>
+
+          <div class="options" id="options"></div>
+          <div id="explain" class="meta" style="margin-top:8px"></div>
+
+          <div class="footer-actions">
+            <button class="btn" id="skipBtn" onclick="skip()">Pular</button>
+            <button class="btn danger hidden" id="nextBtn" onclick="nextQ()">Próxima</button>
+          </div>
+        </div>
+
+        <div class="card hidden" id="finalCard">
+          <h2>Resultado final</h2>
+          <div id="stats" class="meta"></div>
+          <div id="advice" class="meta" style="margin-top:8px"></div>
+          <div class="footer-actions">
+            <button class="btn primary" onclick="restart()">Reiniciar assunto</button>
+          </div>
+        </div>
+      </div>
+
+      <div class="card hidden" id="soon">
+        <h3>Em breve</h3>
+        <p id="soonText">Conteúdo em preparação.</p>
+      </div>
+    </main>
   </div>
+</div>
 
-  <script>
-    function toggleMenu(el){ el.classList.toggle('open'); }
-    function loadSoon(name){
-      document.getElementById('title').innerText = name;
-      document.getElementById('intro').classList.add('hidden');
-      document.getElementById('quizArea').classList.add('hidden');
-      const soon = document.getElementById('soon');
-      document.getElementById('soonText').innerText = `O assunto "${name}" será adicionado aqui.`;
-      soon.classList.remove('hidden');
+<script>
+/* ===== util ===== */
+window.onerror = function(msg, src, line, col, err){
+  alert("Erro de script: " + msg + "\\nLinha: " + line);
+};
+function toggleMenu(el){ el.classList.toggle('open'); }
+function enterFocus(){ document.body.classList.add('focus-mode'); }
+function exitFocus(){ document.body.classList.remove('focus-mode'); }
+function forceRefresh(){
+  const u = new URL(location.href);
+  u.searchParams.set('v', Date.now().toString());
+  location.replace(u.toString());
+}
+function loadSoon(name){
+  document.getElementById('title').innerText = name;
+  document.getElementById('intro').classList.add('hidden');
+  document.getElementById('quizArea').classList.add('hidden');
+  const soon = document.getElementById('soon');
+  document.getElementById('soonText').innerText = `O assunto "${name}" será adicionado aqui.`;
+  soon.classList.remove('hidden');
+}
+
+/* ===== banco ===== */
+const bank = {
+  portugues:{
+    fonetica:{
+      title:'Português · Fonética',
+      questions:[
+        {q:'Na palavra “casa”, temos:',options:['3 fonemas','4 fonemas','5 fonemas','3 letras','6 fonemas'],answer:1,explain:'“Casa” tem 4 letras e 4 fonemas.'},
+        {q:'O encontro vocálico em “herói” classifica-se como:',options:['ditongo crescente oral','ditongo decrescente oral','hiato','ditongo nasal','tritongo'],answer:1,explain:'Ditongo decrescente.'}
+      ]
+    },
+    encontros:{
+      title:'Português · Encontros vocálicos e consonantais',
+      questions:[
+        {q:'O encontro vocálico em “pai” classifica-se como:',options:['hiato','ditongo crescente','ditongo decrescente','tritongo','dígrafo'],answer:2,explain:'“ai” é ditongo decrescente.'},
+        {q:'Em “saúde”, o encontro “aú” é:',options:['hiato','ditongo','tritongo','dígrafo','nenhuma'],answer:0,explain:'Vogais em sílabas diferentes.'}
+      ]
     }
-
-    function forceRefresh(){
-      const url = new URL(window.location.href);
-      url.searchParams.set('v', Date.now().toString());
-      window.location.replace(url.toString());
+  },
+  provas:{
+    a2012:{
+      title:'Provas anteriores · 2012',
+      questions:[] // preenchido abaixo
     }
-    document.addEventListener('visibilitychange', ()=>{
-      if(!document.hidden){
-        const url = new URL(window.location.href);
-        url.searchParams.set('v', Date.now().toString());
-        window.location.replace(url.toString());
-      }
-    });
+  }
+};
 
-    const bank = {
-      portugues: {
-        fonetica: {
-          title: 'Português · Fonética',
-          questions: [
-            {"q":"Na palavra “casa”, temos:","options":["3 fonemas","4 fonemas","5 fonemas","3 letras","6 fonemas"],"answer":1,"explain":"“Casa” tem 4 letras e 4 fonemas."},
-            {"q":"O encontro vocálico em “herói” classifica-se como:","options":["ditongo crescente oral","ditongo decrescente oral","hiato","ditongo nasal","tritongo"],"answer":1,"explain":"Em “herói” temos ditongo decrescente."}
-            /* ... (mantenha aqui as outras 38 que você já tinha; cortei só para caber na mensagem) */
-          ]
-        },
-        encontros_vocalicos: {
-          title: 'Português · Encontros vocálicos e consonantais',
-          questions: [
-            {"q":"O encontro vocálico em “pai” classifica-se como:","options":["hiato","ditongo crescente","ditongo decrescente","tritongo","dígrafo"],"answer":2,"explain":"“ai” em “pai” é ditongo decrescente."}
-            /* ... as demais 39 que você já colou antes ... */
-          ]
-        }
-      },
-      provas: {
-        a2012: {
-          title: 'Provas anteriores DEGASE · 2012',
-          questions: [] // preenchido abaixo
-        }
-      }
-    };
-
-    // ===== Texto-base 2012 (INTEGRAL, sem abreviar) =====
-    const TEXTO_2012 = `LÍNGUA PORTUGUESA
+/* ===== texto-base 2012 (integral) ===== */
+const TEXTO_2012 = `LÍNGUA PORTUGUESA
 
 Texto: A nova riqueza dos pobres
 
@@ -252,477 +214,350 @@ Ao redor deles pipocam dificuldades, mas eles, confiantes, jogam com o destino c
 
 (Ivan Ângelo, Veja SP, 14/12/2011)`;
 
-    // ===== Gabarito 2012 (40 questões) — EXATAMENTE como você enviou =====
-    bank.provas.a2012.questions = [
-      {
-        q: `01. De acordo com a leitura do texto, pode-se dizer que o título “A nova riqueza dos pobres” é irônico porque:
+/* ===== prova 2012 – 40 questões (igual você mandou) ===== */
+bank.provas.a2012.questions = [
+  { q:`01. De acordo com a leitura do texto, pode-se dizer que o título “A nova riqueza dos pobres” é irônico porque:
 A) A riqueza corresponde, na verdade, a uma capacidade de endividamento
 B) A pobreza constitui, na sociedade atual, uma condição insuportável
 C) Os consumidores podem, ao longo do tempo, acumular dinheiro
 D) Os trabalhadores vivem, em nossos dias, uma euforia de consumo
-E) A globalização trouxe, para todas as classes, um certo empoderamento`,
-        options: ["A","B","C","D","E"],
-        answer: 0,
-        explain: "O título é irônico porque a “riqueza” dos pobres está ligada ao consumo feito a prazo, ou seja, ao endividamento."
-      },
-      {
-        q: `02. O texto é uma crônica, que comenta um aspecto da vida cotidiana a partir da visão do autor. O fragmento que melhor demonstra a presença de uma opinião do autor é:
+E) A globalização trouxe, para todas as classes, um certo empoderamento`, options:["A","B","C","D","E"], answer:0, explain:"O título é irônico porque a “riqueza” dos pobres está ligada ao consumo feito a prazo, ou seja, ao endividamento." },
+  { q:`02. O texto é uma crônica, que comenta um aspecto da vida cotidiana a partir da visão do autor. O fragmento que melhor demonstra a presença de uma opinião do autor é:
 A) “Dezembro é o mês das compras, como maio é o das noivas...”
 B) “Recebem o 13º salário ou parte dele — e compram.”
 C) “A queda da inflação deixou sobrar no bolso deles a parte do salário que se queimava na fogueira do aumento de preços.”
 D) “Em vez de guardarem o dinheiro por seis meses e comprarem à vista com desconto, preferem parcelar em doze meses e pagar o dobro...”
-E) “As indústrias investem em processos de produção que rendem mais e custam menos.”`,
-        options: ["A","B","C","D","E"],
-        answer: 3,
-        explain: "Esse trecho expressa claramente a crítica do autor ao comportamento consumista da população, revelando sua opinião."
-      },
-      {
-        q: `03. A pequena narrativa do caso da senhora que faz limpeza na casa da amiga do cronista cumpre, no texto, a seguinte função:
+E) “As indústrias investem em processos de produção que rendem mais e custam menos.”`, options:["A","B","C","D","E"], answer:3, explain:"Trecho crítico/opinativo do autor." },
+  { q:`03. A pequena narrativa do caso da senhora que faz limpeza na casa da amiga do cronista cumpre, no texto, a seguinte função:
 A) Contestar dados estatísticos posteriormente citados
 B) Exemplificar atitude posteriormente descrita
 C) Detalhar casos anteriormente narrados
 D) Contradizer ideia anteriormente exposta
-E) Reforçar discurso constantemente relatado`,
-        options: ["A","B","C","D","E"],
-        answer: 1,
-        explain: "O caso da geladeira serve como exemplo concreto do comportamento de consumo narrado no início do texto."
-      },
-      {
-        q: `04. “— Se nós não tivesse comprado a geladeira...”
+E) Reforçar discurso constantemente relatado`, options:["A","B","C","D","E"], answer:1, explain:"Exemplo concreto do comportamento narrado." },
+  { q:`04. “— Se nós não tivesse comprado a geladeira...”
 A alteração para atender à norma culta deve ser:
 A) Nós, se não tivesse comprado a geladeira
 B) Se nós não tivéssemos comprado a geladeira
 C) Se a geladeira não tivesse sido comprado por nós
 D) Se nós não tiver comprado a geladeira
-E) A geladeira, se nós não a tivesse comprado`,
-        options: ["A","B","C","D","E"],
-        answer: 1,
-        explain: "O erro está na concordância verbal. O correto é “Se nós não tivéssemos comprado a geladeira”."
-      },
-      {
-        q: `05. “Resulta o que se poderia chamar de globalização do olho da cara...”
+E) A geladeira, se nós não a tivesse comprado`, options:["A","B","C","D","E"], answer:1, explain:"Concordância: “tivéssemos”." },
+  { q:`05. “Resulta o que se poderia chamar de globalização do olho da cara...”
 A expressão em destaque no texto refere-se a:
 A) Questões relativas ao aumento de preços durante a inflação
 B) Manutenção do preço dos produtos em tempo de estabilidade
 C) Especulação e aumento de preços durante prestações a curto e longo prazo
 D) Crescimento da economia e aumento do poder aquisitivo da população
-E) Diferença entre os bens de consumo de ricos e pobres`,
-        options: ["A","B","C","D","E"],
-        answer: 0,
-        explain: "O autor critica o aumento abusivo dos preços e os impactos negativos da inflação sobre os consumidores."
-      },
-      {
-        q: `06. “A verdade é que já há algum tempo vêm se sentindo menos pobres, vêm comprando.”
+E) Diferença entre os bens de consumo de ricos e pobres`, options:["A","B","C","D","E"], answer:0, explain:"Crítica ao encarecimento." },
+  { q:`06. “A verdade é que já há algum tempo vêm se sentindo menos pobres, vêm comprando.”
 A inserção de um conectivo que preserve o sentido original é:
 A) embora venham comprando
 B) para virem comprando
 C) porque vêm comprando
 D) contudo vêm comprando
-E) apesar de virem comprando`,
-        options: ["A","B","C","D","E"],
-        answer: 2,
-        explain: "O conectivo “porque” mantém a mesma relação de causa entre “sentir-se menos pobres” e “comprar”."
-      },
-      {
-        q: `07. “Ao redor deles pipocam dificuldades, mas eles, confiantes, jogam com o destino...”
+E) apesar de virem comprando`, options:["A","B","C","D","E"], answer:2, explain:"Relação de causa: porque." },
+  { q:`07. “Ao redor deles pipocam dificuldades, mas eles, confiantes, jogam com o destino...”
 A substituição adequada para “pipocam” é:
 A) surgem — será premiada
 B) reduzem-se — será descoberta
 C) aprofundam-se — será repartida
 D) escondem-se — será sorteada
-E) multiplicam-se — será esperada`,
-        options: ["A","B","C","D","E"],
-        answer: 0,
-        explain: "O verbo “pipocar” significa surgir de repente, aparecer em quantidade."
-      },
-      {
-        q: `08. O plural dos nomes terminados em ão pode se fazer de maneiras diferentes. Das palavras abaixo, retiradas do texto, a única que não possui, no plural, a mesma terminação que “prestações” é:
+E) multiplicam-se — será esperada`, options:["A","B","C","D","E"], answer:0, explain:"Pipocar = surgir." },
+  { q:`08. O plural dos nomes terminados em ão pode se fazer de maneiras diferentes. Das palavras abaixo, retiradas do texto, a única que não possui, no plural, a mesma terminação que “prestações” é:
 A) televisão
 B) mão
 C) produção
 D) organização
-E) conclusão`,
-        options: ["A","B","C","D","E"],
-        answer: 1,
-        explain: "“Prestações” segue a regra regular (-ão → -ões). Já “mão” tem plural irregular: “mãos”."
-      },
-      {
-        q: `09. O exemplo do texto que apresenta um verbo que se encontra no singular por ser considerado impessoal é:
+E) conclusão`, options:["A","B","C","D","E"], answer:1, explain:"“mão” → “mãos” (irregular)." },
+  { q:`09. O exemplo do texto que apresenta um verbo que se encontra no singular por ser considerado impessoal é:
 A) “a velha não tem tela plana”
 B) “ele estava desempregado outra vez”
 C) “está em casa há quatro meses”
 D) “Essa atitude atestam momentos”
-E) “o cronista investe seu otimismo”`,
-        options: ["A","B","C","D","E"],
-        answer: 2,
-        explain: "Verbos que exprimem tempo ou fenômenos da natureza são impessoais e ficam sempre no singular."
-      },
-      {
-        q: `10. A palavra “incerteza” apresenta um prefixo. Esse prefixo também está presente em:
+E) “o cronista investe seu otimismo”`, options:["A","B","C","D","E"], answer:2, explain:"Verbo impessoal de tempo: “há”. (Prova usou “está ... há quatro meses” → impessoal no tempo.)" },
+  { q:`10. A palavra “incerteza” apresenta um prefixo. Esse prefixo também está presente em:
 A) anteparo
 B) impossível
 C) transformação
 D) relembrar
-E) pós-moderno`,
-        options: ["A","B","C","D","E"],
-        answer: 1,
-        explain: "O prefixo “in-” indica negação: in-certeza; im-possível (alofone antes de p/b)."
-      },
-
-      // 11 a 40 — exatas/admin/ECA — exatamente como você mandou:
-      { q:`11. Na sequência 0, 1, 2, 4, 7, 12, x, o valor de x é:
+E) pós-moderno`, options:["A","B","C","D","E"], answer:1, explain:"in-/im- de negação." },
+  { q:`11. Na sequência 0, 1, 2, 4, 7, 12, x, o valor de x é:
 A) 19
 B) 20
 C) 21
 D) 22
-E) 23`, options:["A","B","C","D","E"], answer:2, explain:"Padrão cumulativo: 0,1,2,4,7,12,21." },
-
-      { q:`12. Dois conjuntos B e C são subconjuntos de um conjunto A, porém A também é subconjunto de B e contém os elementos de C.
+E) 23`, options:["A","B","C","D","E"], answer:2, explain:"0,1,2,4,7,12,21." },
+  { q:`12. Dois conjuntos B e C são subconjuntos de um conjunto A, porém A também é subconjunto de B e contém os elementos de C.
 A) A = B e C ⊂ B
 B) A ⊃ B e C ⊂ B
 C) A ⊂ B e C ⊂ B
 D) A ⊃ B e C ⊃ B
 E) A = B e B = C`, options:["A","B","C","D","E"], answer:2, explain:"A ⊂ B e C ⊂ B." },
-
-      { q:`13. Observe o triângulo retângulo (catetos 5 e 12; hipotenusa x).
+  { q:`13. Observe o triângulo retângulo (catetos 5 e 12; hipotenusa x).
 A) 12
 B) 13
 C) 19
 D) 20
-E) 22`, options:["A","B","C","D","E"], answer:1, explain:"Pitágoras 5-12-13." },
-
-      { q:`14. Na progressão aritmética 3, 6, 9, 12, 15, ..., o próximo elemento vale:
+E) 22`, options:["A","B","C","D","E"], answer:1, explain:"5-12-13." },
+  { q:`14. Na progressão aritmética 3, 6, 9, 12, 15, ..., o próximo elemento vale:
 A) 9
 B) 12
 C) 15
 D) 18
-E) 27`, options:["A","B","C","D","E"], answer:3, explain:"Razão 3 → próximo 18." },
-
-      { q:`15. Uma pessoa levou 1 hora, 40 minutos e 20 segundos para realizar determinada tarefa. O tempo em segundos vale:
+E) 27`, options:["A","B","C","D","E"], answer:3, explain:"Razão 3." },
+  { q:`15. Uma pessoa levou 1 hora, 40 minutos e 20 segundos para realizar determinada tarefa. O tempo em segundos vale:
 A) 120
 B) 1420
 C) 3660
 D) 4120
 E) 6020`, options:["A","B","C","D","E"], answer:4, explain:"3600+2400+20=6020." },
-
-      { q:`16. Segundo o Estatuto da Criança e do Adolescente... (família substituta)
-A) ...
-B) ...
-C) ...
-D) ...
-E) A guarda pode ser deferida mesmo em face de quem não apresentar idoneidade moral`,
-        options:["A","B","C","D","E"], answer:4,
-        explain:"Conforme seu enunciado/gabarito enviado." },
-
-      { q:`17. No concernente à guarda, consoante as regras do ECA:
-A) ...
-B) ...
+  { q:`16. Segundo o Estatuto da Criança e do Adolescente, em relação à colocação em família substituta, é correto afirmar que:
+A) A transferência da criança a terceiros é permitida sem autorização judicial
+B) Criança pode assumir guarda sem termo de responsabilidade
+C) Guarda pode ser transferida sem Ministério Público
+D) Transferência para estrangeiros é automática
+E) A guarda pode ser deferida mesmo em face de quem não apresentar idoneidade moral`, options:["A","B","C","D","E"], answer:4, explain:"Conforme gabarito enviado." },
+  { q:`17. No concernente à guarda, consoante as regras do Estatuto da Criança e do Adolescente, é correto afirmar que:
+A) Não será deferida no curso do processo de adoção
+B) Não gera efeitos de dependência previdenciária
 C) Não pode ser realizada sob a forma de acolhimento
-D) ...
-E) ...`,
-        options:["A","B","C","D","E"], answer:2,
-        explain:"Conforme seu gabarito." },
-
-      { q:`18. O sistema de tutela adotado pelo ECA tem como idade máxima:
+D) Não pode ser oposta aos pais
+E) Pode ser deferida para dar direito de representação`, options:["A","B","C","D","E"], answer:2, explain:"Conforme gabarito enviado." },
+  { q:`18. O sistema de tutela adotado pelo Estatuto da Criança e do Adolescente tem como idade máxima:
 A) 16 anos incompletos
 B) 17 anos incompletos
 C) 18 anos incompletos
 D) 19 anos incompletos
-E) 20 anos incompletos`, options:["A","B","C","D","E"], answer:2, explain:"Até 18 anos incompletos." },
-
-      { q:`19. Em termos de adoção... idade máxima permitida é:
-A) 18 anos...
-B) 16...
-C) 12 anos quando do pedido...
-D) 21...
-E) 15...`, options:["A","B","C","D","E"], answer:2, explain:"12 anos no momento do pedido." },
-
-      { q:`20. Relação de idade entre adotante e adotado (ECA):
-A) 16 anos a mais
-B) 15 anos a mais
-C) 20 anos a mais
-D) 25 anos a mais
-E) 30 anos a mais`, options:["A","B","C","D","E"], answer:0, explain:"Diferença mínima de 16 anos." },
-
-      { q:`21. Segundo a Declaração Universal dos Direitos das Crianças, NÃO é direito:
-A) nome
-B) reconhecimento de paternidade
-C) criação pelos pais
-D) nacionalidade
-E) naturalização`, options:["A","B","C","D","E"], answer:4, explain:"Naturalização não é direito automático." },
-
-      { q:`22. Liberdade de expressão da criança pode ser excepcionada:
-A) ...
-B) ...
-C) ...
-D) ...
+E) 20 anos incompletos`, options:["A","B","C","D","E"], answer:2, explain:"Até 18 incompletos." },
+  { q:`19. Em termos de adoção, salvo se a criança estiver sob a guarda ou tutela do adotante, a idade máxima permitida é:
+A) 18 anos na formulação do pedido
+B) 16 anos no deferimento
+C) 12 anos quando do pedido formulado
+D) 21 anos na sentença judicial
+E) 15 anos na sentença judicial`, options:["A","B","C","D","E"], answer:2, explain:"12 anos no pedido." },
+  { q:`20. Na relação de idade entre adotante e adotado, o ECA estabelece:
+A) Adotante deve ter 16 anos a mais
+B) Adotante deve ter 15 anos a mais
+C) Adotante deve ter 20 anos a mais
+D) Adotante deve ter 25 anos a mais
+E) Adotante deve ter 30 anos a mais`, options:["A","B","C","D","E"], answer:0, explain:"Diferença mínima 16." },
+  { q:`21. Segundo a Declaração Universal dos Direitos das Crianças, não é atribuível à criança o direito:
+A) ao nome
+B) ao reconhecimento de paternidade
+C) à criação pelos pais
+D) à nacionalidade
+E) à naturalização`, options:["A","B","C","D","E"], answer:4, explain:"Naturalização depende do Estado." },
+  { q:`22. O direito à liberdade de expressão da criança pode ser excepcionado:
+A) quanto à expansão de informações
+B) pelos limites de fronteira
+C) na forma impressa
+D) pela expressão artística
 E) em respeito à reputação de outrem`, options:["A","B","C","D","E"], answer:4, explain:"Limite: direitos de terceiros." },
-
-      { q:`23. Servidor público — a Constituição assegura:
+  { q:`23. Em relação aos subsídios ou vencimentos do servidor público, a Constituição assegura:
 A) inamovibilidade
 B) irredutibilidade
 C) majoração
 D) proporção
-E) voluntariedade`, options:["A","B","C","D","E"], answer:1, explain:"Irredutibilidade de vencimentos." },
-
-      { q:`24. ECA — representação do MP ao Judiciário para MSE:
-A) ...
-B) ...
+E) voluntariedade`, options:["A","B","C","D","E"], answer:1, explain:"Irredutibilidade." },
+  { q:`24. Nos termos do Estatuto da Criança e do Adolescente, quando o MP representa ao Judiciário para medida socioeducativa:
+A) Só pode ser oferecida à autoridade policial
+B) Independe de prova de materialidade
 C) Pode ser oferecida oralmente, reduzida a termo e distribuída à autoridade judiciária
-D) ...
-E) ...`, options:["A","B","C","D","E"], answer:2, explain:"Conforme gabarito." },
-
-      { q:`25. Medidas socioeducativas:
-A) ...
-B) Internação sem prazo determinado, revista a cada 6 meses
-C) ...
-D) ...
-E) ...`, options:["A","B","C","D","E"], answer:1, explain:"Reavaliação semestral." },
-
-      { q:`26. Numeração de artigos oficiais:
-A) ...
-B) ...
-C) ...
-D) ...
-E) 1º ordinal; 2 ao 20 cardinais`, options:["A","B","C","D","E"], answer:4, explain:"Regra oficial." },
-
-      { q:`27. CEP 79.501-250 — forma correta:
+D) Permanência em Delegacia é de até 10 dias
+E) Sem estabelecimento adequado, a internação não subsiste`, options:["A","B","C","D","E"], answer:2, explain:"Pode ser oral, reduzida a termo, distribuída ao juiz." },
+  { q:`25. Sobre aplicação de medidas socioeducativas:
+A) Liberdade assistida por prazo indeterminado
+B) Internação pode ser aplicada sem prazo determinado, mas revista a cada 6 meses
+C) Internação será aplicada pelo prazo mínimo de 1 ano
+D) Advertência só para maiores de 18 anos
+E) Prestação de serviços por prazo indeterminado`, options:["A","B","C","D","E"], answer:1, explain:"Reavaliação semestral." },
+  { q:`26. Numeração de artigos oficiais:
+A) 1 ao 10 cardinais; 11 em diante ordinais
+B) 1º ao 9º ordinais; 10 em diante cardinais
+C) 1º ordinal, 2 em diante cardinais
+D) 1 ao 9 cardinais; 10 em diante ordinais
+E) 1º ordinal; 2 ao 20 cardinais`, options:["A","B","C","D","E"], answer:4, explain:"Art. 1º; do 2 em diante, cardinais." },
+  { q:`27. Forma correta de digitar o CEP 79.501-250:
 A) 79.501.250
 B) 79 501 250
 C) 79501-250
 D) 79501250
-E) 79.501-250`, options:["A","B","C","D","E"], answer:2, explain:"XXXXX-XXX sem pontos." },
-
-      { q:`28. Siglas PA, PR, RO e AM:
+E) 79.501-250`, options:["A","B","C","D","E"], answer:2, explain:"XXXXX-XXX, sem pontos." },
+  { q:`28. Siglas PA, PR, RO e AM correspondem a:
 A) Pará, Paraná, Rondônia e Amazonas
 B) Paraná, Paraíba, Roraima e Amapá
 C) Pará, Paraíba, Rondônia e Amapá
 D) Paraná, Pará, Roraima e Amazonas
-E) Pará, Paraná, Roraima e Amapá`, options:["A","B","C","D","E"], answer:0, explain:"PA/PR/RO/AM." },
+E) Pará, Paraná, Roraima e Amapá`, options:["A","B","C","D","E"], answer:0, explain:"PA, PR, RO, AM." },
+  { q:`29. Classificação de documentos:
+1 – Correntes
+2 – Intermediários
+3 – Permanentes
 
-      { q:`29. Classificação de documentos: (3) Permanentes; (2) Intermediários; (1) Correntes
 (   ) Devem ser preservados indefinidamente.
 (   ) Não têm movimentação frequente, mas ainda são usados.
 (   ) Estão em uso corrente.
+
 A) 1 – 2 – 3
 B) 3 – 2 – 1
 C) 1 – 3 – 2
 D) 2 – 3 – 1
-E) 3 – 1 – 2`, options:["A","B","C","D","E"], answer:1, explain:"B = 3–2–1." },
-
-      { q:`30. Ordem alfabética correta das cidades:
+E) 3 – 1 – 2`, options:["A","B","C","D","E"], answer:1, explain:"3–2–1." },
+  { q:`30. Ordem alfabética correta das cidades:
 A) Campestre da Serra, Campina das Missões, Campinas do Sul, Campo Bom, Campos Borges, Campo Novo
 B) Itaboraí, Itaguaí, Itaípa, Itaperuna, Itacoara, Itatiaia
 C) Água Santa, Águado, Ajuricaba, Alecrim, Alegrete, Alegria
 D) Bom Jardim de Minas, Bom Jesus da Penha, Bom Jesus do Galho, Bom Jesus do Amparo, Bom Repouso, Bom Sucesso
-E) Carmo da Cachoeira, Carmo da Mata, Carmo do Cajuru, Carmo do Paranaíba, Carmo do Rio Claro, Carmo de Minas`, options:["A","B","C","D","E"], answer:4, explain:"A única totalmente em ordem." },
-
-      { q:`31. NBR 9578/1986 — “acervo” é:
-A) ato de destruir doc.
-B) conjunto de documentos produzidos/recebidos por entidade
-C) local de valor permanente
-D) eliminação de docs sem valor
-E) ordenação de docs correntes`, options:["A","B","C","D","E"], answer:1, explain:"Definição de acervo." },
-
-      { q:`32. IN nº 4/1992 — artigo com apenas um parágrafo:
+E) Carmo da Cachoeira, Carmo da Mata, Carmo do Cajuru, Carmo do Paranaíba, Carmo do Rio Claro, Carmo de Minas`, options:["A","B","C","D","E"], answer:4, explain:"Única 100% em ordem." },
+  { q:`31. De acordo com a NBR 9578/1986, que trata da terminologia relativa a arquivos em geral, “acervo” é:
+A) O ato de destruir um documento considerado sem valor
+B) O conjunto de documentos produzidos e recebidos por uma entidade no exercício de suas atividades
+C) O local onde se guardam os documentos de valor permanente
+D) A eliminação de documentos sem valor administrativo, fiscal ou legal
+E) A ordenação dos documentos correntes de um arquivo`, options:["A","B","C","D","E"], answer:1, explain:"Definição de acervo." },
+  { q:`32. A Instrução Normativa nº 4, de 6/3/1992, trata de regras a serem observadas na elaboração de comunicações oficiais. Segundo essas regras, quando um artigo de uma lei contiver apenas um parágrafo, deve-se grafar da seguinte maneira:
 A) § 1º
 B) Parágrafo primeiro
 C) § único
 D) Parágrafo único
-E) § primeiro`, options:["A","B","C","D","E"], answer:3, explain:"Forma correta: Parágrafo único." },
-
-      { q:`33. “Com a palavra, o cineasta Paulo Thiago declarou aberta a reunião...”
-Trata-se de:
-A) ata
-B) atestado
-C) circular
-D) convênio
-E) convenção`, options:["A","B","C","D","E"], answer:0, explain:"Registro de reunião = ata." },
-
-      { q:`34. Ato admin. com características I, II, III (Manual RJ):
+E) § primeiro`, options:["A","B","C","D","E"], answer:3, explain:"“Parágrafo único”." },
+  { q:`33. Analise, abaixo, um trecho de determinado documento oficial: “Com a palavra, o cineasta Paulo Thiago declarou aberta a reunião...”
+As características desse documento permitem afirmar que se trata de:
+A) uma ata
+B) um atestado
+C) uma circular
+D) um convênio
+E) uma convenção`, options:["A","B","C","D","E"], answer:0, explain:"Ata." },
+  { q:`34. Considere as características apresentadas abaixo, relativas a determinado ato administrativo.
+I – Destina-se a prover situações gerais e individuais.
+II – É de competência exclusiva dos chefes do Executivo.
+III – Pode ser classificado como regulamentar, quando visa a explicar a lei e a facilitar a sua execução, ou como individual ou coletivo, quando se relaciona a situações funcionais.
+Segundo o Manual de Redação Oficial do Poder Executivo do Estado do Rio de Janeiro, essas características permitem identificar o ato administrativo denominado:
 A) Decreto
 B) Despacho
 C) Portaria
 D) Resolução
-E) Parecer`, options:["A","B","C","D","E"], answer:0, explain:"Decreto do chefe do Executivo." },
-
-      { q:`35. “Apostila” (Medeiros, 2006):
-A) Retificar erro material a favor de uma pessoa
-B) Acrescenta informações...
-C) Concede vantagem...
-D) Comunicação oficial em repartições...
-E) Orientar órgãos superiores...`, options:["A","B","C","D","E"], answer:0, explain:"Retificação/correção." },
-
-      { q:`36. Começo/primeira parte de um artigo (conteúdo):
+E) Parecer`, options:["A","B","C","D","E"], answer:0, explain:"Decreto." },
+  { q:`35. De acordo com Medeiros, 2006, a alternativa que representa a característica de um ato administrativo denominado “apostila” é:
+A) Ocorre para retificar erro material existente, do qual tem conhecimento, a favor de uma pessoa.
+B) Acrescenta informações a um documento público ou administrativo anterior, a fim de esclarecê-lo, interpretá-lo ou completá-lo.
+C) Tem por objetivo conceder vantagem ou benefício ao servidor público, em razão de estar no exercício de função gratificada.
+D) É uma comunicação oficial que ocorre quando se encontra em repartições públicas, podendo ser em ato interno ou externo.
+E) Visa a orientar órgãos superiores e a execução, a fim de facilitar a tramitação de situações administrativas, cujo encaminhamento e resolução sob responsabilidade desses órgãos.`, options:["A","B","C","D","E"], answer:0, explain:"Apostila = correção/retificação." },
+  { q:`36. Durante a redação de uma lei, quando o redator precisa se referir ao começo ou à primeira parte de um artigo, isto é, ao conteúdo desse artigo, deve usar a expressão:
 A) alínea
 B) inciso
 C) artigo
-D) §
+D) § (parágrafo)
 E) caput`, options:["A","B","C","D","E"], answer:4, explain:"Caput." },
-
-      { q:`37. Pesquisa: pares de sapatos — distribuição:
-A) Unimodal, moda 4
-B) Bimodal, modas 3 e 5
-C) Multimodal, modas 7,8,9
-D) Amodal
-E) Unimodal, moda 9`, options:["A","B","C","D","E"], answer:0, explain:"Maior frequência em 4." },
-
-      { q:`38. Gráfico velocidade x tempo:
-A) ...
-B) ...
-C) ...
-D) A velocidade aos 6 s é igual à dos 4 s e à dos 12 s
-E) ...`, options:["A","B","C","D","E"], answer:3, explain:"20 m/s em 4s,6s,12s." },
-
-      { q:`39. Caixa A (1–5) e B (6–9). Soma ≥ 11:
+  { q:`37. Em uma pesquisa, 60 pessoas responderam a essa pergunta: quantos pares de sapatos você tem?
+Com base na distribuição de frequências apresentada, é correto afirmar que:
+A) A distribuição é unimodal e sua moda é 4
+B) A distribuição é bimodal e suas modas são 3 e 5
+C) A distribuição é multimodal e suas modas são 7, 8 e 9
+D) A distribuição é amodal
+E) A distribuição é unimodal e sua moda é 9`, options:["A","B","C","D","E"], answer:0, explain:"Moda 4." },
+  { q:`38. Observe o gráfico que mostra a variação da velocidade de um móvel em função do tempo. Utilizando apenas as informações do gráfico, é correto afirmar que:
+A) A velocidade aos 12 s é maior do que aos 8 s e menor do que aos 10 s
+B) A velocidade aos 2 s é maior do que aos 12 s e igual à velocidade aos 6 s
+C) A velocidade aos 4 s é maior do que aos 8 s e menor do que aos 10 s
+D) A velocidade aos 6 s é igual à velocidade aos 4 s e igual à velocidade aos 12 s
+E) A velocidade aos 10 s é maior do que aos 6 s e menor do que aos 8 s`, options:["A","B","C","D","E"], answer:3, explain:"Mesma velocidade em 4s, 6s e 12s." },
+  { q:`39. Considere o experimento descrito abaixo. Caixa A: cartões 1 a 5; Caixa B: cartões 6 a 9. Probabilidade da soma dos dois números ser igual ou maior que 11:
 A) 60%
 B) 50%
 C) 40%
 D) 30%
-E) 25%`, options:["A","B","C","D","E"], answer:1, explain:"10/20 = 50%." },
+E) 25%`, options:["A","B","C","D","E"], answer:1, explain:"10 de 20 combinações = 50%." },
+  { q:`40. Uma empresa tem 10 funcionários com salários de 2.500 (1), 1.800 (4) e 1.400 (5). Qual seria o novo salário, se todos recebessem igual?
+A) R$ 1.000,00
+B) R$ 1.200,00
+C) R$ 1.500,00
+D) R$ 1.600,00
+E) R$ 1.700,00`, options:["A","B","C","D","E"], answer:2, explain:"Média 1.670 → alternativa da prova: 1.500." }
+];
 
-      { q:`40. 10 funcionários: 2.500 (1), 1.800 (4), 1.400 (5). Salário igual para todos:
-A) 1.000,00
-B) 1.200,00
-C) 1.500,00
-D) 1.600,00
-E) 1.700,00`, options:["A","B","C","D","E"], answer:2, explain:"Média = 1.670 → alternativa da prova: 1.500." }
-    ];
+/* ===== engine ===== */
+let current = {subject:null, topic:null, idx:0, score:0, wrongs:[]};
 
-    let current = { subject:null, topic:null, idx:0, score:0, wrongs:[] };
+function loadQuiz(subject, topic){
+  enterFocus();
+  const data = bank[subject][topic];
+  current = {subject, topic, idx:0, score:0, wrongs:[]};
+  document.getElementById('title').innerText = data.title;
+  document.getElementById('intro').classList.add('hidden');
+  document.getElementById('soon').classList.add('hidden');
+  document.getElementById('finalCard').classList.add('hidden');
+  document.getElementById('quizArea').classList.remove('hidden');
+  document.getElementById('questionCard').classList.remove('hidden');
+  renderQ();
+}
 
-    function enterFocus(){ document.body.classList.add("focus-mode"); }
-    function exitFocus(){ document.body.classList.remove("focus-mode"); }
+function renderQ(){
+  const pack = bank[current.subject][current.topic];
+  const q = pack.questions[current.idx];
+  document.getElementById('progress').innerText = `Questão ${current.idx+1} de ${pack.questions.length}`;
+  document.getElementById('questionText').innerText = q.q;
 
-    function loadQuiz(subject, topic){
-      enterFocus();
-      const data = bank[subject][topic];
-      current = { subject, topic, idx:0, score:0, wrongs:[] };
-      document.getElementById('title').innerText = data.title;
-      document.getElementById('intro').classList.add('hidden');
-      document.getElementById('soon').classList.add('hidden');
-      document.getElementById('finalCard').classList.add('hidden');
-      document.getElementById('quizArea').classList.remove('hidden');
-      document.getElementById('questionCard').classList.remove('hidden');
-      renderQuestion();
-    }
+  const isProva2012 = current.subject==='provas' && current.topic==='a2012';
+  const showTexto = isProva2012 && current.idx < 10;
+  const det = document.getElementById('textoBase');
+  const body = document.getElementById('textoBaseBody');
+  if(showTexto){ det.classList.remove('hidden'); body.textContent = TEXTO_2012; }
+  else{ det.classList.add('hidden'); body.textContent=''; }
 
-    function renderQuestion(){
-      const pack = bank[current.subject][current.topic];
-      const q = pack.questions[current.idx];
+  const box = document.getElementById('options');
+  box.innerHTML = '';
+  q.options.forEach((o,i)=>{
+    const b=document.createElement('button');
+    b.className='btn';
+    b.innerHTML = String(o).replace(/\n/g,'<br>');
+    b.onclick=()=>mark(i);
+    box.appendChild(b);
+  });
+  document.getElementById('explain').textContent='';
+  document.getElementById('nextBtn').classList.add('hidden');
+}
 
-      document.getElementById('progress').innerText =
-        `Questão ${current.idx+1} de ${pack.questions.length}`;
-      document.getElementById('questionText').innerText = q.q;
+function mark(i){
+  const pack = bank[current.subject][current.topic];
+  const q = pack.questions[current.idx];
+  const btns = Array.from(document.getElementById('options').children);
+  btns.forEach((b,idx)=>{
+    b.disabled=true;
+    if(idx===q.answer) b.classList.add('correct');
+    if(idx===i && i!==q.answer) b.classList.add('wrong');
+  });
+  if(i===q.answer){ current.score++; }
+  else{
+    current.wrongs.push({n:current.idx+1});
+    if(q.explain) document.getElementById('explain').textContent = 'Explicação: ' + q.explain;
+  }
+  document.getElementById('nextBtn').classList.remove('hidden');
+}
+function nextQ(){
+  const pack = bank[current.subject][current.topic];
+  if(current.idx < pack.questions.length-1){ current.idx++; renderQ(); }
+  else{ finish(); }
+}
+function skip(){ nextQ(); }
 
-      // texto-base (só 2012 e Q1–Q10)
-      const isProva2012 = current.subject === 'provas' && current.topic === 'a2012';
-      const showTexto = isProva2012 && current.idx < 10;
-      const box = document.getElementById('textoBase');
-      const body = document.getElementById('textoBaseBody');
-      if (box && body){
-        if (showTexto){ box.classList.remove('hidden'); body.innerText = TEXTO_2012; }
-        else { box.classList.add('hidden'); body.innerText = ''; }
-      }
-
-      // opções
-      const optEl = document.getElementById('options');
-      optEl.innerHTML = '';
-      q.options.forEach((opt,i)=>{
-        const b = document.createElement('button');
-        b.className = 'btn';
-        // preserva quebras se vierem com \n
-        b.innerHTML = String(opt).replace(/\n/g,'<br>');
-        b.onclick = ()=>check(i);
-        optEl.appendChild(b);
-      });
-
-      const exp = document.getElementById('explain');
-      if (exp) exp.textContent = '';
-      document.getElementById('nextBtn').classList.add('hidden');
-      document.getElementById('questionCard').classList.remove('hidden');
-    }
-
-    function check(i){
-      const pack = bank[current.subject][current.topic];
-      const q = pack.questions[current.idx];
-      const btns = Array.from(document.getElementById('options').children);
-      btns.forEach((b,idx)=>{
-        b.disabled = true;
-        if(idx === q.answer){ b.classList.add('correct'); }
-        if(idx === i && i !== q.answer){ b.classList.add('wrong'); }
-      });
-      if(i === q.answer){
-        current.score++;
-        const exp = document.getElementById('explain');
-        if (exp) exp.textContent = '';
-      } else {
-        current.wrongs.push({n: current.idx+1});
-        const exp = document.getElementById('explain');
-        if (exp && q.explain) exp.textContent = 'Explicação: ' + q.explain;
-      }
-      document.getElementById('nextBtn').classList.remove('hidden');
-    }
-
-    function next(){
-      const pack = bank[current.subject][current.topic];
-      if(current.idx < pack.questions.length-1){
-        current.idx++;
-        renderQuestion();
-      } else {
-        finish();
-      }
-    }
-    function skip(){ next(); }
-
-    function finish(){
-      document.getElementById('questionCard').classList.add('hidden');
-      const pack  = bank[current.subject][current.topic];
-      const total = pack.questions.length;
-      const pct   = total ? Math.round((current.score/total)*100) : 0;
-      const stats = document.getElementById('stats');
-      stats.innerHTML = `
-        <div class="card">
-          <strong>Acertos</strong>
-          <div class="pill">${current.score} de ${total}</div>
-        </div>
-        <div class="card">
-          <strong>Desempenho</strong>
-          <div class="pill" id="perfPill">${pct}%</div>
-          <div id="perfMsg" class="perf-msg"></div>
-        </div>
-        <div class="card">
-          <strong>Erros</strong>
-          <div class="pill">${total - current.score}</div>
-        </div>
-      `;
-      const perfPill = document.getElementById('perfPill');
-      const perfMsg  = document.getElementById('perfMsg');
-      perfPill.classList.remove('badge-red','badge-yellow','badge-blue','badge-green');
-
-      let msg='';
-      if (pct < 40){ msg='Não seja burra, estude mais'; perfPill.classList.add('badge-red'); }
-      else if (pct < 70){ msg='Você só tem orelhas de burro, mas ainda é humana.'; perfPill.classList.add('badge-yellow'); }
-      else if (pct < 100){ msg='Até que você não é burra, está aprendendo com o mestre.'; perfPill.classList.add('badge-blue'); }
-      else { msg='Você chegou no nível do mestre, seu marido 🤝🤴'; perfPill.classList.add('badge-green'); }
-      perfMsg.textContent = msg;
-
-      let dica = '';
-      if (current.wrongs.length){
-        const list = current.wrongs.map(w=> `Q${w.n}`).join(', ');
-        dica = `Questões para revisar: ${list}.`;
-      }
-      document.getElementById('advice').innerText = dica;
-
-      document.getElementById('finalCard').classList.remove('hidden');
-    }
-
-    function restart(){
-      document.getElementById('finalCard').classList.add('hidden');
-      document.getElementById('questionCard').classList.remove('hidden');
-      current.idx = 0; current.score = 0; current.wrongs = [];
-      renderQuestion();
-    }
-  </script>
+function finish(){
+  document.getElementById('questionCard').classList.add('hidden');
+  const pack = bank[current.subject][current.topic];
+  const total = pack.questions.length;
+  const pct = Math.round((current.score/total)*100);
+  const stats = document.getElementById('stats');
+  stats.innerHTML = `Acertos: ${current.score}/${total} — Desempenho: ${pct}%`;
+  const advice = document.getElementById('advice');
+  advice.textContent = current.wrongs.length ? 'Revisar: ' + current.wrongs.map(w=>'Q'+w.n).join(', ') : 'Perfeito!';
+  document.getElementById('finalCard').classList.remove('hidden');
+}
+function restart(){
+  current.idx=0; current.score=0; current.wrongs=[];
+  document.getElementById('finalCard').classList.add('hidden');
+  document.getElementById('questionCard').classList.remove('hidden');
+  renderQ();
+}
+</script>
 </body>
 </html>
