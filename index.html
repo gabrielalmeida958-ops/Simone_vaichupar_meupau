@@ -158,6 +158,7 @@
     </div>
   </div>
 
+  <!-- JS do app -->
   <script>
     function toggleMenu(el){ el.classList.toggle('open'); }
     function loadSoon(name){
@@ -243,32 +244,20 @@
 
     function finish(){
       document.getElementById('questionCard').classList.add('hidden');
-
       const pack  = bank[current.subject][current.topic];
       const total = pack.questions.length;
       const pct   = total ? Math.round((current.score/total)*100) : 0;
 
       const stats = document.getElementById('stats');
       stats.innerHTML = `
-        <div class="card">
-          <strong>Acertos</strong>
-          <div class="pill">${current.score} de ${total}</div>
-        </div>
-        <div class="card">
-          <strong>Desempenho</strong>
-          <div class="pill" id="perfPill">${pct}%</div>
-          <div id="perfMsg" class="perf-msg"></div>
-        </div>
-        <div class="card">
-          <strong>Erros</strong>
-          <div class="pill">${total - current.score}</div>
-        </div>
+        <div class="card"><strong>Acertos</strong><div class="pill">${current.score} de ${total}</div></div>
+        <div class="card"><strong>Desempenho</strong><div class="pill" id="perfPill">${pct}%</div><div id="perfMsg" class="perf-msg"></div></div>
+        <div class="card"><strong>Erros</strong><div class="pill">${total - current.score}</div></div>
       `;
 
       const perfPill = document.getElementById('perfPill');
       const perfMsg  = document.getElementById('perfMsg');
       perfPill.classList.remove('badge-red','badge-yellow','badge-blue','badge-green');
-
       let msg='';
       if (pct < 40){ msg='Não seja burra, estude mais'; perfPill.classList.add('badge-red'); }
       else if (pct < 70){ msg='Você só tem orelhas de burro, mas ainda é humana.'; perfPill.classList.add('badge-yellow'); }
@@ -282,7 +271,6 @@
         dica = `Questões para revisar: ${list}.`;
       }
       document.getElementById('advice').innerText = dica;
-
       document.getElementById('finalCard').classList.remove('hidden');
     }
 
@@ -292,12 +280,6 @@
       current.idx = 0; current.score = 0; current.wrongs = [];
       renderQuestion();
     }
-  </script>
-
-  <!-- Bancos de questões ficam aqui (já existentes) -->
-  <script>
-    bank.portugues.fonetica.questions = []; // suas 40 questões de fonética
-    bank.portugues.encontros_vocalicos.questions = []; // suas 40 de encontros vocálicos
   </script>
 </body>
 </html>
